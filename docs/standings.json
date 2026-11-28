@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T14:08+00:00",
+ "generated": "2026-11-28T21:42+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -55,20 +55,20 @@
      "drafted": 4
     },
     {
-     "drafter": "Ben Cav",
-     "pick": "Bournemouth",
+     "drafter": "Dan",
+     "pick": "Brentford",
      "rank": 5,
      "points": 7,
      "bonus": 0,
-     "drafted": 11
+     "drafted": 10
     },
     {
-     "drafter": "Dan",
-     "pick": "Brentford",
-     "rank": 6,
+     "drafter": "Ben Cav",
+     "pick": "Bournemouth",
+     "rank": 7,
      "points": 6,
      "bonus": 0,
-     "drafted": 10
+     "drafted": 11
     },
     {
      "drafter": "Yestin",
@@ -89,7 +89,7 @@
     {
      "drafter": "Will",
      "pick": "Aston Villa",
-     "rank": 12,
+     "rank": 11,
      "points": 3,
      "bonus": 0,
      "drafted": 7
@@ -186,7 +186,7 @@
     {
      "drafter": "Max",
      "pick": "SV Elversberg",
-     "rank": 9,
+     "rank": 12,
      "points": 3,
      "bonus": 0,
      "drafted": 9
@@ -194,7 +194,7 @@
     {
      "drafter": "Mike",
      "pick": "Hoffenheim",
-     "rank": 11,
+     "rank": 15,
      "points": 2,
      "bonus": 0,
      "drafted": 7
@@ -291,7 +291,7 @@
     {
      "drafter": "Paps",
      "pick": "LSU",
-     "rank": 59,
+     "rank": 53,
      "points": 2,
      "bonus": 0,
      "drafted": 9
@@ -299,7 +299,7 @@
     {
      "drafter": "Wayne",
      "pick": "Texas A&M",
-     "rank": 115,
+     "rank": 114,
      "points": 1,
      "bonus": 0,
      "drafted": 11
@@ -1571,7 +1571,7 @@
    "name": "AFL",
    "window": "Mar \u2013 Sep 2027",
    "note": "finals depth > ladder",
-   "source": "feed error: HTTPError: HTTP Error 403: Forbidden",
+   "source": "awaiting feed",
    "start": "2027-03",
    "rows": [
     {
@@ -1996,20 +1996,20 @@
   {
    "pos": 5,
    "drafter": "Ben Cav",
-   "inplay": 46,
+   "inplay": 45,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 46
+   "total": 45
   },
   {
    "pos": 6,
    "drafter": "Dan",
-   "inplay": 44,
+   "inplay": 45,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 44
+   "total": 45
   },
   {
    "pos": 7,
