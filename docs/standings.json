@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T20:26+00:00",
+ "generated": "2026-11-30T02:41+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -324,15 +324,15 @@
     {
      "drafter": "Wayne",
      "pick": "San Francisco 49ers",
-     "rank": 2,
-     "points": 10,
+     "rank": 1,
+     "points": 11,
      "bonus": 0,
      "drafted": 10
     },
     {
      "drafter": "DT",
      "pick": "Denver Broncos",
-     "rank": 4,
+     "rank": 6,
      "points": 9,
      "bonus": 0,
      "drafted": 4
@@ -340,7 +340,7 @@
     {
      "drafter": "Ben Cav",
      "pick": "Kansas City Chiefs",
-     "rank": 5,
+     "rank": 7,
      "points": 8,
      "bonus": 0,
      "drafted": 7
@@ -348,7 +348,7 @@
     {
      "drafter": "Max",
      "pick": "Detroit Lions",
-     "rank": 5,
+     "rank": 7,
      "points": 8,
      "bonus": 0,
      "drafted": 6
@@ -362,41 +362,41 @@
      "drafted": 1
     },
     {
-     "drafter": "Will",
-     "pick": "Seattle Seahawks",
-     "rank": 14,
-     "points": 5,
-     "bonus": 0,
-     "drafted": 2
-    },
-    {
      "drafter": "Mike",
      "pick": "New England Patriots",
-     "rank": 17,
-     "points": 4,
+     "rank": 14,
+     "points": 5,
      "bonus": 0,
      "drafted": 11
     },
     {
-     "drafter": "Yestin",
-     "pick": "Baltimore Ravens",
-     "rank": 22,
-     "points": 3,
+     "drafter": "Will",
+     "pick": "Seattle Seahawks",
+     "rank": 16,
+     "points": 4,
      "bonus": 0,
-     "drafted": 5
+     "drafted": 2
     },
     {
      "drafter": "Sam",
      "pick": "Philadelphia Eagles",
-     "rank": 23,
-     "points": 2,
+     "rank": 22,
+     "points": 3,
      "bonus": 0,
      "drafted": 9
     },
     {
+     "drafter": "Yestin",
+     "pick": "Baltimore Ravens",
+     "rank": 24,
+     "points": 2,
+     "bonus": 0,
+     "drafted": 5
+    },
+    {
      "drafter": "Paps",
      "pick": "LA Chargers",
-     "rank": 30,
+     "rank": 31,
      "points": 1,
      "bonus": 0,
      "drafted": 8
@@ -574,7 +574,7 @@
     {
      "drafter": "Dan",
      "pick": "Florida Panthers",
-     "rank": 11,
+     "rank": 12,
      "points": 3,
      "bonus": 0,
      "drafted": 1
@@ -647,7 +647,7 @@
     {
      "drafter": "Wayne",
      "pick": "Denver Nuggets",
-     "rank": 10,
+     "rank": 12,
      "points": 6,
      "bonus": 0,
      "drafted": 8
@@ -655,7 +655,7 @@
     {
      "drafter": "DT",
      "pick": "Boston Celtics",
-     "rank": 11,
+     "rank": 13,
      "points": 5,
      "bonus": 0,
      "drafted": 3
@@ -663,7 +663,7 @@
     {
      "drafter": "Max",
      "pick": "New York Knicks",
-     "rank": 12,
+     "rank": 14,
      "points": 4,
      "bonus": 0,
      "drafted": 4
@@ -679,7 +679,7 @@
     {
      "drafter": "Paps",
      "pick": "Cleveland Cavaliers",
-     "rank": 18,
+     "rank": 19,
      "points": 2,
      "bonus": 0,
      "drafted": 6
@@ -1960,14 +1960,23 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 56,
+   "inplay": 57,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 56
+   "total": 57
   },
   {
    "pos": 2,
+   "drafter": "Wayne",
+   "inplay": 49,
+   "confirmed": 0,
+   "bonus": 0,
+   "scored": 7,
+   "total": 49
+  },
+  {
+   "pos": 3,
    "drafter": "Ben Cav",
    "inplay": 48,
    "confirmed": 0,
@@ -1976,17 +1985,8 @@
    "total": 48
   },
   {
-   "pos": 3,
-   "drafter": "Wayne",
-   "inplay": 48,
-   "confirmed": 0,
-   "bonus": 0,
-   "scored": 7,
-   "total": 48
-  },
-  {
    "pos": 4,
-   "drafter": "Yestin",
+   "drafter": "Max",
    "inplay": 47,
    "confirmed": 0,
    "bonus": 0,
@@ -1995,12 +1995,12 @@
   },
   {
    "pos": 5,
-   "drafter": "Max",
-   "inplay": 47,
+   "drafter": "Yestin",
+   "inplay": 46,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 47
+   "total": 46
   },
   {
    "pos": 6,
@@ -2014,15 +2014,15 @@
   {
    "pos": 7,
    "drafter": "Sam",
-   "inplay": 37,
+   "inplay": 38,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 37
+   "total": 38
   },
   {
    "pos": 8,
-   "drafter": "Will",
+   "drafter": "Ben Callow",
    "inplay": 36,
    "confirmed": 0,
    "bonus": 0,
@@ -2031,12 +2031,12 @@
   },
   {
    "pos": 9,
-   "drafter": "Ben Callow",
-   "inplay": 36,
+   "drafter": "Will",
+   "inplay": 35,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 36
+   "total": 35
   },
   {
    "pos": 10,
