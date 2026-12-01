@@ -1,0 +1,107 @@
+*UTC 2027 — Tuesday update, 01 Dec*
+
+1. Mike — 57 (+2)
+2. Ben Cav — 48 (+3)
+3. Max — 48 (-4)
+4. Wayne — 47 (-3)
+5. Yestin — 46 (-4)
+6. Dan — 42 (+1)
+7. Sam — 38 (+4)
+8. Ben Callow — 36 (+1)
+9. Will — 35 (-2)
+10. DT — 35 (-2)
+11. Paps — 32 (+4)
+
+Mover of the week: Sam (+4)
+Slider of the week: Max (-4)
+
+*From the commentary box:*
+Mike's still out front on 57 with Arsenal and the Spurs humming, and the rest of you are basically arguing over the silver medal.
+Wayne grabbed the San Francisco 49ers with pick 10 for a full 11 points, nine above par, which almost makes up for Texas A&M propping up the NCAA board.
+Spare a thought for Dan, who used the very first pick of the draft on the Florida Panthers and got three points back, while Paps is last on 32 and the two Man Utd owners, DT and Ben Callow, are holding up the bottom of two different comps.
+
+*Next 7 days*
+
+Mike:
+EPL — Arsenal at Brentford (Dan) on Thu 3 Dec
+Bundesliga — Hoffenheim at SC Freiburg (Dan) on Sun 6 Dec
+NFL — New England Patriots vs Buffalo Bills (Dan) on Mon 7 Dec
+NHL — Edmonton Oilers vs Buffalo Sabres (Will) on Wed 2 Dec
+NBA — San Antonio Spurs vs Toronto Raptors (Ben Cav) on Thu 3 Dec
+
+Ben Cav:
+EPL — Bournemouth vs Brighton (Max) on Thu 3 Dec
+Bundesliga — Bayern Munich vs SC Paderborn 07 (undrafted) on Sat 5 Dec
+NCAA Football — Indiana at UCLA Bruins (undrafted) on Sun 6 Dec
+NFL — Kansas City Chiefs at LA Rams (Ben Callow) on Fri 4 Dec
+NHL — Carolina Hurricanes vs Columbus Blue Jackets (undrafted) on Fri 4 Dec
+NBA — Toronto Raptors at Houston Rockets (Sam) on Wed 2 Dec
+
+Max:
+EPL — Brighton at Bournemouth (Ben Cav) on Thu 3 Dec
+Bundesliga — SV Elversberg vs VfB Stuttgart (Will) on Mon 7 Dec
+NFL — Detroit Lions at Atlanta Falcons (undrafted) on Mon 7 Dec
+NHL — Vegas Golden Knights at Los Angeles Kings (undrafted) on Wed 2 Dec
+NBA — New York Knicks at Chicago Bulls (undrafted) on Wed 2 Dec
+
+Wayne:
+EPL — Liverpool vs Sunderland (undrafted) on Thu 3 Dec
+Bundesliga — Bayer Leverkusen vs Borussia Mönchengladbach (undrafted) on Sun 6 Dec
+NFL — San Francisco 49ers at New York Giants (undrafted) on Mon 7 Dec
+NHL — Minnesota Wild at Anaheim Ducks (undrafted) on Wed 2 Dec
+NBA — Denver Nuggets at Philadelphia 76ers (Yestin) on Thu 3 Dec
+
+Yestin:
+EPL — Chelsea vs Crystal Palace (undrafted) on Thu 3 Dec
+Bundesliga — Borussia Dortmund at Schalke 04 (Sam) on Mon 7 Dec
+NCAA Football — Georgia vs Texas (Dan) on Sun 6 Dec
+NHL — Tampa Bay Lightning at Montreal Canadiens (undrafted) on Thu 3 Dec
+NBA — Philadelphia 76ers vs Memphis Grizzlies (undrafted) on Wed 2 Dec
+
+Dan:
+EPL — Brentford vs Arsenal (Mike) on Thu 3 Dec
+Bundesliga — SC Freiburg vs Hoffenheim (Mike) on Sun 6 Dec
+NCAA Football — Texas at Georgia (Yestin) on Sun 6 Dec
+NFL — Buffalo Bills at New England Patriots (Mike) on Mon 7 Dec
+NHL — Florida Panthers at New York Islanders (undrafted) on Wed 2 Dec
+NBA — Oklahoma City Thunder vs Brooklyn Nets (undrafted) on Thu 3 Dec
+
+Sam:
+EPL — Tottenham vs Fulham (undrafted) on Fri 4 Dec
+Bundesliga — Schalke 04 vs Borussia Dortmund (Yestin) on Mon 7 Dec
+NFL — Philadelphia Eagles at Arizona Cardinals (undrafted) on Mon 7 Dec
+NHL — Colorado Avalanche at Boston Bruins (undrafted) on Wed 2 Dec
+NBA — Houston Rockets vs Toronto Raptors (Ben Cav) on Wed 2 Dec
+
+Ben Callow:
+EPL — Man City vs Leeds United (undrafted) on Thu 3 Dec
+Bundesliga — Werder Bremen at Eintracht Frankfurt (DT) on Sun 6 Dec
+NFL — LA Rams vs Kansas City Chiefs (Ben Cav) on Fri 4 Dec
+NHL — Washington Capitals vs Vancouver Canucks (undrafted) on Wed 2 Dec
+NBA — Minnesota Timberwolves at Portland Trail Blazers (undrafted) on Wed 2 Dec
+
+Will:
+EPL — Aston Villa vs Everton (undrafted) on Thu 3 Dec
+Bundesliga — VfB Stuttgart at SV Elversberg (Max) on Mon 7 Dec
+NCAA Football — Miami vs Wake Forest Demon Deacons (undrafted) on Sun 6 Dec
+NFL — Seattle Seahawks vs Dallas Cowboys (undrafted) on Tue 8 Dec
+NHL — Buffalo Sabres at Edmonton Oilers (Mike) on Wed 2 Dec
+NBA — Detroit Pistons vs Memphis Grizzlies (undrafted) on Thu 3 Dec
+
+DT:
+EPL — Man Utd at Newcastle Utd (Paps) on Thu 3 Dec
+Bundesliga — Eintracht Frankfurt vs Werder Bremen (Ben Callow) on Sun 6 Dec
+NFL — Denver Broncos vs Miami Dolphins (undrafted) on Mon 7 Dec
+NHL — Dallas Stars at Seattle Kraken (undrafted) on Wed 2 Dec
+NBA — Boston Celtics vs Charlotte Hornets (undrafted) on Thu 3 Dec
+
+Paps:
+EPL — Newcastle Utd vs Man Utd (DT) on Thu 3 Dec
+Bundesliga — RB Leipzig vs Mainz (undrafted) on Sun 6 Dec
+NFL — LA Chargers at Tampa Bay Buccaneers (undrafted) on Mon 7 Dec
+NHL — Ottawa Senators vs New Jersey Devils (undrafted) on Fri 4 Dec
+NBA — Cleveland Cavaliers vs Indiana Pacers (undrafted) on Wed 2 Dec
+
+Scoring now: EPL, Bundesliga, NCAA Football, NFL, UEFA Champions League, NHL, NBA
+Ladder: https://wkesby.github.io/utc-2027/reports/2026-12-01.html
+Full table: https://wkesby.github.io/utc-2027/
