@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T21:36+00:00",
+ "generated": "2026-12-03T21:31+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -79,25 +79,25 @@
      "drafted": 3
     },
     {
-     "drafter": "Sam",
-     "pick": "Tottenham",
-     "rank": 10,
-     "points": 4,
-     "bonus": 0,
-     "drafted": 6
-    },
-    {
      "drafter": "Paps",
      "pick": "Newcastle Utd",
-     "rank": 12,
-     "points": 3,
+     "rank": 9,
+     "points": 4,
      "bonus": 0,
      "drafted": 9
     },
     {
+     "drafter": "Sam",
+     "pick": "Tottenham",
+     "rank": 11,
+     "points": 3,
+     "bonus": 0,
+     "drafted": 6
+    },
+    {
      "drafter": "Will",
      "pick": "Aston Villa",
-     "rank": 13,
+     "rank": 12,
      "points": 2,
      "bonus": 0,
      "drafted": 7
@@ -556,28 +556,28 @@
      "drafted": 3
     },
     {
-     "drafter": "DT",
-     "pick": "Dallas Stars",
+     "drafter": "Yestin",
+     "pick": "Tampa Bay Lightning",
      "rank": 8,
      "points": 5,
+     "bonus": 0,
+     "drafted": 7
+    },
+    {
+     "drafter": "DT",
+     "pick": "Dallas Stars",
+     "rank": 9,
+     "points": 4,
      "bonus": 0,
      "drafted": 4
     },
     {
      "drafter": "Dan",
      "pick": "Florida Panthers",
-     "rank": 9,
-     "points": 4,
-     "bonus": 0,
-     "drafted": 1
-    },
-    {
-     "drafter": "Yestin",
-     "pick": "Tampa Bay Lightning",
      "rank": 10,
      "points": 3,
      "bonus": 0,
-     "drafted": 7
+     "drafted": 1
     },
     {
      "drafter": "Will",
@@ -605,6 +605,14 @@
    "start": "2026-10",
    "rows": [
     {
+     "drafter": "Mike",
+     "pick": "San Antonio Spurs",
+     "rank": 1,
+     "points": 11,
+     "bonus": 0,
+     "drafted": 2
+    },
+    {
      "drafter": "Yestin",
      "pick": "Philadelphia 76ers",
      "rank": 1,
@@ -615,18 +623,10 @@
     {
      "drafter": "Sam",
      "pick": "Houston Rockets",
-     "rank": 1,
-     "points": 11,
-     "bonus": 0,
-     "drafted": 10
-    },
-    {
-     "drafter": "Mike",
-     "pick": "San Antonio Spurs",
      "rank": 3,
      "points": 9,
      "bonus": 0,
-     "drafted": 2
+     "drafted": 10
     },
     {
      "drafter": "Ben Callow",
@@ -639,7 +639,7 @@
     {
      "drafter": "Will",
      "pick": "Detroit Pistons",
-     "rank": 9,
+     "rank": 6,
      "points": 7,
      "bonus": 0,
      "drafted": 7
@@ -647,7 +647,7 @@
     {
      "drafter": "DT",
      "pick": "Boston Celtics",
-     "rank": 11,
+     "rank": 10,
      "points": 6,
      "bonus": 0,
      "drafted": 3
@@ -671,7 +671,7 @@
     {
      "drafter": "Dan",
      "pick": "Oklahoma City Thunder",
-     "rank": 15,
+     "rank": 17,
      "points": 3,
      "bonus": 0,
      "drafted": 1
@@ -687,7 +687,7 @@
     {
      "drafter": "Ben Cav",
      "pick": "Toronto Raptors",
-     "rank": 20,
+     "rank": 21,
      "points": 1,
      "bonus": 0,
      "drafted": 9
@@ -1960,11 +1960,11 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 55,
+   "inplay": 57,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 55
+   "total": 57
   },
   {
    "pos": 2,
@@ -1987,11 +1987,11 @@
   {
    "pos": 4,
    "drafter": "Yestin",
-   "inplay": 46,
+   "inplay": 48,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 46
+   "total": 48
   },
   {
    "pos": 5,
@@ -2005,32 +2005,14 @@
   {
    "pos": 6,
    "drafter": "Dan",
-   "inplay": 43,
+   "inplay": 42,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 43
+   "total": 42
   },
   {
    "pos": 7,
-   "drafter": "Sam",
-   "inplay": 39,
-   "confirmed": 0,
-   "bonus": 0,
-   "scored": 7,
-   "total": 39
-  },
-  {
-   "pos": 8,
-   "drafter": "DT",
-   "inplay": 36,
-   "confirmed": 0,
-   "bonus": 0,
-   "scored": 7,
-   "total": 36
-  },
-  {
-   "pos": 9,
    "drafter": "Ben Callow",
    "inplay": 36,
    "confirmed": 0,
@@ -2039,8 +2021,26 @@
    "total": 36
   },
   {
-   "pos": 10,
+   "pos": 8,
+   "drafter": "Sam",
+   "inplay": 36,
+   "confirmed": 0,
+   "bonus": 0,
+   "scored": 7,
+   "total": 36
+  },
+  {
+   "pos": 9,
    "drafter": "Will",
+   "inplay": 35,
+   "confirmed": 0,
+   "bonus": 0,
+   "scored": 7,
+   "total": 35
+  },
+  {
+   "pos": 10,
+   "drafter": "DT",
    "inplay": 35,
    "confirmed": 0,
    "bonus": 0,
@@ -2050,11 +2050,11 @@
   {
    "pos": 11,
    "drafter": "Paps",
-   "inplay": 32,
+   "inplay": 33,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 32
+   "total": 33
   }
  ]
 }
