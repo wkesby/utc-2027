@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T19:42+00:00",
+ "generated": "2026-12-05T02:24+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -120,20 +120,20 @@
    "start": "2026-08",
    "rows": [
     {
-     "drafter": "Yestin",
-     "pick": "Borussia Dortmund",
+     "drafter": "Ben Cav",
+     "pick": "Bayern Munich",
      "rank": 1,
      "points": 11,
      "bonus": 0,
-     "drafted": 2
+     "drafted": 1
     },
     {
-     "drafter": "Ben Cav",
-     "pick": "Bayern Munich",
+     "drafter": "Yestin",
+     "pick": "Borussia Dortmund",
      "rank": 2,
      "points": 10,
      "bonus": 0,
-     "drafted": 1
+     "drafted": 2
     },
     {
      "drafter": "Dan",
@@ -1978,11 +1978,11 @@
   {
    "pos": 3,
    "drafter": "Ben Cav",
-   "inplay": 48,
+   "inplay": 49,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 48
+   "total": 49
   },
   {
    "pos": 4,
@@ -1996,11 +1996,11 @@
   {
    "pos": 5,
    "drafter": "Yestin",
-   "inplay": 46,
+   "inplay": 45,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 46
+   "total": 45
   },
   {
    "pos": 6,
