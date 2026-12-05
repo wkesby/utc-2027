@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T11:49+00:00",
+ "generated": "2026-12-05T20:23+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -55,41 +55,41 @@
      "drafted": 8
     },
     {
+     "drafter": "Yestin",
+     "pick": "Chelsea",
+     "rank": 6,
+     "points": 7,
+     "bonus": 0,
+     "drafted": 3
+    },
+    {
      "drafter": "Ben Cav",
      "pick": "Bournemouth",
-     "rank": 5,
-     "points": 7,
+     "rank": 7,
+     "points": 6,
      "bonus": 0,
      "drafted": 11
     },
     {
      "drafter": "Dan",
      "pick": "Brentford",
-     "rank": 6,
-     "points": 6,
+     "rank": 8,
+     "points": 5,
      "bonus": 0,
      "drafted": 10
     },
     {
      "drafter": "Sam",
      "pick": "Tottenham",
-     "rank": 8,
-     "points": 5,
+     "rank": 10,
+     "points": 4,
      "bonus": 0,
      "drafted": 6
     },
     {
-     "drafter": "Yestin",
-     "pick": "Chelsea",
-     "rank": 9,
-     "points": 4,
-     "bonus": 0,
-     "drafted": 3
-    },
-    {
      "drafter": "Paps",
      "pick": "Newcastle Utd",
-     "rank": 10,
+     "rank": 11,
      "points": 3,
      "bonus": 0,
      "drafted": 9
@@ -105,7 +105,7 @@
     {
      "drafter": "DT",
      "pick": "Man Utd",
-     "rank": 19,
+     "rank": 18,
      "points": 1,
      "bonus": 0,
      "drafted": 5
@@ -128,12 +128,12 @@
      "drafted": 1
     },
     {
-     "drafter": "Yestin",
-     "pick": "Borussia Dortmund",
+     "drafter": "Wayne",
+     "pick": "Bayer Leverkusen",
      "rank": 2,
      "points": 10,
      "bonus": 0,
-     "drafted": 2
+     "drafted": 5
     },
     {
      "drafter": "Dan",
@@ -144,20 +144,20 @@
      "drafted": 8
     },
     {
-     "drafter": "Paps",
-     "pick": "RB Leipzig",
+     "drafter": "Yestin",
+     "pick": "Borussia Dortmund",
      "rank": 4,
      "points": 8,
      "bonus": 0,
-     "drafted": 3
+     "drafted": 2
     },
     {
-     "drafter": "Wayne",
-     "pick": "Bayer Leverkusen",
+     "drafter": "Paps",
+     "pick": "RB Leipzig",
      "rank": 5,
      "points": 7,
      "bonus": 0,
-     "drafted": 5
+     "drafted": 3
     },
     {
      "drafter": "Ben Callow",
@@ -178,26 +178,26 @@
     {
      "drafter": "Will",
      "pick": "VfB Stuttgart",
-     "rank": 9,
+     "rank": 11,
      "points": 4,
      "bonus": 0,
      "drafted": 4
     },
     {
-     "drafter": "Max",
-     "pick": "SV Elversberg",
-     "rank": 13,
-     "points": 3,
-     "bonus": 0,
-     "drafted": 9
-    },
-    {
      "drafter": "Mike",
      "pick": "Hoffenheim",
+     "rank": 14,
+     "points": 3,
+     "bonus": 0,
+     "drafted": 7
+    },
+    {
+     "drafter": "Max",
+     "pick": "SV Elversberg",
      "rank": 15,
      "points": 2,
      "bonus": 0,
-     "drafted": 7
+     "drafted": 9
     },
     {
      "drafter": "Sam",
@@ -1960,42 +1960,42 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 57,
+   "inplay": 58,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 57
+   "total": 58
   },
   {
    "pos": 2,
    "drafter": "Wayne",
-   "inplay": 50,
+   "inplay": 53,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 50
+   "total": 53
   },
   {
    "pos": 3,
    "drafter": "Ben Cav",
-   "inplay": 49,
+   "inplay": 48,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 49
+   "total": 48
   },
   {
    "pos": 4,
    "drafter": "Max",
-   "inplay": 47,
+   "inplay": 46,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 47
+   "total": 46
   },
   {
    "pos": 5,
-   "drafter": "Dan",
+   "drafter": "Yestin",
    "inplay": 44,
    "confirmed": 0,
    "bonus": 0,
@@ -2004,7 +2004,7 @@
   },
   {
    "pos": 6,
-   "drafter": "Yestin",
+   "drafter": "Dan",
    "inplay": 43,
    "confirmed": 0,
    "bonus": 0,
@@ -2014,11 +2014,11 @@
   {
    "pos": 7,
    "drafter": "Sam",
-   "inplay": 40,
+   "inplay": 39,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 40
+   "total": 39
   },
   {
    "pos": 8,
@@ -2050,11 +2050,11 @@
   {
    "pos": 11,
    "drafter": "Paps",
-   "inplay": 30,
+   "inplay": 29,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 30
+   "total": 29
   }
  ]
 }
