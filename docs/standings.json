@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T02:17+00:00",
+ "generated": "2026-12-06T11:45+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -556,28 +556,28 @@
      "drafted": 11
     },
     {
-     "drafter": "Dan",
-     "pick": "Florida Panthers",
+     "drafter": "DT",
+     "pick": "Dallas Stars",
      "rank": 8,
      "points": 5,
+     "bonus": 0,
+     "drafted": 4
+    },
+    {
+     "drafter": "Dan",
+     "pick": "Florida Panthers",
+     "rank": 9,
+     "points": 4,
      "bonus": 0,
      "drafted": 1
     },
     {
      "drafter": "Yestin",
      "pick": "Tampa Bay Lightning",
-     "rank": 9,
-     "points": 4,
-     "bonus": 0,
-     "drafted": 7
-    },
-    {
-     "drafter": "DT",
-     "pick": "Dallas Stars",
      "rank": 10,
      "points": 3,
      "bonus": 0,
-     "drafted": 4
+     "drafted": 7
     },
     {
      "drafter": "Will",
@@ -637,20 +637,20 @@
      "drafted": 11
     },
     {
-     "drafter": "Will",
-     "pick": "Detroit Pistons",
+     "drafter": "DT",
+     "pick": "Boston Celtics",
      "rank": 8,
      "points": 7,
      "bonus": 0,
-     "drafted": 7
+     "drafted": 3
     },
     {
-     "drafter": "DT",
-     "pick": "Boston Celtics",
+     "drafter": "Will",
+     "pick": "Detroit Pistons",
      "rank": 11,
      "points": 6,
      "bonus": 0,
-     "drafted": 3
+     "drafted": 7
     },
     {
      "drafter": "Wayne",
@@ -1571,7 +1571,7 @@
    "name": "AFL",
    "window": "Mar \u2013 Sep 2027",
    "note": "finals depth > ladder",
-   "source": "feed error: HTTPError: HTTP Error 403: Forbidden",
+   "source": "awaiting feed",
    "start": "2027-03",
    "rows": [
     {
@@ -1996,20 +1996,20 @@
   {
    "pos": 5,
    "drafter": "Dan",
-   "inplay": 45,
+   "inplay": 44,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 45
+   "total": 44
   },
   {
    "pos": 6,
    "drafter": "Yestin",
-   "inplay": 43,
+   "inplay": 42,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 43
+   "total": 42
   },
   {
    "pos": 7,
@@ -2022,7 +2022,7 @@
   },
   {
    "pos": 8,
-   "drafter": "Ben Callow",
+   "drafter": "DT",
    "inplay": 36,
    "confirmed": 0,
    "bonus": 0,
@@ -2031,21 +2031,21 @@
   },
   {
    "pos": 9,
-   "drafter": "Will",
-   "inplay": 35,
+   "drafter": "Ben Callow",
+   "inplay": 36,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 35
+   "total": 36
   },
   {
    "pos": 10,
-   "drafter": "DT",
-   "inplay": 33,
+   "drafter": "Will",
+   "inplay": 34,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 33
+   "total": 34
   },
   {
    "pos": 11,
