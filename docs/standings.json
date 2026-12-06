@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T20:23+00:00",
+ "generated": "2026-12-06T02:17+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -55,28 +55,28 @@
      "drafted": 8
     },
     {
-     "drafter": "Yestin",
-     "pick": "Chelsea",
+     "drafter": "Dan",
+     "pick": "Brentford",
      "rank": 6,
      "points": 7,
+     "bonus": 0,
+     "drafted": 10
+    },
+    {
+     "drafter": "Yestin",
+     "pick": "Chelsea",
+     "rank": 7,
+     "points": 6,
      "bonus": 0,
      "drafted": 3
     },
     {
      "drafter": "Ben Cav",
      "pick": "Bournemouth",
-     "rank": 7,
-     "points": 6,
-     "bonus": 0,
-     "drafted": 11
-    },
-    {
-     "drafter": "Dan",
-     "pick": "Brentford",
      "rank": 8,
      "points": 5,
      "bonus": 0,
-     "drafted": 10
+     "drafted": 11
     },
     {
      "drafter": "Sam",
@@ -526,7 +526,7 @@
     {
      "drafter": "Mike",
      "pick": "Edmonton Oilers",
-     "rank": 3,
+     "rank": 4,
      "points": 9,
      "bonus": 0,
      "drafted": 5
@@ -574,7 +574,7 @@
     {
      "drafter": "DT",
      "pick": "Dallas Stars",
-     "rank": 11,
+     "rank": 10,
      "points": 3,
      "bonus": 0,
      "drafted": 4
@@ -590,7 +590,7 @@
     {
      "drafter": "Ben Callow",
      "pick": "Washington Capitals",
-     "rank": 23,
+     "rank": 20,
      "points": 1,
      "bonus": 0,
      "drafted": 9
@@ -1571,7 +1571,7 @@
    "name": "AFL",
    "window": "Mar \u2013 Sep 2027",
    "note": "finals depth > ladder",
-   "source": "awaiting feed",
+   "source": "feed error: HTTPError: HTTP Error 403: Forbidden",
    "start": "2027-03",
    "rows": [
     {
@@ -1978,11 +1978,11 @@
   {
    "pos": 3,
    "drafter": "Ben Cav",
-   "inplay": 48,
+   "inplay": 47,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 48
+   "total": 47
   },
   {
    "pos": 4,
@@ -1995,16 +1995,16 @@
   },
   {
    "pos": 5,
-   "drafter": "Yestin",
-   "inplay": 44,
+   "drafter": "Dan",
+   "inplay": 45,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 44
+   "total": 45
   },
   {
    "pos": 6,
-   "drafter": "Dan",
+   "drafter": "Yestin",
    "inplay": 43,
    "confirmed": 0,
    "bonus": 0,
