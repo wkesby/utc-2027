@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T02:29+00:00",
+ "generated": "2026-12-07T13:09+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -526,34 +526,34 @@
     {
      "drafter": "Mike",
      "pick": "Edmonton Oilers",
-     "rank": 4,
+     "rank": 3,
      "points": 9,
      "bonus": 0,
      "drafted": 5
     },
     {
-     "drafter": "Max",
-     "pick": "Vegas Golden Knights",
+     "drafter": "Paps",
+     "pick": "Ottawa Senators",
      "rank": 5,
      "points": 8,
+     "bonus": 0,
+     "drafted": 11
+    },
+    {
+     "drafter": "Max",
+     "pick": "Vegas Golden Knights",
+     "rank": 6,
+     "points": 7,
      "bonus": 0,
      "drafted": 6
     },
     {
      "drafter": "Sam",
      "pick": "Colorado Avalanche",
-     "rank": 6,
-     "points": 7,
-     "bonus": 0,
-     "drafted": 3
-    },
-    {
-     "drafter": "Paps",
-     "pick": "Ottawa Senators",
      "rank": 7,
      "points": 6,
      "bonus": 0,
-     "drafted": 11
+     "drafted": 3
     },
     {
      "drafter": "DT",
@@ -590,7 +590,7 @@
     {
      "drafter": "Ben Callow",
      "pick": "Washington Capitals",
-     "rank": 21,
+     "rank": 23,
      "points": 1,
      "bonus": 0,
      "drafted": 9
@@ -1978,11 +1978,11 @@
   {
    "pos": 3,
    "drafter": "Max",
-   "inplay": 48,
+   "inplay": 47,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 48
+   "total": 47
   },
   {
    "pos": 4,
@@ -2014,11 +2014,11 @@
   {
    "pos": 7,
    "drafter": "Sam",
-   "inplay": 39,
+   "inplay": 38,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 39
+   "total": 38
   },
   {
    "pos": 8,
@@ -2050,11 +2050,11 @@
   {
    "pos": 11,
    "drafter": "Paps",
-   "inplay": 28,
+   "inplay": 30,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 28
+   "total": 30
   }
  ]
 }
