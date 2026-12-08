@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T13:09+00:00",
+ "generated": "2026-12-08T02:56+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -526,34 +526,34 @@
     {
      "drafter": "Mike",
      "pick": "Edmonton Oilers",
-     "rank": 3,
+     "rank": 4,
      "points": 9,
      "bonus": 0,
      "drafted": 5
     },
     {
-     "drafter": "Paps",
-     "pick": "Ottawa Senators",
+     "drafter": "Sam",
+     "pick": "Colorado Avalanche",
      "rank": 5,
      "points": 8,
+     "bonus": 0,
+     "drafted": 3
+    },
+    {
+     "drafter": "Paps",
+     "pick": "Ottawa Senators",
+     "rank": 6,
+     "points": 7,
      "bonus": 0,
      "drafted": 11
     },
     {
      "drafter": "Max",
      "pick": "Vegas Golden Knights",
-     "rank": 6,
-     "points": 7,
-     "bonus": 0,
-     "drafted": 6
-    },
-    {
-     "drafter": "Sam",
-     "pick": "Colorado Avalanche",
      "rank": 7,
      "points": 6,
      "bonus": 0,
-     "drafted": 3
+     "drafted": 6
     },
     {
      "drafter": "DT",
@@ -639,7 +639,7 @@
     {
      "drafter": "DT",
      "pick": "Boston Celtics",
-     "rank": 8,
+     "rank": 7,
      "points": 7,
      "bonus": 0,
      "drafted": 3
@@ -647,7 +647,7 @@
     {
      "drafter": "Will",
      "pick": "Detroit Pistons",
-     "rank": 11,
+     "rank": 10,
      "points": 6,
      "bonus": 0,
      "drafted": 7
@@ -687,7 +687,7 @@
     {
      "drafter": "Ben Cav",
      "pick": "Toronto Raptors",
-     "rank": 20,
+     "rank": 21,
      "points": 1,
      "bonus": 0,
      "drafted": 9
@@ -1977,16 +1977,16 @@
   },
   {
    "pos": 3,
-   "drafter": "Max",
-   "inplay": 47,
+   "drafter": "Yestin",
+   "inplay": 46,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 47
+   "total": 46
   },
   {
    "pos": 4,
-   "drafter": "Yestin",
+   "drafter": "Max",
    "inplay": 46,
    "confirmed": 0,
    "bonus": 0,
@@ -2014,11 +2014,11 @@
   {
    "pos": 7,
    "drafter": "Sam",
-   "inplay": 38,
+   "inplay": 40,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 38
+   "total": 40
   },
   {
    "pos": 8,
@@ -2050,11 +2050,11 @@
   {
    "pos": 11,
    "drafter": "Paps",
-   "inplay": 30,
+   "inplay": 29,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 30
+   "total": 29
   }
  ]
 }
