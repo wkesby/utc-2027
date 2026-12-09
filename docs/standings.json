@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T00:41+00:00",
+ "generated": "2026-12-09T12:42+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -508,81 +508,81 @@
    "start": "2026-10",
    "rows": [
     {
-     "drafter": "Wayne",
-     "pick": "Minnesota Wild",
-     "rank": 1,
-     "points": 11,
-     "bonus": 0,
-     "drafted": 8
-    },
-    {
      "drafter": "Ben Cav",
      "pick": "Carolina Hurricanes",
-     "rank": 2,
-     "points": 10,
+     "rank": 1,
+     "points": 11,
      "bonus": 0,
      "drafted": 2
     },
     {
+     "drafter": "Wayne",
+     "pick": "Minnesota Wild",
+     "rank": 2,
+     "points": 10,
+     "bonus": 0,
+     "drafted": 8
+    },
+    {
      "drafter": "Mike",
      "pick": "Edmonton Oilers",
-     "rank": 4,
+     "rank": 3,
      "points": 9,
      "bonus": 0,
      "drafted": 5
     },
     {
-     "drafter": "Sam",
-     "pick": "Colorado Avalanche",
-     "rank": 5,
-     "points": 8,
-     "bonus": 0,
-     "drafted": 3
-    },
-    {
      "drafter": "Paps",
      "pick": "Ottawa Senators",
-     "rank": 6,
-     "points": 7,
+     "rank": 5,
+     "points": 8,
      "bonus": 0,
      "drafted": 11
     },
     {
      "drafter": "Max",
      "pick": "Vegas Golden Knights",
-     "rank": 7,
-     "points": 6,
+     "rank": 6,
+     "points": 7,
      "bonus": 0,
      "drafted": 6
     },
     {
-     "drafter": "DT",
-     "pick": "Dallas Stars",
+     "drafter": "Sam",
+     "pick": "Colorado Avalanche",
+     "rank": 7,
+     "points": 6,
+     "bonus": 0,
+     "drafted": 3
+    },
+    {
+     "drafter": "Dan",
+     "pick": "Florida Panthers",
      "rank": 8,
      "points": 5,
+     "bonus": 0,
+     "drafted": 1
+    },
+    {
+     "drafter": "DT",
+     "pick": "Dallas Stars",
+     "rank": 9,
+     "points": 4,
      "bonus": 0,
      "drafted": 4
     },
     {
      "drafter": "Yestin",
      "pick": "Tampa Bay Lightning",
-     "rank": 9,
-     "points": 4,
+     "rank": 10,
+     "points": 3,
      "bonus": 0,
      "drafted": 7
     },
     {
-     "drafter": "Dan",
-     "pick": "Florida Panthers",
-     "rank": 10,
-     "points": 3,
-     "bonus": 0,
-     "drafted": 1
-    },
-    {
      "drafter": "Will",
      "pick": "Buffalo Sabres",
-     "rank": 19,
+     "rank": 20,
      "points": 2,
      "bonus": 0,
      "drafted": 10
@@ -590,7 +590,7 @@
     {
      "drafter": "Ben Callow",
      "pick": "Washington Capitals",
-     "rank": 20,
+     "rank": 22,
      "points": 1,
      "bonus": 0,
      "drafted": 9
@@ -639,7 +639,7 @@
     {
      "drafter": "DT",
      "pick": "Boston Celtics",
-     "rank": 7,
+     "rank": 6,
      "points": 7,
      "bonus": 0,
      "drafted": 3
@@ -1571,7 +1571,7 @@
    "name": "AFL",
    "window": "Mar \u2013 Sep 2027",
    "note": "finals depth > ladder",
-   "source": "awaiting feed",
+   "source": "feed error: HTTPError: HTTP Error 403: Forbidden",
    "start": "2027-03",
    "rows": [
     {
@@ -1969,65 +1969,65 @@
   {
    "pos": 2,
    "drafter": "Wayne",
-   "inplay": 51,
+   "inplay": 50,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 51
+   "total": 50
   },
   {
    "pos": 3,
-   "drafter": "Yestin",
-   "inplay": 47,
+   "drafter": "Ben Cav",
+   "inplay": 46,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 47
+   "total": 46
   },
   {
    "pos": 4,
-   "drafter": "Ben Cav",
-   "inplay": 45,
+   "drafter": "Yestin",
+   "inplay": 46,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 45
+   "total": 46
   },
   {
    "pos": 5,
    "drafter": "Max",
-   "inplay": 45,
+   "inplay": 46,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 45
+   "total": 46
   },
   {
    "pos": 6,
    "drafter": "Dan",
-   "inplay": 41,
+   "inplay": 43,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 41
+   "total": 43
   },
   {
    "pos": 7,
-   "drafter": "Sam",
-   "inplay": 39,
+   "drafter": "DT",
+   "inplay": 37,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 39
+   "total": 37
   },
   {
    "pos": 8,
-   "drafter": "DT",
-   "inplay": 38,
+   "drafter": "Sam",
+   "inplay": 37,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 38
+   "total": 37
   },
   {
    "pos": 9,
@@ -2050,11 +2050,11 @@
   {
    "pos": 11,
    "drafter": "Paps",
-   "inplay": 29,
+   "inplay": 30,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 29
+   "total": 30
   }
  ]
 }
