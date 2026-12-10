@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T12:42+00:00",
+ "generated": "2026-12-10T04:05+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -411,20 +411,20 @@
    "start": "2026-09",
    "rows": [
     {
-     "drafter": "Mike",
-     "pick": "Barcelona",
+     "drafter": "Sam",
+     "pick": "Real Madrid",
      "rank": 1,
      "points": 11,
      "bonus": 0,
-     "drafted": 5
+     "drafted": 3
     },
     {
-     "drafter": "Sam",
-     "pick": "Real Madrid",
+     "drafter": "Mike",
+     "pick": "Barcelona",
      "rank": 2,
      "points": 10,
      "bonus": 0,
-     "drafted": 3
+     "drafted": 5
     },
     {
      "drafter": "Max",
@@ -437,7 +437,7 @@
     {
      "drafter": "Paps",
      "pick": "Liverpool",
-     "rank": 5,
+     "rank": 7,
      "points": 8,
      "bonus": 0,
      "drafted": 7
@@ -445,7 +445,7 @@
     {
      "drafter": "Will",
      "pick": "Arsenal",
-     "rank": 7,
+     "rank": 9,
      "points": 7,
      "bonus": 0,
      "drafted": 2
@@ -453,7 +453,7 @@
     {
      "drafter": "DT",
      "pick": "Aston Villa",
-     "rank": 9,
+     "rank": 10,
      "points": 6,
      "bonus": 0,
      "drafted": 11
@@ -461,7 +461,7 @@
     {
      "drafter": "Wayne",
      "pick": "Man City",
-     "rank": 10,
+     "rank": 11,
      "points": 5,
      "bonus": 0,
      "drafted": 6
@@ -477,26 +477,26 @@
     {
      "drafter": "Yestin",
      "pick": "Bayern Munich",
-     "rank": 16,
+     "rank": 18,
      "points": 3,
      "bonus": 0,
      "drafted": 4
     },
     {
-     "drafter": "Ben Callow",
-     "pick": "Man Utd",
-     "rank": 17,
-     "points": 2,
-     "bonus": 0,
-     "drafted": 8
-    },
-    {
      "drafter": "Dan",
      "pick": "Atletico Madrid",
+     "rank": 19,
+     "points": 2,
+     "bonus": 0,
+     "drafted": 9
+    },
+    {
+     "drafter": "Ben Callow",
+     "pick": "Man Utd",
      "rank": 20,
      "points": 1,
      "bonus": 0,
-     "drafted": 9
+     "drafted": 8
     }
    ]
   },
@@ -518,7 +518,7 @@
     {
      "drafter": "Wayne",
      "pick": "Minnesota Wild",
-     "rank": 2,
+     "rank": 3,
      "points": 10,
      "bonus": 0,
      "drafted": 8
@@ -526,7 +526,7 @@
     {
      "drafter": "Mike",
      "pick": "Edmonton Oilers",
-     "rank": 3,
+     "rank": 4,
      "points": 9,
      "bonus": 0,
      "drafted": 5
@@ -556,20 +556,20 @@
      "drafted": 3
     },
     {
-     "drafter": "Dan",
-     "pick": "Florida Panthers",
+     "drafter": "DT",
+     "pick": "Dallas Stars",
      "rank": 8,
      "points": 5,
      "bonus": 0,
-     "drafted": 1
+     "drafted": 4
     },
     {
-     "drafter": "DT",
-     "pick": "Dallas Stars",
+     "drafter": "Dan",
+     "pick": "Florida Panthers",
      "rank": 9,
      "points": 4,
      "bonus": 0,
-     "drafted": 4
+     "drafted": 1
     },
     {
      "drafter": "Yestin",
@@ -1571,7 +1571,7 @@
    "name": "AFL",
    "window": "Mar \u2013 Sep 2027",
    "note": "finals depth > ladder",
-   "source": "feed error: HTTPError: HTTP Error 403: Forbidden",
+   "source": "awaiting feed",
    "start": "2027-03",
    "rows": [
     {
@@ -1960,11 +1960,11 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 60,
+   "inplay": 59,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 60
+   "total": 59
   },
   {
    "pos": 2,
@@ -2014,20 +2014,20 @@
   {
    "pos": 7,
    "drafter": "DT",
-   "inplay": 37,
+   "inplay": 38,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 37
+   "total": 38
   },
   {
    "pos": 8,
    "drafter": "Sam",
-   "inplay": 37,
+   "inplay": 38,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 37
+   "total": 38
   },
   {
    "pos": 9,
@@ -2041,11 +2041,11 @@
   {
    "pos": 10,
    "drafter": "Ben Callow",
-   "inplay": 34,
+   "inplay": 33,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 34
+   "total": 33
   },
   {
    "pos": 11,
