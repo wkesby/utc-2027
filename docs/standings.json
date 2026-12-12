@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T03:18+00:00",
+ "generated": "2026-12-12T04:34+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -87,18 +87,10 @@
      "drafted": 6
     },
     {
-     "drafter": "Will",
-     "pick": "Aston Villa",
-     "rank": 11,
-     "points": 3,
-     "bonus": 0,
-     "drafted": 7
-    },
-    {
      "drafter": "Paps",
      "pick": "Newcastle Utd",
      "rank": 12,
-     "points": 2,
+     "points": 3,
      "bonus": 0,
      "drafted": 9
     },
@@ -106,9 +98,19 @@
      "drafter": "DT",
      "pick": "Man Utd",
      "rank": 19,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "drafted": 5
+    },
+    {
+     "drafter": "Will",
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
+     "bonus": 0,
+     "drafted": 7,
+     "vacant": true,
+     "was": "Aston Villa"
     }
    ]
   },
@@ -185,34 +187,40 @@
     },
     {
      "drafter": "Will",
-     "pick": "VfB Stuttgart",
-     "rank": 12,
-     "points": 3,
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
      "bonus": 0,
-     "drafted": 4
+     "drafted": 4,
+     "vacant": true,
+     "was": "VfB Stuttgart"
     },
     {
      "drafter": "Mike",
-     "pick": "Hoffenheim",
-     "rank": 15,
-     "points": 2,
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
      "bonus": 0,
-     "drafted": 7
+     "drafted": 7,
+     "vacant": true,
+     "was": "Hoffenheim"
     },
     {
      "drafter": "Sam",
-     "pick": "Schalke 04",
-     "rank": 16,
-     "points": 1,
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
      "bonus": 0,
-     "drafted": 11
+     "drafted": 11,
+     "vacant": true,
+     "was": "Schalke 04"
     }
    ]
   },
   "ncaa": {
    "name": "NCAA Football",
    "window": "Aug 2026 \u2013 Jan 2027",
-   "note": "AP Top 25 in play; final: playoff depth > seed",
+   "note": "playoff depth > seed, then AP poll",
    "source": "feed:espn",
    "start": "2026-08",
    "rows": [
@@ -243,7 +251,7 @@
     {
      "drafter": "Will",
      "pick": "Miami",
-     "rank": 6,
+     "rank": 7,
      "points": 8,
      "bonus": 0,
      "drafted": 8
@@ -251,7 +259,7 @@
     {
      "drafter": "Ben Cav",
      "pick": "Indiana",
-     "rank": 8,
+     "rank": 9,
      "points": 7,
      "bonus": 0,
      "drafted": 6
@@ -259,7 +267,7 @@
     {
      "drafter": "Max",
      "pick": "Alabama",
-     "rank": 13,
+     "rank": 14,
      "points": 6,
      "bonus": 0,
      "drafted": 10
@@ -267,7 +275,7 @@
     {
      "drafter": "DT",
      "pick": "Oklahoma",
-     "rank": 17,
+     "rank": 18,
      "points": 5,
      "bonus": 0,
      "drafted": 7
@@ -275,7 +283,7 @@
     {
      "drafter": "Sam",
      "pick": "Oregon",
-     "rank": 20,
+     "rank": 21,
      "points": 4,
      "bonus": 0,
      "drafted": 3
@@ -291,7 +299,7 @@
     {
      "drafter": "Paps",
      "pick": "LSU",
-     "rank": 49,
+     "rank": 50,
      "points": 2,
      "bonus": 0,
      "drafted": 9
@@ -370,36 +378,42 @@
      "drafted": 1
     },
     {
-     "drafter": "Mike",
-     "pick": "New England Patriots",
-     "rank": 16,
-     "points": 4,
-     "bonus": 0,
-     "drafted": 11
-    },
-    {
-     "drafter": "Yestin",
-     "pick": "Baltimore Ravens",
-     "rank": 23,
-     "points": 3,
-     "bonus": 0,
-     "drafted": 5
-    },
-    {
-     "drafter": "Sam",
-     "pick": "Philadelphia Eagles",
-     "rank": 25,
-     "points": 2,
-     "bonus": 0,
-     "drafted": 9
-    },
-    {
      "drafter": "Paps",
      "pick": "LA Chargers",
      "rank": 31,
-     "points": 1,
+     "points": 4,
      "bonus": 0,
      "drafted": 8
+    },
+    {
+     "drafter": "Mike",
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
+     "bonus": 0,
+     "drafted": 11,
+     "vacant": true,
+     "was": "New England Patriots"
+    },
+    {
+     "drafter": "Yestin",
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
+     "bonus": 0,
+     "drafted": 5,
+     "vacant": true,
+     "was": "Baltimore Ravens"
+    },
+    {
+     "drafter": "Sam",
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
+     "bonus": 0,
+     "drafted": 9,
+     "vacant": true,
+     "was": "Philadelphia Eagles"
     }
    ]
   },
@@ -467,36 +481,40 @@
      "drafted": 6
     },
     {
-     "drafter": "Ben Cav",
-     "pick": "Inter Milan",
-     "rank": 13,
-     "points": 4,
-     "bonus": 0,
-     "drafted": 10
-    },
-    {
      "drafter": "Yestin",
      "pick": "Bayern Munich",
      "rank": 18,
-     "points": 3,
+     "points": 4,
      "bonus": 0,
      "drafted": 4
-    },
-    {
-     "drafter": "Dan",
-     "pick": "Atletico Madrid",
-     "rank": 19,
-     "points": 2,
-     "bonus": 0,
-     "drafted": 9
     },
     {
      "drafter": "Ben Callow",
      "pick": "Man Utd",
      "rank": 20,
-     "points": 1,
+     "points": 3,
      "bonus": 0,
      "drafted": 8
+    },
+    {
+     "drafter": "Ben Cav",
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
+     "bonus": 0,
+     "drafted": 10,
+     "vacant": true,
+     "was": "Inter Milan"
+    },
+    {
+     "drafter": "Dan",
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
+     "bonus": 0,
+     "drafted": 9,
+     "vacant": true,
+     "was": "Atletico Madrid"
     }
    ]
   },
@@ -572,28 +590,32 @@
      "drafted": 4
     },
     {
-     "drafter": "Yestin",
-     "pick": "Tampa Bay Lightning",
-     "rank": 11,
-     "points": 3,
-     "bonus": 0,
-     "drafted": 7
-    },
-    {
      "drafter": "Ben Callow",
      "pick": "Washington Capitals",
      "rank": 19,
-     "points": 2,
+     "points": 3,
      "bonus": 0,
      "drafted": 9
     },
     {
      "drafter": "Will",
-     "pick": "Buffalo Sabres",
-     "rank": 22,
-     "points": 1,
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
      "bonus": 0,
-     "drafted": 10
+     "drafted": 10,
+     "vacant": true,
+     "was": "Buffalo Sabres"
+    },
+    {
+     "drafter": "Yestin",
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
+     "bonus": 0,
+     "drafted": 7,
+     "vacant": true,
+     "was": "Tampa Bay Lightning"
     }
    ]
   },
@@ -653,18 +675,10 @@
      "drafted": 7
     },
     {
-     "drafter": "Wayne",
-     "pick": "Denver Nuggets",
-     "rank": 14,
-     "points": 5,
-     "bonus": 0,
-     "drafted": 8
-    },
-    {
      "drafter": "Max",
      "pick": "New York Knicks",
      "rank": 15,
-     "points": 4,
+     "points": 5,
      "bonus": 0,
      "drafted": 4
     },
@@ -672,25 +686,37 @@
      "drafter": "Dan",
      "pick": "Oklahoma City Thunder",
      "rank": 17,
-     "points": 3,
+     "points": 4,
      "bonus": 0,
      "drafted": 1
-    },
-    {
-     "drafter": "Ben Cav",
-     "pick": "Toronto Raptors",
-     "rank": 18,
-     "points": 2,
-     "bonus": 0,
-     "drafted": 9
     },
     {
      "drafter": "Paps",
      "pick": "Cleveland Cavaliers",
      "rank": 20,
-     "points": 1,
+     "points": 3,
      "bonus": 0,
      "drafted": 6
+    },
+    {
+     "drafter": "Ben Cav",
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
+     "bonus": 0,
+     "drafted": 9,
+     "vacant": true,
+     "was": "Toronto Raptors"
+    },
+    {
+     "drafter": "Wayne",
+     "pick": "Vacant",
+     "rank": null,
+     "points": null,
+     "bonus": 0,
+     "drafted": 8,
+     "vacant": true,
+     "was": "Denver Nuggets"
     }
    ]
   },
@@ -1026,11 +1052,13 @@
     },
     {
      "drafter": "Wayne",
-     "pick": "Victoria Mboko",
+     "pick": "Vacant",
      "rank": null,
      "points": null,
      "bonus": 0,
-     "drafted": 11
+     "drafted": 11,
+     "vacant": true,
+     "was": "Victoria Mboko"
     },
     {
      "drafter": "Paps",
@@ -1123,11 +1151,13 @@
     },
     {
      "drafter": "Wayne",
-     "pick": "Chase Elliott",
+     "pick": "Vacant",
      "rank": null,
      "points": null,
      "bonus": 0,
-     "drafted": 10
+     "drafted": 10,
+     "vacant": true,
+     "was": "Chase Elliott"
     },
     {
      "drafter": "Paps",
@@ -1252,11 +1282,13 @@
     },
     {
      "drafter": "Max",
-     "pick": "Broc Feeney",
+     "pick": "Vacant",
      "rank": null,
      "points": null,
      "bonus": 0,
-     "drafted": 1
+     "drafted": 1,
+     "vacant": true,
+     "was": "Broc Feeney"
     },
     {
      "drafter": "Ben Callow",
@@ -1414,11 +1446,13 @@
     },
     {
      "drafter": "Wayne",
-     "pick": "Marc Marquez",
+     "pick": "Vacant",
      "rank": null,
      "points": null,
      "bonus": 0,
-     "drafted": 1
+     "drafted": 1,
+     "vacant": true,
+     "was": "Marc Marquez"
     },
     {
      "drafter": "Paps",
@@ -1960,33 +1994,15 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 58,
+   "inplay": 52,
    "confirmed": 0,
    "bonus": 0,
-   "scored": 7,
-   "total": 58
+   "scored": 5,
+   "total": 52
   },
   {
    "pos": 2,
-   "drafter": "Wayne",
-   "inplay": 49,
-   "confirmed": 0,
-   "bonus": 0,
-   "scored": 7,
-   "total": 49
-  },
-  {
-   "pos": 3,
-   "drafter": "Ben Cav",
-   "inplay": 47,
-   "confirmed": 0,
-   "bonus": 0,
-   "scored": 7,
-   "total": 47
-  },
-  {
-   "pos": 4,
-   "drafter": "Yestin",
+   "drafter": "Max",
    "inplay": 46,
    "confirmed": 0,
    "bonus": 0,
@@ -1994,26 +2010,44 @@
    "total": 46
   },
   {
-   "pos": 5,
-   "drafter": "Max",
-   "inplay": 45,
-   "confirmed": 0,
-   "bonus": 0,
-   "scored": 7,
-   "total": 45
-  },
-  {
-   "pos": 6,
-   "drafter": "Dan",
+   "pos": 3,
+   "drafter": "Wayne",
    "inplay": 44,
    "confirmed": 0,
    "bonus": 0,
-   "scored": 7,
+   "scored": 6,
    "total": 44
   },
   {
+   "pos": 4,
+   "drafter": "Dan",
+   "inplay": 43,
+   "confirmed": 0,
+   "bonus": 0,
+   "scored": 6,
+   "total": 43
+  },
+  {
+   "pos": 5,
+   "drafter": "Ben Cav",
+   "inplay": 41,
+   "confirmed": 0,
+   "bonus": 0,
+   "scored": 5,
+   "total": 41
+  },
+  {
+   "pos": 6,
+   "drafter": "Yestin",
+   "inplay": 41,
+   "confirmed": 0,
+   "bonus": 0,
+   "scored": 5,
+   "total": 41
+  },
+  {
    "pos": 7,
-   "drafter": "Sam",
+   "drafter": "DT",
    "inplay": 38,
    "confirmed": 0,
    "bonus": 0,
@@ -2022,16 +2056,16 @@
   },
   {
    "pos": 8,
-   "drafter": "DT",
-   "inplay": 37,
+   "drafter": "Ben Callow",
+   "inplay": 38,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 37
+   "total": 38
   },
   {
    "pos": 9,
-   "drafter": "Ben Callow",
+   "drafter": "Paps",
    "inplay": 35,
    "confirmed": 0,
    "bonus": 0,
@@ -2040,21 +2074,21 @@
   },
   {
    "pos": 10,
-   "drafter": "Will",
-   "inplay": 34,
+   "drafter": "Sam",
+   "inplay": 35,
    "confirmed": 0,
    "bonus": 0,
-   "scored": 7,
-   "total": 34
+   "scored": 5,
+   "total": 35
   },
   {
    "pos": 11,
-   "drafter": "Paps",
-   "inplay": 29,
+   "drafter": "Will",
+   "inplay": 27,
    "confirmed": 0,
    "bonus": 0,
-   "scored": 7,
-   "total": 29
+   "scored": 4,
+   "total": 27
   }
  ]
 }

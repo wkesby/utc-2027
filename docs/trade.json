@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T04:20+00:00",
+ "generated": "2026-12-12T04:34+00:00",
  "window": "2026-12",
  "title": "Trade window 1 \u2014 December 2026",
  "open": true,
@@ -87,79 +87,589 @@
  "pool": {
   "epl": [
    {
+    "k": "Leeds United",
+    "r": 5,
+    "by": null
+   },
+   {
+    "k": "Hull City",
+    "r": 9,
+    "by": null
+   },
+   {
     "k": "Aston Villa",
-    "r": null,
+    "r": 11,
     "by": "Will"
+   },
+   {
+    "k": "Everton",
+    "r": 13,
+    "by": null
+   },
+   {
+    "k": "Coventry City",
+    "r": 14,
+    "by": null
+   },
+   {
+    "k": "Nottingham Forest",
+    "r": 15,
+    "by": null
+   },
+   {
+    "k": "Fulham",
+    "r": 16,
+    "by": null
+   },
+   {
+    "k": "Ipswich Town",
+    "r": 17,
+    "by": null
+   },
+   {
+    "k": "Sunderland",
+    "r": 18,
+    "by": null
+   },
+   {
+    "k": "Crystal Palace",
+    "r": 20,
+    "by": null
    }
   ],
   "bund": [
    {
+    "k": "FC Augsburg",
+    "r": 8,
+    "by": null
+   },
+   {
+    "k": "Mainz",
+    "r": 9,
+    "by": null
+   },
+   {
+    "k": "Hamburg SV",
+    "r": 11,
+    "by": null
+   },
+   {
     "k": "VfB Stuttgart",
-    "r": null,
+    "r": 12,
     "by": "Will"
    },
    {
+    "k": "FC Cologne",
+    "r": 13,
+    "by": null
+   },
+   {
+    "k": "SC Paderborn 07",
+    "r": 14,
+    "by": null
+   },
+   {
+    "k": "TSG Hoffenheim",
+    "r": 15,
+    "by": "Mike"
+   },
+   {
     "k": "Schalke 04",
-    "r": null,
+    "r": 16,
     "by": "Sam"
    },
    {
-    "k": "Hoffenheim",
-    "r": null,
-    "by": "Mike"
+    "k": "1. FC Union Berlin",
+    "r": 17,
+    "by": null
+   },
+   {
+    "k": "Borussia M\u00f6nchengladbach",
+    "r": 18,
+    "by": null
    }
   ],
   "nfl": [
    {
-    "k": "Philadelphia Eagles",
-    "r": null,
-    "by": "Sam"
+    "k": "Chicago Bears",
+    "r": 3,
+    "by": null
    },
    {
-    "k": "Baltimore Ravens",
-    "r": null,
-    "by": "Yestin"
+    "k": "Minnesota Vikings",
+    "r": 4,
+    "by": null
+   },
+   {
+    "k": "Jacksonville Jaguars",
+    "r": 8,
+    "by": null
+   },
+   {
+    "k": "Pittsburgh Steelers",
+    "r": 9,
+    "by": null
+   },
+   {
+    "k": "Cincinnati Bengals",
+    "r": 10,
+    "by": null
+   },
+   {
+    "k": "New York Giants",
+    "r": 11,
+    "by": null
+   },
+   {
+    "k": "Cleveland Browns",
+    "r": 12,
+    "by": null
+   },
+   {
+    "k": "Green Bay Packers",
+    "r": 12,
+    "by": null
    },
    {
     "k": "New England Patriots",
-    "r": null,
+    "r": 16,
     "by": "Mike"
+   },
+   {
+    "k": "Carolina Panthers",
+    "r": 17,
+    "by": null
+   },
+   {
+    "k": "Washington Commanders",
+    "r": 18,
+    "by": null
+   },
+   {
+    "k": "Houston Texans",
+    "r": 19,
+    "by": null
+   },
+   {
+    "k": "Las Vegas Raiders",
+    "r": 20,
+    "by": null
+   },
+   {
+    "k": "Dallas Cowboys",
+    "r": 21,
+    "by": null
+   },
+   {
+    "k": "New York Jets",
+    "r": 22,
+    "by": null
+   },
+   {
+    "k": "Baltimore Ravens",
+    "r": 23,
+    "by": "Yestin"
+   },
+   {
+    "k": "Tampa Bay Buccaneers",
+    "r": 23,
+    "by": null
+   },
+   {
+    "k": "Philadelphia Eagles",
+    "r": 25,
+    "by": "Sam"
+   },
+   {
+    "k": "Arizona Cardinals",
+    "r": 26,
+    "by": null
+   },
+   {
+    "k": "Indianapolis Colts",
+    "r": 27,
+    "by": null
+   },
+   {
+    "k": "Atlanta Falcons",
+    "r": 28,
+    "by": null
+   },
+   {
+    "k": "New Orleans Saints",
+    "r": 29,
+    "by": null
+   },
+   {
+    "k": "Tennessee Titans",
+    "r": 30,
+    "by": null
+   },
+   {
+    "k": "Miami Dolphins",
+    "r": 32,
+    "by": null
    }
   ],
   "ucl": [
    {
-    "k": "Atletico Madrid",
-    "r": null,
+    "k": "Como",
+    "r": 4,
+    "by": null
+   },
+   {
+    "k": "Real Betis",
+    "r": 5,
+    "by": null
+   },
+   {
+    "k": "Borussia Dortmund",
+    "r": 6,
+    "by": null
+   },
+   {
+    "k": "Sporting CP",
+    "r": 8,
+    "by": null
+   },
+   {
+    "k": "Galatasaray",
+    "r": 12,
+    "by": null
+   },
+   {
+    "k": "Internazionale",
+    "r": 13,
+    "by": "Ben Cav"
+   },
+   {
+    "k": "FC Porto",
+    "r": 14,
+    "by": null
+   },
+   {
+    "k": "Club Brugge",
+    "r": 15,
+    "by": null
+   },
+   {
+    "k": "Villarreal",
+    "r": 16,
+    "by": null
+   },
+   {
+    "k": "Fenerbahce",
+    "r": 17,
+    "by": null
+   },
+   {
+    "k": "Atl\u00e9tico Madrid",
+    "r": 19,
     "by": "Dan"
    },
    {
-    "k": "Inter Milan",
-    "r": null,
-    "by": "Ben Cav"
+    "k": "Shakhtar Donetsk",
+    "r": 21,
+    "by": null
+   },
+   {
+    "k": "LASK Linz",
+    "r": 22,
+    "by": null
+   },
+   {
+    "k": "VfB Stuttgart",
+    "r": 23,
+    "by": null
+   },
+   {
+    "k": "Viking FK",
+    "r": 24,
+    "by": null
+   },
+   {
+    "k": "Napoli",
+    "r": 25,
+    "by": null
+   },
+   {
+    "k": "RB Leipzig",
+    "r": 26,
+    "by": null
+   },
+   {
+    "k": "Lille",
+    "r": 27,
+    "by": null
+   },
+   {
+    "k": "Bodo/Glimt",
+    "r": 28,
+    "by": null
+   },
+   {
+    "k": "AS Roma",
+    "r": 29,
+    "by": null
+   },
+   {
+    "k": "Lens",
+    "r": 30,
+    "by": null
+   },
+   {
+    "k": "PSV Eindhoven",
+    "r": 31,
+    "by": null
+   },
+   {
+    "k": "Slavia Prague",
+    "r": 32,
+    "by": null
+   },
+   {
+    "k": "AEK Athens",
+    "r": 33,
+    "by": null
+   },
+   {
+    "k": "Feyenoord Rotterdam",
+    "r": 34,
+    "by": null
+   },
+   {
+    "k": "Sabah FK",
+    "r": 35,
+    "by": null
+   },
+   {
+    "k": "Slovan Bratislava",
+    "r": 36,
+    "by": null
    }
   ],
   "nhl": [
    {
-    "k": "Buffalo Sabres",
-    "r": null,
-    "by": "Will"
+    "k": "New Jersey Devils",
+    "r": 3,
+    "by": null
+   },
+   {
+    "k": "Nashville Predators",
+    "r": 10,
+    "by": null
    },
    {
     "k": "Tampa Bay Lightning",
-    "r": null,
+    "r": 11,
     "by": "Yestin"
+   },
+   {
+    "k": "Boston Bruins",
+    "r": 12,
+    "by": null
+   },
+   {
+    "k": "St. Louis Blues",
+    "r": 13,
+    "by": null
+   },
+   {
+    "k": "Utah Mammoth",
+    "r": 14,
+    "by": null
+   },
+   {
+    "k": "Winnipeg Jets",
+    "r": 15,
+    "by": null
+   },
+   {
+    "k": "Montreal Canadiens",
+    "r": 16,
+    "by": null
+   },
+   {
+    "k": "New York Islanders",
+    "r": 17,
+    "by": null
+   },
+   {
+    "k": "New York Rangers",
+    "r": 18,
+    "by": null
+   },
+   {
+    "k": "Anaheim Ducks",
+    "r": 20,
+    "by": null
+   },
+   {
+    "k": "Seattle Kraken",
+    "r": 21,
+    "by": null
+   },
+   {
+    "k": "Buffalo Sabres",
+    "r": 22,
+    "by": "Will"
+   },
+   {
+    "k": "San Jose Sharks",
+    "r": 23,
+    "by": null
+   },
+   {
+    "k": "Calgary Flames",
+    "r": 24,
+    "by": null
+   },
+   {
+    "k": "Columbus Blue Jackets",
+    "r": 25,
+    "by": null
+   },
+   {
+    "k": "Los Angeles Kings",
+    "r": 26,
+    "by": null
+   },
+   {
+    "k": "Philadelphia Flyers",
+    "r": 27,
+    "by": null
+   },
+   {
+    "k": "Toronto Maple Leafs",
+    "r": 28,
+    "by": null
+   },
+   {
+    "k": "Pittsburgh Penguins",
+    "r": 29,
+    "by": null
+   },
+   {
+    "k": "Chicago Blackhawks",
+    "r": 30,
+    "by": null
+   },
+   {
+    "k": "Detroit Red Wings",
+    "r": 31,
+    "by": null
+   },
+   {
+    "k": "Vancouver Canucks",
+    "r": 32,
+    "by": null
    }
   ],
   "nba": [
    {
-    "k": "Toronto Raptors",
-    "r": null,
-    "by": "Ben Cav"
+    "k": "Los Angeles Lakers",
+    "r": 3,
+    "by": null
+   },
+   {
+    "k": "Miami Heat",
+    "r": 7,
+    "by": null
+   },
+   {
+    "k": "Memphis Grizzlies",
+    "r": 9,
+    "by": null
+   },
+   {
+    "k": "Portland Trail Blazers",
+    "r": 10,
+    "by": null
+   },
+   {
+    "k": "Atlanta Hawks",
+    "r": 11,
+    "by": null
+   },
+   {
+    "k": "Dallas Mavericks",
+    "r": 12,
+    "by": null
+   },
+   {
+    "k": "Golden State Warriors",
+    "r": 13,
+    "by": null
    },
    {
     "k": "Denver Nuggets",
-    "r": null,
+    "r": 14,
     "by": "Wayne"
+   },
+   {
+    "k": "Orlando Magic",
+    "r": 16,
+    "by": null
+   },
+   {
+    "k": "Toronto Raptors",
+    "r": 18,
+    "by": "Ben Cav"
+   },
+   {
+    "k": "Phoenix Suns",
+    "r": 19,
+    "by": null
+   },
+   {
+    "k": "Chicago Bulls",
+    "r": 21,
+    "by": null
+   },
+   {
+    "k": "Washington Wizards",
+    "r": 22,
+    "by": null
+   },
+   {
+    "k": "Indiana Pacers",
+    "r": 23,
+    "by": null
+   },
+   {
+    "k": "Brooklyn Nets",
+    "r": 24,
+    "by": null
+   },
+   {
+    "k": "New Orleans Pelicans",
+    "r": 25,
+    "by": null
+   },
+   {
+    "k": "Utah Jazz",
+    "r": 26,
+    "by": null
+   },
+   {
+    "k": "Charlotte Hornets",
+    "r": 27,
+    "by": null
+   },
+   {
+    "k": "LA Clippers",
+    "r": 28,
+    "by": null
+   },
+   {
+    "k": "Milwaukee Bucks",
+    "r": 29,
+    "by": null
+   },
+   {
+    "k": "Sacramento Kings",
+    "r": 30,
+    "by": null
    }
   ],
   "tennisW": [
