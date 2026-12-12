@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T04:34+00:00",
+ "generated": "2026-12-12T19:33+00:00",
  "window": "2026-12",
  "title": "Trade window 1 \u2014 December 2026",
  "open": true,
@@ -88,17 +88,17 @@
   "epl": [
    {
     "k": "Leeds United",
-    "r": 5,
+    "r": 6,
     "by": null
    },
    {
     "k": "Hull City",
-    "r": 9,
+    "r": 10,
     "by": null
    },
    {
     "k": "Aston Villa",
-    "r": 11,
+    "r": 12,
     "by": "Will"
    },
    {
@@ -122,12 +122,12 @@
     "by": null
    },
    {
-    "k": "Ipswich Town",
+    "k": "Sunderland",
     "r": 17,
     "by": null
    },
    {
-    "k": "Sunderland",
+    "k": "Ipswich Town",
     "r": 18,
     "by": null
    },
@@ -140,26 +140,26 @@
   "bund": [
    {
     "k": "FC Augsburg",
-    "r": 8,
-    "by": null
-   },
-   {
-    "k": "Mainz",
     "r": 9,
     "by": null
    },
    {
-    "k": "Hamburg SV",
-    "r": 11,
-    "by": null
-   },
-   {
     "k": "VfB Stuttgart",
-    "r": 12,
+    "r": 10,
     "by": "Will"
    },
    {
     "k": "FC Cologne",
+    "r": 11,
+    "by": null
+   },
+   {
+    "k": "Mainz",
+    "r": 12,
+    "by": null
+   },
+   {
+    "k": "Hamburg SV",
     "r": 13,
     "by": null
    },
@@ -500,24 +500,24 @@
     "by": null
    },
    {
-    "k": "Anaheim Ducks",
-    "r": 20,
+    "k": "San Jose Sharks",
+    "r": 19,
     "by": null
    },
    {
-    "k": "Seattle Kraken",
+    "k": "Anaheim Ducks",
     "r": 21,
     "by": null
    },
    {
-    "k": "Buffalo Sabres",
+    "k": "Seattle Kraken",
     "r": 22,
-    "by": "Will"
+    "by": null
    },
    {
-    "k": "San Jose Sharks",
+    "k": "Buffalo Sabres",
     "r": 23,
-    "by": null
+    "by": "Will"
    },
    {
     "k": "Calgary Flames",
