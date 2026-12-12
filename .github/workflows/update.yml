@@ -38,10 +38,10 @@ jobs:
         run: python -m utc.trade || echo "trade sync skipped — the standings still ship"
       - name: Build standings
         run: python -m utc.engine
-      - name: Trash talk (drafted team beaten by an undrafted one)
+      - name: The Commentator (head-to-head results) and the demerit ledger
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python -m utc.trashtalk || echo "trash talk skipped — the standings still ship"
+        run: python -m utc.trashtalk || echo "commentary skipped — the standings still ship"
       - name: Weekly report slot? (first scheduled run after Tue 2pm Melbourne, or a manual run that asks)
         id: slot
         run: |
