@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:33+00:00",
+ "generated": "2026-12-12T22:56+00:00",
  "window": "2026-12",
  "title": "Trade window 1 \u2014 December 2026",
  "open": true,
@@ -61,7 +61,24 @@
    "nfl": "New England Patriots"
   }
  },
- "picks": [],
+ "picks": [
+  {
+   "i": 0,
+   "n": "Will",
+   "s": "nhl",
+   "k": "New Jersey Devils",
+   "by": "Will",
+   "t": "2026-12-12T21:23:00.524Z"
+  },
+  {
+   "i": 1,
+   "n": "Sam",
+   "s": "nfl",
+   "k": "Chicago Bears",
+   "by": "Sam",
+   "t": "2026-12-12T22:09:15.233Z"
+  }
+ ],
  "names": {
   "epl": "EPL",
   "bund": "Bundesliga",
@@ -190,11 +207,6 @@
    }
   ],
   "nfl": [
-   {
-    "k": "Chicago Bears",
-    "r": 3,
-    "by": null
-   },
    {
     "k": "Minnesota Vikings",
     "r": 4,
@@ -450,42 +462,37 @@
   ],
   "nhl": [
    {
-    "k": "New Jersey Devils",
-    "r": 3,
-    "by": null
-   },
-   {
     "k": "Nashville Predators",
     "r": 10,
     "by": null
    },
    {
-    "k": "Tampa Bay Lightning",
+    "k": "Montreal Canadiens",
     "r": 11,
+    "by": null
+   },
+   {
+    "k": "Tampa Bay Lightning",
+    "r": 12,
     "by": "Yestin"
    },
    {
     "k": "Boston Bruins",
-    "r": 12,
-    "by": null
-   },
-   {
-    "k": "St. Louis Blues",
     "r": 13,
     "by": null
    },
    {
-    "k": "Utah Mammoth",
+    "k": "St. Louis Blues",
     "r": 14,
     "by": null
    },
    {
-    "k": "Winnipeg Jets",
+    "k": "Utah Mammoth",
     "r": 15,
     "by": null
    },
    {
-    "k": "Montreal Canadiens",
+    "k": "Winnipeg Jets",
     "r": 16,
     "by": null
    },

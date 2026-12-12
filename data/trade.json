@@ -1,5 +1,5 @@
 {
- "_help": "One trade window. drops: who let go of what (sport key -> the pick exactly as it reads in data/picks.json). order: who goes before whom, one entry per pick — a pick only has to wait for drafters ahead in this order who still need the same sport. picks: filled in by the hourly run from the picks made on the app's Trade page \u2014 don't edit while the window is open; to take a pick back use Undo in the app. locked: sports that can't be traded this window. pool: suggestions for sports with no live table (the app also accepts any typed name). closed: set by the run once every slot is filled; set it by hand to shut a window early.",
+ "_help": "One trade window. drops: who let go of what (sport key -> the pick exactly as it reads in data/picks.json). order: who goes before whom, one entry per pick \u2014 a pick only has to wait for drafters ahead in this order who still need the same sport. picks: filled in by the hourly run from the picks made on the app's Trade page \u2014 don't edit while the window is open; to take a pick back use Undo in the app. locked: sports that can't be traded this window. pool: suggestions for sports with no live table (the app also accepts any typed name). closed: set by the run once every slot is filled; set it by hand to shut a window early.",
  "window": "2026-12",
  "title": "Trade window 1 \u2014 December 2026",
  "locked": [
@@ -59,7 +59,24 @@
   "Wayne",
   "Wayne"
  ],
- "picks": [],
+ "picks": [
+  {
+   "i": 0,
+   "n": "Will",
+   "s": "nhl",
+   "k": "New Jersey Devils",
+   "by": "Will",
+   "t": "2026-12-12T21:23:00.524Z"
+  },
+  {
+   "i": 1,
+   "n": "Sam",
+   "s": "nfl",
+   "k": "Chicago Bears",
+   "by": "Sam",
+   "t": "2026-12-12T22:09:15.233Z"
+  }
+ ],
  "pool": {
   "motogp": [
    "Alex Marquez",

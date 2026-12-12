@@ -117,7 +117,7 @@
    "mlb": "Philadelphia Phillies",
    "nba": "Houston Rockets",
    "nrl": "Newcastle Knights",
-   "nfl": null,
+   "nfl": "Chicago Bears",
    "cycling": "XDS Astana",
    "nascar": "Bubba Wallace",
    "f1": "Pierre Gasly",
@@ -207,7 +207,7 @@
    "ncaa": "Miami",
    "tennisW": "Karolina Muchova",
    "tennisM": "Ben Shelton",
-   "nhl": null,
+   "nhl": "New Jersey Devils",
    "motogp": "Raul Fernandez",
    "v8": "Thomas Randle",
    "f1": "Carlos Sainz"
@@ -517,6 +517,20 @@
    "Paps": 9,
    "Wayne": 10,
    "Sam": 11
+  }
+ },
+ "traded": {
+  "nhl": {
+   "Will": {
+    "out": "Buffalo Sabres",
+    "window": "2026-12"
+   }
+  },
+  "nfl": {
+   "Sam": {
+    "out": "Philadelphia Eagles",
+    "window": "2026-12"
+   }
   }
  }
 }
