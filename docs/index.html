@@ -972,7 +972,11 @@ async function pushOff(){
 // meta/trade-<window>-<NN> — created here, so a slot can only be filled once and everyone
 // sees it straight away; the hourly run referees them into the real rosters (utc/trade.py).
 // While the window is open those documents are the truth: deleting the newest one is Undo.
-let T=null,TLIVE={},TLIVEOK=false,TSEL={slot:-1,s:"",k:""},TARM="",TPOOL=[];
+//
+// The order only binds where it matters: a pick is open as soon as nobody with an empty
+// slot ahead of that drafter still needs the same sport, so nobody waits a turn for a
+// sport only they dropped. slotFor() below is the same rule as utc/trade.py's slot_for().
+let T=null,TLIVE={},TLIVEOK=false,TSEL={who:"",s:"",k:""},TMAN=false,TARM="",TPOOL=[];
 const tOpen=()=>!!(T&&T.open);
 const tComp=s=>(T.names&&T.names[s])||shortName((S.sports[s]||{name:s}).name);
 const tDoc=i=>`trade-${T.window}-${String(i+1).padStart(2,"0")}`;
@@ -1002,7 +1006,7 @@ async function fetchTradeLive(){
       const i=parseInt(id.slice(pre.length),10)-1;
       if(!(i>=0))continue;
       const f=d.fields||{},g=k=>(f[k]||{}).stringValue||(f[k]||{}).timestampValue||"";
-      out[i]={n:g("n"),s:g("s"),k:g("k").trim(),by:g("by"),t:g("t"),doc:d.name};
+      out[i]={n:g("n"),s:g("s"),k:g("k").trim(),by:g("by"),t:g("t"),c:d.createTime||"",doc:d.name};
     }
     tok=j.nextPageToken||"";
     if(!tok)break;
@@ -1012,25 +1016,52 @@ async function fetchTradeLive(){
   return changed;
 }
 function tradeState(){
-  const N=T.order.length,booked=T.picks||[];
-  let picks=booked.map(p=>({...p}));
+  const N=T.order.length;
+  // picks in the order they were made, each knowing its slot
+  let picks=(T.picks||[]).map((p,j)=>({...p,i:p.i!=null?p.i:j}));
   if(tOpen()&&TLIVEOK){            // the slot documents are the truth while the window is open
-    picks=[];
-    for(let i=0;i<N&&TLIVE[i];i++)picks.push({...TLIVE[i],pending:i>=booked.length});
+    const when=p=>Date.parse(p.c||p.t)||0;
+    picks=Object.entries(TLIVE).map(([i,p])=>({...p,i:+i})).filter(p=>p.i<N)
+      .sort((a,b)=>when(a)-when(b)||a.i-b.i);
   }
-  const slot=picks.length,clock=tOpen()&&slot<N?T.order[slot]:null;
+  const at={};picks.forEach(p=>{at[p.i]=p});
   // who holds what: the standings rows, minus every drop of this window, plus its picks
   const held={};
   for(const [k,s] of Object.entries(S.sports)){held[k]={};for(const r of s.rows)if(!r.vacant)held[k][r.drafter]=r.pick}
   for(const [d,dr] of Object.entries(T.drops||{}))for(const s in dr)if(held[s])delete held[s][d];
   picks.forEach(p=>{(held[p.s]=held[p.s]||{})[p.n]=p.k});
+  const locked=T.locked||[];
   const gaps=d=>Object.keys((T.drops||{})[d]||{}).filter(s=>!picks.some(p=>p.n===d&&p.s===s));
-  return {N,picks,slot,clock,held,gaps};
+  // the slot a pick by d in s goes into: the latest of d's empty slots that nobody ahead
+  // with an empty slot and the same gap could affect; -1 while it still depends on someone
+  const slotFor=(d,s)=>{
+    if(!tOpen()||locked.includes(s)||!gaps(d).includes(s))return -1;
+    let best=-1;
+    for(let i=0;i<N;i++){
+      if(at[i])continue;
+      if(T.order[i]===d)best=i;
+      else if(gaps(T.order[i]).includes(s))break;
+    }
+    return best;
+  };
+  // who that pick is waiting on: the first drafter ahead of d's next slot who needs s too
+  const waitOn=(d,s)=>{
+    for(let i=0;i<N;i++){
+      if(at[i])continue;
+      if(T.order[i]===d)return "";
+      if(gaps(T.order[i]).includes(s))return T.order[i];
+    }
+    return "";
+  };
+  const can=d=>gaps(d).filter(s=>slotFor(d,s)>=0);
+  const ready=[...new Set(T.order)].filter(d=>can(d).length);
+  return {N,picks,at,held,gaps,slotFor,waitOn,can,ready,made:picks.length,open:tOpen()&&picks.length<N};
 }
-function tradeCheck(st,s,k){
-  if(!st.clock)return "Every slot is filled";
-  if(!st.gaps(st.clock).includes(s))return `${st.clock} has no vacancy there`;
+function tradeCheck(st,who,s,k){
+  if(!st.open)return "Every slot is filled";
+  if(!st.gaps(who).includes(s))return `${who} has no vacancy there`;
   if((T.locked||[]).includes(s))return `${tComp(s)} is locked for this window`;
+  if(st.slotFor(who,s)<0)return `${who}'s ${tComp(s)} pick has to wait for ${st.waitOn(who,s)||"an earlier pick"}`;
   k=String(k||"").trim();
   if(!k)return "Choose a team or player first";
   if(k.length>(T.maxlen||60))return "That name is too long";
@@ -1039,15 +1070,17 @@ function tradeCheck(st,s,k){
 }
 const tradePool=(st,s)=>((T.pool||{})[s]||[]).filter(r=>!Object.values(st.held[s]||{}).some(h=>tClash(r.k,h)));
 const ord=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:Math.min(n%10,4)%4]||"th");
+const tList=a=>a.length<3?a.join(" and "):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 function tradeBanner(){     // the card on the Ladder and Comps tabs
   if(!T)return "";
-  const st=tradeState(),left=st.N-st.slot,me=myName();
-  const mine=me&&st.clock?T.order.slice(st.slot).indexOf(me):-1;
-  const line=!tOpen()?`${st.slot} pick${st.slot===1?"":"s"} made — see who moved where`
-    :mine===0?`<b style="color:var(--amber)">You're on the clock</b> · pick ${st.slot+1} of ${st.N}`
-    :`${esc(st.clock)} is on the clock · pick ${st.slot+1} of ${st.N}${mine>0?` · you're up in ${mine}`:""}`;
-  return `<div class="card tap" onclick="go('#trade')"${tOpen()&&mine===0?` style="border-color:var(--amber)"`:""}>
-    <div class="row" style="border:0;padding:0"><div class="grow"><div class="nm">🔁 ${tOpen()?"Trade window open":"Trade window — done"}</div>
+  const st=tradeState(),me=myName();
+  const mine=me&&st.open?st.can(me):[],wait=me&&st.open?st.gaps(me).filter(s=>!mine.includes(s)):[];
+  const line=!st.open?`${st.made} pick${st.made===1?"":"s"} made — see who moved where`
+    :mine.length?`<b style="color:var(--amber)">You can pick now</b> · ${mine.map(s=>esc(tComp(s))).join(" · ")}`
+    :`${st.made} of ${st.N} picks made`+(wait.length?` · your ${esc(tComp(wait[0]))} pick waits on ${esc(st.waitOn(me,wait[0]))}`
+      :` · open to ${esc(tList(st.ready.slice(0,3)))}${st.ready.length>3?` +${st.ready.length-3}`:""}`);
+  return `<div class="card tap" onclick="go('#trade')"${mine.length?` style="border-color:var(--amber)"`:""}>
+    <div class="row" style="border:0;padding:0"><div class="grow"><div class="nm">🔁 ${st.open?"Trade window open":"Trade window — done"}</div>
       <div class="lbl">${line}</div></div><div class="tot" style="color:var(--mute)">›</div></div></div>`;
 }
 function renderTrade(){
@@ -1062,32 +1095,40 @@ async function refreshTrade(){
 }
 function drawTrade(){
   const st=tradeState(),me=myName();
-  if(TSEL.slot!==st.slot)TSEL={slot:st.slot,s:"",k:""};         // the board moved: start the form afresh
-  const need=st.clock?st.gaps(st.clock):[];
-  if(st.clock&&!need.includes(TSEL.s))TSEL.s=need[0]||"";
+  // who the form is for: you, the moment you can pick; someone else only after you tap
+  // their name (TMAN) and while they can still pick — never by default
+  if(!st.ready.includes(TSEL.who)||(!TMAN&&TSEL.who!==me)){
+    TSEL={who:st.ready.includes(me)?me:"",s:"",k:""};TMAN=false}
+  const who=TSEL.who,open=who?st.can(who):[],need=who?st.gaps(who):[];
+  if(who&&!open.includes(TSEL.s)){TSEL.s=open[0]||"";TSEL.k=""}
   const rounds=[];let seen=new Set();
   T.order.forEach((n,i)=>{ if(!rounds.length||seen.has(n)){rounds.push([]);seen=new Set()} seen.add(n);rounds[rounds.length-1].push(i) });
-  const last=st.picks.length-1;
+  const newest=st.picks[st.picks.length-1];
   const pickLine=p=>`${esc(p.k)} <span class="lbl">· ${esc(tComp(p.s))}</span>`;
-  const head=!tOpen()?`<div class="lbl" style="margin-top:8px">All done — ${st.slot} pick${st.slot===1?"":"s"} made. The new teams score from the next hourly update.</div>`
-    :`<div style="display:flex;align-items:center;gap:12px;margin-top:10px">${avatar(st.clock,"m")}
-        <div class="grow"><div class="lbl">On the clock · pick ${st.slot+1} of ${st.N}</div>
-          <div class="nm" style="font-size:19px">${esc(st.clock)}${st.clock===me?` <span class="chip live">that's you</span>`:""}</div>
-          <div class="lbl">Needs: ${need.map(s=>esc(tComp(s))).join(" · ")}</div></div></div>`;
+  const mineWait=me&&st.open?st.gaps(me).filter(s=>st.slotFor(me,s)<0):[];
+  const head=!st.open?`<div class="lbl" style="margin-top:8px">All done — ${st.made} pick${st.made===1?"":"s"} made. The new teams score from the next hourly update.</div>`
+    :`<div class="lbl" style="margin:12px 0 4px">${st.made} of ${st.N} picks made · can pick now</div>
+      ${st.ready.map((d,j)=>`<div class="row tap${d===who?" sel trow":""}" onclick="tradeWho(${j})"${d===who?` style="margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:10px"`:""}>
+        ${avatar(d,"s")}<div class="grow"><div class="nm">${esc(d)}${d===me?` <span class="chip live">you</span>`:""}</div>
+          <div class="lbl">${st.can(d).map(s=>esc(tComp(s))).join(" · ")}</div></div>
+        ${d===who?`<span class="chip final">entering</span>`:""}</div>`).join("")}
+      ${me&&!who&&fsReady()?`<div class="lbl" style="margin-top:10px">Entering a pick for someone who isn't on the app? Tap their name.</div>`:""}
+      ${mineWait.length?`<div class="lbl" style="margin-top:10px">${mineWait.map(s=>`Your ${esc(tComp(s))} pick opens once ${esc(st.waitOn(me,s))} has picked ${esc(tComp(s))}, or has used the pick ahead of yours on something else.`).join("<br>")}</div>`:""}`;
   let entry="";
-  if(st.clock){
+  if(st.open&&(who||!me)){
     if(!fsReady())entry=`<div class="card"><b>Picks need the banter wall switched on.</b><div class="lbl" style="margin-top:6px">Until then, send picks to the commissioner.</div></div>`;
     else if(!TLIVEOK)entry=`<div class="card lbl">Checking the board… <span style="text-decoration:underline;cursor:pointer" onclick="refreshTrade()">retry</span></div>`;
     else if(!me)entry=`<div class="card"><div class="h">Who are you?</div>
       <div class="lbl" style="margin-bottom:10px">Once per phone — picks are recorded with the name of whoever entered them.</div>
-      <div class="tiles">${S.drafters.map(d=>`<div class="tile tap" style="text-align:center" onclick="localStorage.setItem('utcName','${esc(d)}');renameSub();drawTrade()">
+      <div class="tiles">${S.drafters.map(d=>`<div class="tile tap" style="text-align:center" onclick="localStorage.setItem('utcName','${esc(d)}');renameSub();TMAN=false;drawTrade()">
         ${avatar(d,"m")}<span style="display:block;margin-top:6px;font-size:13px">${esc(d)}</span></div>`).join("")}</div></div>`;
     else{
       TPOOL=tradePool(st,TSEL.s);
       const listed=TPOOL.some(r=>r.k===TSEL.k),ranked=TPOOL.some(r=>r.r!=null);
-      entry=`<div class="card"><div class="h">${st.clock===me?"Your pick":`Enter ${esc(st.clock)}'s pick`}</div>
-        ${st.clock===me?"":`<div class="lbl" style="margin:-4px 0 10px">You're ${esc(me)} — only do this if ${esc(st.clock)} has told the group what they want.</div>`}
-        <div class="seg">${need.map(s=>`<button class="${s===TSEL.s?"on":""}" onclick="tradeSport('${s}')">${esc(tComp(s))}</button>`).join("")}</div>
+      entry=`<div class="card"><div class="h">${who===me?"Your pick":`Enter ${esc(who)}'s pick`}</div>
+        ${who===me?"":`<div class="lbl" style="margin:-4px 0 10px">You're ${esc(me)} — only do this if ${esc(who)} has told the group what they want.</div>`}
+        <div class="seg">${need.map(s=>open.includes(s)?`<button class="${s===TSEL.s?"on":""}" onclick="tradeSport('${s}')">${esc(tComp(s))}</button>`
+          :`<button disabled style="opacity:.45">${esc(tComp(s))} · after ${esc(st.waitOn(who,s)||"…")}</button>`).join("")}</div>
         <div class="lbl" style="margin-bottom:6px">Available in ${esc(tComp(TSEL.s))}${ranked?" — best placed first":""}</div>
         <div id="tlist" style="max-height:46vh;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:0 10px;margin-bottom:10px">
           ${TPOOL.length?TPOOL.map((r,i)=>`<div class="row tap trow${r.k===TSEL.k?" sel":""}" onclick="tradePick(${i})">
@@ -1097,51 +1138,55 @@ function drawTrade(){
           :`<div class="lbl" style="padding:12px 0">No list for this one yet — type the name below.</div>`}</div>
         <input class="search" id="tfree" maxlength="${T.maxlen||60}" placeholder="Not listed? Type the exact name" value="${listed?"":esc(TSEL.k)}" oninput="tradeType(this.value)">
         <button class="btn" id="tgo" onclick="tradeSubmit()"></button>
-        <div class="lbl" style="margin-top:8px">Nobody else can already hold your pick in ${esc(tComp(TSEL.s))}. Locking in tells the whole group and puts the next drafter on the clock.</div></div>`;
+        <div class="lbl" style="margin-top:8px">Nobody else can already hold your pick in ${esc(tComp(TSEL.s))}. Locking in tells the whole group.</div></div>`;
     }
   }
-  const prob=T.problem&&tOpen()?`<div class="card" style="border-color:var(--red)"><b style="color:var(--red)">Pick ${T.problem.slot+1} was knocked back</b>
-    <div class="lbl" style="margin-top:6px">${esc(T.problem.n)} · ${esc(T.problem.k)} (${esc(tComp(T.problem.s))}) — ${esc(T.problem.why)}. Undo it below and pick again.</div></div>`:"";
+  const pl=T.problem&&tOpen()?TLIVE[T.problem.slot]:null;
+  const prob=pl&&pl.k===T.problem.k?`<div class="card" style="border-color:var(--red)"><b style="color:var(--red)">A pick was knocked back</b>
+    <div class="lbl" style="margin:6px 0 10px">${esc(T.problem.n)} · ${esc(T.problem.k)} (${esc(tComp(T.problem.s))}) — ${esc(T.problem.why)}. Remove it and pick again.</div>
+    ${me&&fsReady()?`<button class="chip" id="tprob" onclick="tradeRemove(${T.problem.slot})">remove it</button>`:""}</div>`:"";
   V().innerHTML=`<div class="back" onclick="go('#ladder')">← Ladder</div>
   <div class="card"><div style="font-size:19px;font-weight:800">🔁 ${esc(T.title||"Trade window")}</div>
-    <div class="lbl" style="margin-top:4px">Drop a pick, then re-draft into the gap — lowest on the ladder picks first, one pick a turn.${(T.locked||[]).length?` Locked: ${T.locked.map(s=>esc(tComp(s))).join(", ")}.`:""}</div>
+    <div class="lbl" style="margin-top:4px">Drop a pick, then re-draft into the gap. Lowest on the ladder goes first, but you only wait for drafters ahead of you who need the same sport — everything else is open straight away.${(T.locked||[]).length?` Locked: ${T.locked.map(s=>esc(tComp(s))).join(", ")}.`:""}</div>
     ${head}</div>
   ${prob}${entry}
   <div class="card"><div class="h">The order</div>
     ${rounds.map((r,ri)=>`<div class="lbl" style="margin:${ri?12:0}px 0 2px">Round ${ri+1}</div>`+r.map(i=>{
-      const p=st.picks[i],n=T.order[i],now=i===st.slot&&st.clock;
-      return `<div class="row"${now?` style="background:var(--panel2);margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:10px"`:""}>
+      const p=st.at[i],n=T.order[i],now=!p&&st.open?st.can(n).filter(s=>st.slotFor(n,s)===i):[];
+      return `<div class="row">
         <div class="pos">${i+1}</div>${avatar(n,"s")}
         <div class="grow"><div class="nm">${esc(n)}</div>
-          <div class="lbl">${p?pickLine(p)+(p.by&&p.by!==p.n?` · entered by ${esc(p.by)}`:""):now?"on the clock":"waiting"}</div></div>
-        ${p&&i===last&&tOpen()&&TLIVEOK&&me&&fsReady()?`<button class="chip" id="tundo" onclick="tradeUndo()">↩ undo</button>`
-          :p?`<span class="chip live">✓</span>`:now?`<span class="chip final">now</span>`:""}</div>`}).join("")).join("")}
+          <div class="lbl">${p?pickLine(p)+(p.by&&p.by!==p.n?` · entered by ${esc(p.by)}`:""):now.length?`open now · ${now.map(s=>esc(tComp(s))).join(" · ")}`:"waiting"}</div></div>
+        ${p&&p===newest&&tOpen()&&TLIVEOK&&me&&fsReady()?`<button class="chip" id="tundo" onclick="tradeUndo()">↩ undo</button>`
+          :p?`<span class="chip live">✓</span>`:now.length?`<span class="chip final">open</span>`:""}</div>`}).join("")).join("")}
+    <div class="lbl" style="margin-top:8px">A pick is filed in the latest of your slots it can go in, so your earlier slots stay free for the sports you have to compete for.</div>
   </div>
   <div class="card"><div class="h">Dropped</div>
     <table><thead><tr><th>Drafter</th><th>Let go</th><th>Now with</th></tr></thead><tbody>
     ${Object.entries(T.drops||{}).map(([d,dr])=>Object.entries(dr).map(([s,team])=>{
-      const who=Object.entries(st.held[s]||{}).find(([,h])=>tClash(team,h));
+      const own=Object.entries(st.held[s]||{}).find(([,h])=>tClash(team,h));
       return `<tr><td><b>${esc(d)}</b></td><td>${esc(team)}<div class="lbl">${esc(tComp(s))}</div></td>
-        <td>${who?esc(who[0]):`<span class="lbl">${tOpen()?"available":"nobody"}</span>`}</td></tr>`}).join("")).join("")}
+        <td>${own?esc(own[0]):`<span class="lbl">${tOpen()?"available":"nobody"}</span>`}</td></tr>`}).join("")).join("")}
     </tbody></table></div>`;
   drawTradeBtn();
 }
 function drawTradeBtn(){
   const b=$("tgo");if(!b)return;
-  const st=tradeState(),k=String(TSEL.k||"").trim();
+  const k=String(TSEL.k||"").trim();
   b.disabled=!k;
-  b.textContent=!k?"Choose a pick above":TARM===TSEL.s+"|"+k?"Tap again to confirm — the group gets notified":`Lock in ${k} for ${st.clock}`;
+  b.textContent=!k?"Choose a pick above":TARM===TSEL.who+"|"+TSEL.s+"|"+k?"Tap again to confirm — the group gets notified":`Lock in ${k} for ${TSEL.who}`;
 }
+function tradeWho(j){const st=tradeState();if(!st.ready[j])return;TSEL={who:st.ready[j],s:"",k:""};TMAN=true;TARM="";drawTrade()}
 function tradeSport(s){TSEL.s=s;TSEL.k="";TARM="";drawTrade()}
 function tradePick(i){
   const r=TPOOL[i];if(!r)return;
-  TSEL.k=r.k;TARM="";
+  TSEL.k=r.k;TMAN=true;TARM="";
   document.querySelectorAll("#tlist .trow").forEach((el,j)=>{el.classList.toggle("sel",j===i);el.querySelector(".tick").textContent=j===i?"✓":""});
   if($("tfree"))$("tfree").value="";
   drawTradeBtn();
 }
 function tradeType(v){
-  TSEL.k=v;TARM="";
+  TSEL.k=v;TMAN=true;TARM="";
   document.querySelectorAll("#tlist .trow").forEach(el=>{el.classList.remove("sel");el.querySelector(".tick").textContent=""});
   drawTradeBtn();
 }
@@ -1151,44 +1196,58 @@ const tradeSay=(x,re)=>{         // onto the wall as the Trade Desk, which pushe
   return fetch(fsURL("/messages"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({fields})}).catch(()=>{});
 };
 async function tradeSubmit(){
-  const st=tradeState(),who=st.clock,s=TSEL.s,k=String(TSEL.k||"").trim(),me=myName();
-  const why=tradeCheck(st,s,k);
+  const st=tradeState(),who=TSEL.who,s=TSEL.s,k=String(TSEL.k||"").trim(),me=myName();
+  const why=tradeCheck(st,who,s,k);
   if(why){toast(why);return}
-  const key=s+"|"+k;
+  const key=who+"|"+s+"|"+k;
   if(TARM!==key){TARM=key;drawTradeBtn();setTimeout(()=>{if(TARM===key){TARM="";drawTradeBtn()}},7000);return}
   TARM="";$("tgo").disabled=true;$("tgo").textContent="Locking in…";
   try{
-    await fetchTradeLive();                        // someone may have filled this slot a second ago
+    await fetchTradeLive();                        // the board may have moved a second ago
     const now=tradeState();
-    if(now.slot!==st.slot||tradeCheck(now,s,k)){toast("The board just moved — have another look");drawTrade();return}
-    const r=await fetch(fsURL("/meta")+"&documentId="+tDoc(st.slot),{method:"POST",headers:{"content-type":"application/json"},
+    if(tradeCheck(now,who,s,k)){toast("The board just moved — have another look");drawTrade();return}
+    const slot=now.slotFor(who,s),before=new Set(now.ready.flatMap(d=>now.can(d).map(x=>d+"|"+x)));
+    const r=await fetch(fsURL("/meta")+"&documentId="+tDoc(slot),{method:"POST",headers:{"content-type":"application/json"},
       body:JSON.stringify({fields:{n:{stringValue:who},s:{stringValue:s},k:{stringValue:k},by:{stringValue:me},
         t:{timestampValue:new Date().toISOString()}}})});
     if(r.status===409){toast("That slot was just filled — have another look");await fetchTradeLive().catch(()=>{});drawTrade();return}
     if(!r.ok)throw r.status;
-    const was=((T.drops||{})[who]||{})[s],next=T.order[st.slot+1];
+    await fetchTradeLive().catch(()=>{});
+    // tell the group, and whoever this pick has just opened the door for
+    const after=tradeState(),was=((T.drops||{})[who]||{})[s];
+    const freed=after.at[slot]?after.ready.filter(d=>d!==who).map(d=>[d,after.can(d).filter(x=>!before.has(d+"|"+x))]).filter(([,x])=>x.length):[];
     tradeSay(`🔁 ${who} picks up ${k} (${tComp(s)})${was&&!tClash(was,k)?`, replacing ${was}`:was?" — straight back where it came from":""}.`
       +(me!==who?` Entered by ${me}.`:"")
-      +(next?` ${next} is on the clock — pick ${st.slot+2} of ${st.N}.`:" That's the last pick — the trade window is done."),next);
-    await fetchTradeLive().catch(()=>{});
+      +(!after.open&&after.at[slot]?" That's the last pick — the trade window is done."
+        :freed.map(([d,x])=>` ${d} can now pick ${tList(x.map(tComp))}.`).join("")+` ${after.at[slot]?after.made:now.made+1} of ${st.N} picks made.`),
+      freed.length?freed[0][0]:"");
+    TSEL.k="";TMAN=false;
     toast("Locked in");drawTrade();window.scrollTo(0,0);
   }catch(e){toast("Didn't go through — try again");drawTrade()}
 }
-async function tradeUndo(){
-  const st=tradeState(),i=st.picks.length-1,p=st.picks[i],b=$("tundo");
+async function tradeDelete(p,btn,arm,say){     // two taps, then the slot document goes
   if(!p||!tOpen())return;
-  if(TARM!=="undo"+i){TARM="undo"+i;if(b){b.textContent="tap again to undo";b.style.color="var(--red)"}
-    setTimeout(()=>{if(TARM==="undo"+i){TARM="";drawTrade()}},6000);return}
+  if(TARM!==arm){TARM=arm;if(btn){btn.textContent="tap again to confirm";btn.style.color="var(--red)"}
+    setTimeout(()=>{if(TARM===arm){TARM="";drawTrade()}},6000);return}
   TARM="";
   try{
-    const doc=(TLIVE[i]||{}).doc;
-    if(!doc)throw 0;
-    const r=await fetch(fsURL(doc),{method:"DELETE"});
+    if(!p.doc)throw 0;
+    const r=await fetch(fsURL(p.doc),{method:"DELETE"});
     if(!r.ok)throw r.status;
-    tradeSay(`↩️ ${p.n}'s pick of ${p.k} (${tComp(p.s)}) was taken back by ${myName()}. ${p.n} is on the clock again — pick ${i+1} of ${st.N}.`,p.n);
+    tradeSay(say,p.n);
     await fetchTradeLive().catch(()=>{});
-    toast("Pick undone");drawTrade();
-  }catch(e){toast("Couldn't undo it — try again");drawTrade()}
+    TMAN=false;toast("Pick removed");drawTrade();
+  }catch(e){toast("Couldn't remove it — try again");drawTrade()}
+}
+function tradeUndo(){     // the newest pick only: nothing made after it can have depended on it
+  const st=tradeState(),p=st.picks[st.picks.length-1];
+  if(!p)return;
+  tradeDelete(TLIVE[p.i],$("tundo"),"undo"+p.i,`↩️ ${p.n}'s pick of ${p.k} (${tComp(p.s)}) was taken back by ${myName()}. ${p.n} can pick ${tComp(p.s)} again.`);
+}
+function tradeRemove(i){  // a pick the hourly referee knocked back
+  const p=TLIVE[i];
+  if(!p)return;
+  tradeDelete(p,$("tprob"),"prob"+i,`↩️ ${p.n}'s pick of ${p.k} (${tComp(p.s)}) broke a rule and was removed by ${myName()}. ${p.n} still has ${tComp(p.s)} to pick.`);
 }
 
 /* ---------------- app wiring ---------------- */

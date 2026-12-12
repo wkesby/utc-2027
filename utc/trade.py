@@ -11,10 +11,20 @@ it is made. This module is the referee behind that:
     python -m utc.trade open   (re)apply the drops in data/trade.json to data/picks.json
 
 The rules a pick has to pass (the app checks the same ones before it lets you lock in):
-  - it is that drafter's turn — slots fill strictly in the posted order
+  - the slot is that drafter's, and still empty
   - the sport is one they dropped a pick in and haven't refilled yet
+  - nobody with an empty slot ahead of that one still has a gap in the same sport — the
+    pick can't depend on a pick an earlier drafter has yet to make
   - nobody else currently holds that team or player in that sport
   - the sport isn't locked for this window (competitions already in their finals)
+
+So the order only binds where it matters. The posted order is still who-goes-before-whom,
+but a drafter doesn't wait for a turn to fill a sport nobody ahead of them needs: Wayne's
+MotoGP pick (only he dropped one) is open from the first minute, while his NBA pick waits
+for Ben Cav, who is ahead of him and also short an NBA team. Each pick is filed in the
+latest of the drafter's slots where that still holds (see slot_for), which keeps their
+earlier slots for the sports they have to compete for. Replayed in slot order, the result
+is always a draft that could have happened one pick at a time.
 
 A dropped pick scores nothing from the moment the window opens until its replacement is
 picked: the slot shows as vacant and the dropped team is back in the pool for anyone with a
@@ -48,11 +58,11 @@ def window(path=TRADE):
         t = _load(path)
     except (OSError, ValueError):
         return None
-    return t if t.get("window") and t.get("order") else None
-
-
-def is_open(t):
-    return bool(t) and not t.get("closed") and len(t.get("picks", [])) < len(t["order"])
+    if not (t.get("window") and t.get("order")):
+        return None
+    for j, p in enumerate(t.get("picks", [])):      # picks recorded before slots could fill out of order
+        p.setdefault("i", j)
+    return t
 
 
 def slot_id(t, i):
@@ -82,11 +92,47 @@ def clash(a, b):
 
 # ---------------------------------------------------------------- state
 
-def gaps(t, drafter, upto=None):
+def gaps(t, drafter):
     """Sports this drafter still has to refill, in the order they were listed as dropped."""
-    made = t.get("picks", [])[:upto]
-    filled = {p["s"] for p in made if p["n"] == drafter}
+    filled = {p["s"] for p in t.get("picks", []) if p["n"] == drafter}
     return [s for s in t.get("drops", {}).get(drafter, {}) if s not in filled]
+
+
+def taken(t):
+    """Slot indexes already filled."""
+    return {p["i"] for p in t.get("picks", [])}
+
+
+def is_open(t):
+    return bool(t) and not t.get("closed") and len(taken(t)) < len(t["order"])
+
+
+def waiting_on(t, slot, sport):
+    """The first drafter with an empty slot ahead of this one who still has a gap in the
+    sport — the pick this one would depend on — or None when the way is clear."""
+    done, owner = taken(t), t["order"][slot]
+    for i in range(slot):
+        n = t["order"][i]
+        if i not in done and n != owner and sport in gaps(t, n):
+            return n
+    return None
+
+
+def slot_for(t, drafter, sport):
+    """The slot a pick by this drafter in this sport goes into: the latest of their empty
+    slots that no earlier drafter's outstanding pick in the sport could affect. None when
+    they have no gap there or the pick still depends on someone ahead of them."""
+    if sport not in gaps(t, drafter):
+        return None
+    done, best = taken(t), None
+    for i, n in enumerate(t["order"]):
+        if i in done:
+            continue
+        if n == drafter:
+            best = i
+        elif sport in gaps(t, n):
+            break                          # everything of theirs after this slot depends on n
+    return best
 
 
 def holders(P, sport):
@@ -94,14 +140,14 @@ def holders(P, sport):
 
 
 def check(P, t, slot, n, s, k):
-    """Why this pick can't stand, or None if it can. P must already carry every earlier
-    pick of the window (apply() does that)."""
+    """Why this pick can't stand, or None if it can. P must already carry every pick of the
+    window made so far (apply() does that)."""
     if t.get("closed"):
         return "the trade window is closed"
-    if slot != len(t.get("picks", [])):
-        return "picks fill in order — an earlier slot is still open"
-    if slot >= len(t["order"]):
-        return "every slot in this window is already filled"
+    if not 0 <= slot < len(t["order"]):
+        return "there is no such slot in this window"
+    if slot in taken(t):
+        return f"slot {slot + 1} is already filled"
     if n != t["order"][slot]:
         return f"slot {slot + 1} belongs to {t['order'][slot]}, not {n}"
     if s not in SPORTS:
@@ -110,6 +156,9 @@ def check(P, t, slot, n, s, k):
         return f"{SPORTS[s][0]} is locked for this window"
     if s not in gaps(t, n):
         return f"{n} has no vacancy in {SPORTS[s][0]}"
+    ahead = waiting_on(t, slot, s)
+    if ahead:
+        return f"{n}'s {SPORTS[s][0]} pick has to wait for {ahead}, who picks first and needs one too"
     k = (k or "").strip()
     if not k or len(k) > MAXLEN:
         return "the pick needs a name (60 characters at most)"
@@ -161,42 +210,54 @@ def live_picks(cfg, t):
                 continue
             f = doc.get("fields", {})
             out[i] = {"n": val(f, "n"), "s": val(f, "s"), "k": val(f, "k").strip(),
-                      "by": val(f, "by"), "t": val(f, "t")}
+                      "by": val(f, "by"), "t": val(f, "t"), "c": doc.get("createTime", "")}
         token = page.get("nextPageToken", "")
         if not token:
             break
     return out
 
 
+def _made(p):
+    """When a slot document was created, as the server stamped it (the phone's own clock
+    only as a fallback), for replaying picks in the order they were actually made."""
+    raw = p.get("c") or p.get("t") or ""
+    m = re.match(r"(\d{4}-\d\d-\d\dT\d\d:\d\d(?::\d\d)?)(\.\d+)?", raw)
+    if not m:
+        return datetime.datetime.min
+    stamp = datetime.datetime.fromisoformat(m.group(1))
+    return stamp + datetime.timedelta(seconds=float(m.group(2) or 0))
+
+
 def sync(P, t, live):
     """Bring the recorded picks into line with the slot documents. Firestore is the truth
-    while the window is open: a pick that was undone in the app (its document deleted) comes
-    back off the books, and each new document is refereed in slot order. Stops at the first
-    pick that breaks a rule and reports it. Returns (changed, problem)."""
-    picks = t.setdefault("picks", [])
-    changed, problem = False, None
-    # undo: trailing recorded picks whose documents are gone. An empty read against a
-    # window with several picks on the books is far more likely a bad read than ten undos.
-    if live or len(picks) <= 1:
-        while picks and len(picks) - 1 not in live:
-            gone = picks.pop()
-            print(f"trade: slot {len(picks) + 1} ({gone['n']} — {gone['k']}) was withdrawn")
-            changed = True
-    elif picks:
+    while the window is open: the books are rebuilt from the documents each run, replayed in
+    the order they were made, so a pick undone in the app (its document deleted) comes back
+    off and each new one is refereed against everything made before it. A pick that breaks
+    a rule is left off the books and reported. Returns (changed, problem)."""
+    before = json.dumps(t.get("picks", []), sort_keys=True)
+    if not live and len(t.get("picks", [])) > 1:
+        # an empty read against a window with several picks on the books is far more
+        # likely a bad read than everyone undoing at once
         print("trade: no slot documents came back — keeping the recorded picks as they are")
+        apply(P, t)
+        return False, None
+    was = {p["i"]: p for p in t.get("picks", [])}
+    t["picks"], problem = [], None
     apply(P, t)
-    while len(picks) < len(t["order"]) and len(picks) in live:
-        i, p = len(picks), live[len(picks)]
+    for i, p in sorted(live.items(), key=lambda kv: (_made(kv[1]), kv[0])):
         why = check(P, t, i, p["n"], p["s"], p["k"])
         if why:
-            problem = {"slot": i, "n": p["n"], "s": p["s"], "k": p["k"], "why": why}
+            problem = problem or {"slot": i, "n": p["n"], "s": p["s"], "k": p["k"], "why": why}
             print(f"trade: slot {i + 1} rejected — {why}")
-            break
-        picks.append(p)
+            continue
+        t["picks"].append({"i": i, "n": p["n"], "s": p["s"], "k": p["k"], "by": p["by"], "t": p["t"]})
         apply(P, t)
-        changed = True
-        print(f"trade: slot {i + 1} — {p['n']} takes {p['k']} ({SPORTS[p['s']][0]})")
-    if len(picks) == len(t["order"]) and not t.get("closed"):
+        if i not in was or was[i]["k"] != p["k"]:
+            print(f"trade: slot {i + 1} — {p['n']} takes {p['k']} ({SPORTS[p['s']][0]})")
+    for i in sorted(set(was) - taken(t)):
+        print(f"trade: slot {i + 1} ({was[i]['n']} — {was[i]['k']}) is off the books")
+    changed = json.dumps(t["picks"], sort_keys=True) != before
+    if len(taken(t)) == len(t["order"]) and not t.get("closed"):
         t["closed"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
         changed = True
         print("trade: every slot is filled — window closed")
@@ -281,7 +342,7 @@ def main(argv):
     if argv[1:] == ["open"]:
         if apply(P, t):
             _save(PICKS, P)
-        print(f"trade: {t['window']} — drops applied; {len(t['order'])} slots, {len(t.get('picks', []))} filled")
+        print(f"trade: {t['window']} — drops applied; {len(t['order'])} slots, {len(taken(t))} filled")
         return
     changed, problem, had_problem = apply(P, t), None, "problem" in t
     if not t.get("closed"):
