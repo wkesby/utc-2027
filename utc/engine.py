@@ -50,25 +50,47 @@ def match(team, table):
     hits = {rank for name, rank in table.items() if (n := norm(name)) and (t in n or n in t)}
     return hits.pop() if len(hits) == 1 else None
 
-def build(picks_path="data/picks.json", overrides_path="data/overrides.json"):
+VACANT = "Vacant"
+
+def build(picks_path="data/picks.json", overrides_path="data/overrides.json", tables_out=None,
+          trade_path="data/trade.json"):
+    """tables_out, when given a dict, is filled with each competition's raw table so the
+    trade pool can be ranked without asking the feeds twice."""
     P, O = load(picks_path), load(overrides_path)
     drafters, picks = P["drafters"], P["picks"]
     N = len(drafters)
+    # Trade windows: a dropped pick leaves its slot vacant (and scoring nothing) until the
+    # replacement is picked; a filled slot remembers what it replaced.
+    try:
+        dropped = (load(trade_path) or {}).get("drops", {})
+    except (OSError, ValueError):
+        dropped = {}
+    traded = P.get("traded", {})
     out = {"generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"),
            "season": P["season"], "drafters": drafters, "sports": {}}
     totals = {d: {"inplay": 0, "confirmed": 0, "bonus": 0, "scored": 0} for d in drafters}
     draft_order = P.get("draft_order", {})
     for key, (name, feed_id, window, note, start) in SPORTS.items():
         table, winners, source = comp_order(key, feed_id, O)
-        drafter_of = {picks[d][key]: d for d in drafters}
-        ranks = {d: (match(picks[d][key], table) if table else None) for d in drafters}
+        if tables_out is not None:
+            tables_out[key] = table
+        drafter_of = {picks[d][key]: d for d in drafters if picks[d].get(key)}
+        ranks = {d: (match(picks[d][key], table) if table and picks[d].get(key) else None)
+                 for d in drafters}
         pts, bon = rank_points(N, ranks), bonus_points(key, winners, drafter_of)
         taken = draft_order.get(key, {})
         rows = []
         for d in drafters:
             p = pts[d]
-            rows.append({"drafter": d, "pick": picks[d][key], "rank": ranks[d], "points": p,
-                         "bonus": bon.get(d, 0), "drafted": taken.get(d)})
+            row = {"drafter": d, "pick": picks[d].get(key) or VACANT, "rank": ranks[d], "points": p,
+                   "bonus": bon.get(d, 0), "drafted": taken.get(d)}
+            if not picks[d].get(key):
+                row["vacant"] = True
+                if dropped.get(d, {}).get(key):
+                    row["was"] = dropped[d][key]
+            elif traded.get(key, {}).get(d):
+                row["was"] = traded[key][d]["out"]
+            rows.append(row)
             if p is not None:
                 bucket = "confirmed" if source == "confirmed" else "inplay"
                 totals[d][bucket] += p + bon.get(d, 0); totals[d]["bonus"] += bon.get(d, 0); totals[d]["scored"] += 1
@@ -169,8 +191,20 @@ def log_history(res, path="docs/history.json"):
         json.dump(hist, f, separators=(",", ":"))
     return len(hist["entries"])
 
+def publish_trade(tables):
+    """The trade page's data: order, drops, picks made, and what is still available."""
+    from . import trade
+    t = trade.window()
+    if not t:
+        return None
+    P = load("data/picks.json")
+    lists = trade.team_lists_for(t) if trade.is_open(t) else {}
+    doc = trade.publish(P, t, tables, lists, t.get("problem"))
+    return f"{len(doc['picks'])} of {len(doc['order'])} slots filled" + ("" if doc["open"] else " (closed)")
+
 if __name__ == "__main__":
-    res = build()
+    tables = {}
+    res = build(tables_out=tables)
     json.dump(res, open("docs/standings.json", "w"), indent=1)
     days = log_history(res)
     try:
@@ -184,3 +218,9 @@ if __name__ == "__main__":
     print("sources:", {k: v["source"] for k, v in res["sports"].items() if not v["source"].startswith("awaiting")})
     print(f"history: {days} day(s) logged")
     print(f"fixtures: {nfx} games with a drafted team (upcoming + recent results)")
+    try:
+        tr = publish_trade(tables)
+    except Exception as e:
+        tr = f"failed ({type(e).__name__}: {e})"
+    if tr:
+        print(f"trade window: {tr}")

@@ -151,13 +151,16 @@ async function dossierFor(name) {
 }
 
 // The sledge patrol: every 10 minutes, overlay ESPN's live scoreboards onto the
-// published fixtures and catch any drafted team freshly beaten by an undrafted one —
-// booking the demerit into /demerits (the app reads it instantly) and posting the
-// sledge to the wall (which the push function above delivers) within minutes of full
-// time, instead of waiting on GitHub's throttled cron. The workflow's trashtalk step
-// stays on as the mirror and safety net: it copies /demerits onto the committed
-// ledger and only sledges what this patrol somehow missed — each side checks the
-// other's ledger before acting, so nothing is ever booked or sledged twice.
+// published fixtures and act on what has just finished, within minutes of full time
+// instead of waiting on GitHub's throttled cron:
+//   - two drafted teams met: The Commentator calls it on the wall (which the push
+//     function above delivers), with the pair's ladder spots and season count to hand;
+//   - a drafted team lost to an undrafted one: a demerit goes into /demerits (the app
+//     reads it instantly). No sledge — The Commentator only calls head-to-heads now.
+// The workflow's trashtalk step stays on as the mirror and safety net: it copies
+// /demerits onto the committed ledger and only calls what this patrol somehow missed —
+// each side checks the other's record (meta/h2h here, docs/trashtalk.json there)
+// before acting, so nothing is ever booked or called twice.
 exports.sledgePatrol = onSchedule({
   schedule: "every 10 minutes",
   region: "australia-southeast1",
@@ -166,34 +169,60 @@ exports.sledgePatrol = onSchedule({
   maxInstances: 1,
 }, async () => {
   const db = admin.firestore();
+  const now = Date.now();
+  const site = async (file, fallback) => {
+    try { return await (await fetch(SITE + file)).json(); } catch (e) { return fallback; }
+  };
   const fx = await (await fetch(SITE + "fixtures.json")).json();
-  const need = sledge.candidates(fx, Date.now());
+  const need = sledge.candidates(fx, now);
   if (!need.length) {
     console.log("no games near full time");
     return;
   }
   const live = {};
   for (const {key, path} of need) {
-    live[key] = await sledge.liveScores(path, Date.now());   // a sport that fails just waits for the next pass
+    live[key] = await sledge.liveScores(path, now);   // a sport that fails just waits for the next pass
   }
+
+  // demerits: booked, not announced
   const beats = sledge.beatsFrom(fx, live);
-  if (!beats.length) {
-    console.log("no defeats by undrafted teams on the boards");
+  if (beats.length) {
+    const published = ((await site("demerits.json", {})).losses || []).map((l) => l.i);
+    for (const b of beats.slice(0, 10)) {
+      const ref = db.doc("demerits/" + b.id.replaceAll("/", "_"));
+      if (published.includes(b.id) || (await ref.get()).exists) continue;
+      await ref.set({i: b.id, d: b.date, dr: b.drafter, team: b.their_team, by: b.beaten_by,
+        sf: b.score_for, sa: b.score_against, comp: b.competition,
+        t: admin.firestore.Timestamp.now()});
+      console.log(`demerit for ${b.drafter}: ${b.their_team} lost to undrafted ${b.beaten_by}`);
+    }
+  }
+
+  // head-to-heads: called on the wall
+  const games = sledge.headsFrom(fx, live, now);
+  if (!games.length) {
+    console.log("no head-to-head results on the boards");
     return;
   }
-  let published = [];
-  try {
-    published = ((await (await fetch(SITE + "demerits.json")).json()).losses || []).map((l) => l.i);
-  } catch (e) { /* ledger unreachable: /demerits dedup still holds */ }
-  for (const b of beats.slice(0, 3)) {
-    const ref = db.doc("demerits/" + b.id.replaceAll("/", "_"));
-    if (published.includes(b.id) || (await ref.get()).exists) continue;
-    await ref.set({i: b.id, d: b.date, dr: b.drafter, team: b.their_team, by: b.beaten_by,
-      sf: b.score_for, sa: b.score_against, comp: b.competition,
-      t: admin.firestore.Timestamp.now()});
-    const text = await sledge.generate({apiKey: ANTHROPIC_API_KEY.value(), beat: b});
-    await db.collection("messages").add({n: cb.NAME, x: text.slice(0, 400),
-      re: String(b.drafter).slice(0, 40), t: admin.firestore.Timestamp.now()});
-    console.log(`sledged ${b.drafter}: ${b.their_team} lost to undrafted ${b.beaten_by}`);
+  const marker = db.doc("meta/h2h");
+  const snap = await marker.get();
+  let mine = (snap.exists && snap.get("done")) || [];
+  const theirs = (await site("trashtalk.json", {})).h2h || [];
+  const fresh = games.filter((g) => !mine.includes(g.id) && !theirs.includes(g.id)).slice(0, 3);
+  if (!fresh.length) {
+    console.log("every head-to-head on the boards has been called");
+    return;
+  }
+  const [ledger, standings] = await Promise.all([site("h2h.json", {}), site("standings.json", {})]);
+  for (const g of fresh) {
+    mine = mine.concat([g.id]).slice(-600);
+    await marker.set({done: mine});            // marked first: a crash costs a line, never a double
+    const text = await sledge.generate({apiKey: ANTHROPIC_API_KEY.value(), game: g,
+      context: sledge.contextFor(g, ledger, standings)});
+    const msg = {n: cb.NAME, x: text.slice(0, 400), t: admin.firestore.Timestamp.now()};
+    if (g.loser) msg.re = String(g.loser.drafter).slice(0, 40);
+    await db.collection("messages").add(msg);
+    console.log(`called ${g.home.drafter} v ${g.away.drafter}: ${g.home.team} ` +
+        `${g.home.score}-${g.away.score} ${g.away.team}`);
   }
 });

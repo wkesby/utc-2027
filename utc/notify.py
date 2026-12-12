@@ -27,14 +27,15 @@ def config():
     return c
 
 
-def fs(c, path, method="GET", body=None):
+def fs(c, path, method="GET", body=None, extra=""):
     """One Firestore REST call. path is either '/collection[/doc]' under the default
-    database, ':runQuery', or a full 'projects/...' resource name (for deletes)."""
+    database, ':runQuery', or a full 'projects/...' resource name (for deletes). extra is
+    any further query string ('pageSize=300') for the calls that take one."""
     fb = c["firebase"]
     base = path if path.startswith("projects/") else \
         f"projects/{fb['projectId']}/databases/(default)/documents{path}"
     req = urllib.request.Request(
-        f"{FS}/{base}?key={fb['apiKey']}",
+        f"{FS}/{base}?key={fb['apiKey']}" + (f"&{extra}" if extra else ""),
         data=json.dumps(body).encode() if body is not None else None,
         method=method, headers={"content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as r:

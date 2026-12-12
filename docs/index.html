@@ -101,6 +101,7 @@ svg.chart{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 .av.l{width:84px;height:84px;font-size:27px;border-width:2px}
 .tap{cursor:pointer;transition:background .15s}
 .tap:active{background:var(--panel2)}
+.trow.sel{background:var(--panel2);margin:0 -10px;padding-left:10px;padding-right:10px}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:13px;margin-bottom:10px;cursor:pointer}
 input.search,textarea.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;
   color:var(--ink);font:inherit;padding:11px 13px;margin-bottom:10px}
@@ -162,15 +163,19 @@ let S=null,H=null,F=null,DM=null,LATEST=null,offline=false;
 /* ---------------- data ---------------- */
 async function load(showToast){
   try{
-    const [s,h,f,dm,c,l]=await Promise.all([
+    const [s,h,f,dm,c,l,t]=await Promise.all([
       fetch("standings.json?"+Date.now()).then(r=>r.ok?r.json():Promise.reject(r.status)),
       fetch("history.json?"+Date.now()).then(r=>r.ok?r.json():{entries:[]}).catch(()=>({entries:[]})),
       fetch("fixtures.json?"+Date.now()).then(r=>r.ok?r.json():{sports:{}}).catch(()=>({sports:{}})),
       fetch("demerits.json?"+Date.now()).then(r=>r.ok?r.json():{losses:[]}).catch(()=>({losses:[]})),
       fetch("config.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),
-      fetch("reports/latest.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
+      fetch("reports/latest.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),
+      fetch("trade.json?"+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)
     ]);
     S=s;H=h;F=f;DM=dm;if(c)CFG=c;if(l&&l.stamp)LATEST=l;offline=false;
+    T=t&&t.order?t:null;
+    // picks made since the last hourly build live in Firestore; pull them in behind the first paint
+    if(tOpen()&&fsReady())fetchTradeLive().then(ch=>{if(ch)render()}).catch(()=>{});
     await mergePatrolDemerits();   // the instant half of the ledger, straight from Firestore
     checkBanter();
     if(showToast)toast("Updated");
@@ -232,7 +237,7 @@ function movement(){ // position change since the previous daily snapshot
 }
 
 /* ---------------- routing ---------------- */
-const routes={ladder:renderLadder,banter:renderBanter,stats:renderStats,fix:renderFixtures,comps:renderComps,me:renderDrafters,demerits:renderDemerits};
+const routes={ladder:renderLadder,banter:renderBanter,stats:renderStats,fix:renderFixtures,comps:renderComps,me:renderDrafters,demerits:renderDemerits,trade:renderTrade};
 function go(hash){ if(location.hash===hash)render(); else location.hash=hash; }
 let lastView=null;
 function render(){
@@ -241,7 +246,7 @@ function render(){
   $("sub").innerHTML=`<span class="dot ${offline?"off":""}"></span><span>${offline?"offline · ":""}updated ${ago(S.generated)}</span><span>·</span><span>${live}/20 scoring</span>`;
   const h=(location.hash||"#ladder").slice(1),[base,arg]=h.split("/");
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",
-    b.dataset.go===base||(base==="comp"&&b.dataset.go==="comps")||(base==="d"&&b.dataset.go==="me")||(base==="report"&&b.dataset.go==="ladder")));
+    b.dataset.go===base||(base==="comp"&&b.dataset.go==="comps")||(base==="d"&&b.dataset.go==="me")||((base==="report"||base==="trade")&&b.dataset.go==="ladder")));
   // a background re-render of the view already on screen (live scores, the 10-minute
   // refresh) keeps its place — only actual navigation starts at the top
   const y=h===lastView?window.scrollY:0;
@@ -258,6 +263,7 @@ function renderLadder(){
   const mv=movement(),lead=S.ladder[0].total||1,P=profiles();
   const top=S.ladder.slice(0,3),medal=["🥇","🥈","🥉"];
   V().innerHTML=`
+  ${tradeBanner()}
   ${LATEST?`<div class="card tap" onclick="go('#report/${esc(LATEST.stamp)}')">
     <div class="row" style="border:0;padding:0"><div class="grow"><div class="nm">📰 ${esc(LATEST.title)}</div>
       <div class="lbl">This week's wrap — the ladder, the movers and the commentary box</div></div><div class="tot" style="color:var(--mute)">›</div></div></div>`:""}
@@ -399,7 +405,7 @@ function scatterCard(rows){
 let compQ="";
 function renderComps(){
   const list=sportOrder();
-  V().innerHTML=`<input class="search" id="q" placeholder="Search competitions or picks…" value="${esc(compQ)}">
+  V().innerHTML=`${tradeBanner()}<input class="search" id="q" placeholder="Search competitions or picks…" value="${esc(compQ)}">
     <div id="clist"></div>`;
   const q=$("q");q.oninput=()=>{compQ=q.value;drawComps()};drawComps();
   function drawComps(){
@@ -429,10 +435,14 @@ function renderComp(key){
   <div class="card"><div class="h">Draft board &amp; standings</div>
     <table><thead><tr><th class="dr">#</th><th>Drafter</th><th>Pick</th><th class="n">Pos</th><th class="n">Pts</th></tr></thead>
     <tbody>${s.rows.map(r=>`<tr class="tap" onclick="go('#d/${encodeURIComponent(r.drafter)}')">
-      <td class="dr">${r.drafted??"—"}</td><td><b>${esc(r.drafter)}</b></td><td>${esc(r.pick)}</td>
+      <td class="dr">${r.drafted??"—"}</td><td><b>${esc(r.drafter)}</b></td><td>${pickCell(r)}</td>
       <td class="n">${r.rank??"—"}</td><td class="n"><b>${r.points??"—"}</b>${r.bonus?` <span class="up">+${r.bonus}</span>`:""}</td></tr>`).join("")}</tbody></table>
-    <div class="lbl" style="margin-top:8px">Sorted by points · <b>#</b> is the order this competition was drafted in.</div></div>`;
+    <div class="lbl" style="margin-top:8px">Sorted by points · <b>#</b> is the order this competition was drafted in${s.rows.some(r=>r.was)?" · ↻ picked up in a trade window":""}.</div></div>`;
 }
+// a pick as the tables show it: a slot emptied in a trade window reads as vacant, and one
+// refilled in a window carries what it replaced
+const pickCell=r=>!r?"—":r.vacant?`<span class="lbl">Vacant${r.was?` — dropped ${esc(r.was)}`:""}</span>`
+  :esc(r.pick)+(r.was?`<div class="lbl">↻ was ${esc(r.was)}</div>`:"");
 
 /* ---------------- fixtures ---------------- */
 let fxFilter="all";
@@ -654,7 +664,7 @@ function renderDrafter(name){
   <div class="card"><div class="h">All 20 picks</div>
     <table><thead><tr><th>Competition</th><th>Pick</th><th class="dr n">#</th><th class="n">Pts</th></tr></thead>
     <tbody>${all.map(({k,s,r})=>`<tr class="tap" onclick="go('#comp/${k}')">
-      <td>${esc(shortName(s.name))}</td><td>${esc(r?r.pick:"—")}</td>
+      <td>${esc(shortName(s.name))}</td><td>${pickCell(r)}</td>
       <td class="dr n">${r&&r.drafted!=null?r.drafted:"—"}</td>
       <td class="n">${r&&r.points!=null?`<b>${r.points}</b>`:`<span class="lbl">${LIVE(s)?"—":"soon"}</span>`}</td></tr>`).join("")}</tbody></table></div>
   ${p.picks.length?`<div class="card"><div class="h">Head to head</div>
@@ -956,6 +966,231 @@ async function pushOff(){
   localStorage.removeItem("utcSub");toast("Notifications off");render();
 }
 
+/* ---------------- trade window ---------------- */
+// docs/trade.json (built hourly) carries the window: who dropped what, the pick order and
+// what is available. Picks themselves are one Firestore document per slot —
+// meta/trade-<window>-<NN> — created here, so a slot can only be filled once and everyone
+// sees it straight away; the hourly run referees them into the real rosters (utc/trade.py).
+// While the window is open those documents are the truth: deleting the newest one is Undo.
+let T=null,TLIVE={},TLIVEOK=false,TSEL={slot:-1,s:"",k:""},TARM="",TPOOL=[];
+const tOpen=()=>!!(T&&T.open);
+const tComp=s=>(T.names&&T.names[s])||shortName((S.sports[s]||{name:s}).name);
+const tDoc=i=>`trade-${T.window}-${String(i+1).padStart(2,"0")}`;
+// name matching, the same way the referee does it: accents and case folded, the alias map
+// applied, and one name "clashes" with another when it is the same words or a shorter run
+// of them ('Lakers' / 'Los Angeles Lakers') — never merely a shared surname.
+const tWords=n=>{const a=(T&&T.alias)||{};
+  return String(a[n]||n||"").normalize("NFKD").replace(/[̀-ͯ]/g,"").toLowerCase()
+    .replace(/\./g,"").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean)};
+function tClash(a,b){
+  const x=tWords(a),y=tWords(b);
+  if(!x.length||!y.length)return false;
+  const [sh,lg]=x.length<=y.length?[x,y]:[y,x];
+  for(let i=0;i+sh.length<=lg.length;i++)if(sh.every((w,j)=>lg[i+j]===w))return true;
+  return false;
+}
+async function fetchTradeLive(){
+  if(!T||!fsReady())return false;
+  const out={},pre=`trade-${T.window}-`;let tok="";
+  for(let n=0;n<5;n++){
+    const r=await fetch(fsURL("/meta")+"&pageSize=300"+(tok?"&pageToken="+encodeURIComponent(tok):""));
+    if(!r.ok)throw r.status;
+    const j=await r.json();
+    for(const d of j.documents||[]){
+      const id=d.name.split("/").pop();
+      if(!id.startsWith(pre))continue;
+      const i=parseInt(id.slice(pre.length),10)-1;
+      if(!(i>=0))continue;
+      const f=d.fields||{},g=k=>(f[k]||{}).stringValue||(f[k]||{}).timestampValue||"";
+      out[i]={n:g("n"),s:g("s"),k:g("k").trim(),by:g("by"),t:g("t"),doc:d.name};
+    }
+    tok=j.nextPageToken||"";
+    if(!tok)break;
+  }
+  const changed=!TLIVEOK||JSON.stringify(out)!==JSON.stringify(TLIVE);
+  TLIVE=out;TLIVEOK=true;
+  return changed;
+}
+function tradeState(){
+  const N=T.order.length,booked=T.picks||[];
+  let picks=booked.map(p=>({...p}));
+  if(tOpen()&&TLIVEOK){            // the slot documents are the truth while the window is open
+    picks=[];
+    for(let i=0;i<N&&TLIVE[i];i++)picks.push({...TLIVE[i],pending:i>=booked.length});
+  }
+  const slot=picks.length,clock=tOpen()&&slot<N?T.order[slot]:null;
+  // who holds what: the standings rows, minus every drop of this window, plus its picks
+  const held={};
+  for(const [k,s] of Object.entries(S.sports)){held[k]={};for(const r of s.rows)if(!r.vacant)held[k][r.drafter]=r.pick}
+  for(const [d,dr] of Object.entries(T.drops||{}))for(const s in dr)if(held[s])delete held[s][d];
+  picks.forEach(p=>{(held[p.s]=held[p.s]||{})[p.n]=p.k});
+  const gaps=d=>Object.keys((T.drops||{})[d]||{}).filter(s=>!picks.some(p=>p.n===d&&p.s===s));
+  return {N,picks,slot,clock,held,gaps};
+}
+function tradeCheck(st,s,k){
+  if(!st.clock)return "Every slot is filled";
+  if(!st.gaps(st.clock).includes(s))return `${st.clock} has no vacancy there`;
+  if((T.locked||[]).includes(s))return `${tComp(s)} is locked for this window`;
+  k=String(k||"").trim();
+  if(!k)return "Choose a team or player first";
+  if(k.length>(T.maxlen||60))return "That name is too long";
+  for(const [d,h] of Object.entries(st.held[s]||{}))if(tClash(k,h))return `${h} already belongs to ${d}`;
+  return "";
+}
+const tradePool=(st,s)=>((T.pool||{})[s]||[]).filter(r=>!Object.values(st.held[s]||{}).some(h=>tClash(r.k,h)));
+const ord=n=>n+(["th","st","nd","rd"][(n%100>10&&n%100<14)?0:Math.min(n%10,4)%4]||"th");
+function tradeBanner(){     // the card on the Ladder and Comps tabs
+  if(!T)return "";
+  const st=tradeState(),left=st.N-st.slot,me=myName();
+  const mine=me&&st.clock?T.order.slice(st.slot).indexOf(me):-1;
+  const line=!tOpen()?`${st.slot} pick${st.slot===1?"":"s"} made — see who moved where`
+    :mine===0?`<b style="color:var(--amber)">You're on the clock</b> · pick ${st.slot+1} of ${st.N}`
+    :`${esc(st.clock)} is on the clock · pick ${st.slot+1} of ${st.N}${mine>0?` · you're up in ${mine}`:""}`;
+  return `<div class="card tap" onclick="go('#trade')"${tOpen()&&mine===0?` style="border-color:var(--amber)"`:""}>
+    <div class="row" style="border:0;padding:0"><div class="grow"><div class="nm">🔁 ${tOpen()?"Trade window open":"Trade window — done"}</div>
+      <div class="lbl">${line}</div></div><div class="tot" style="color:var(--mute)">›</div></div></div>`;
+}
+function renderTrade(){
+  if(!T){V().innerHTML=`<div class="card"><b>No trade window right now.</b>
+    <div class="lbl" style="margin-top:6px">When the commissioner opens one, the drops and the pick order appear here.</div></div>`;return}
+  drawTrade();
+  refreshTrade();
+}
+async function refreshTrade(){
+  if(!T||!tOpen()||!fsReady())return;
+  try{ if(await fetchTradeLive()&&(location.hash||"").startsWith("#trade"))drawTrade(); }catch(e){}
+}
+function drawTrade(){
+  const st=tradeState(),me=myName();
+  if(TSEL.slot!==st.slot)TSEL={slot:st.slot,s:"",k:""};         // the board moved: start the form afresh
+  const need=st.clock?st.gaps(st.clock):[];
+  if(st.clock&&!need.includes(TSEL.s))TSEL.s=need[0]||"";
+  const rounds=[];let seen=new Set();
+  T.order.forEach((n,i)=>{ if(!rounds.length||seen.has(n)){rounds.push([]);seen=new Set()} seen.add(n);rounds[rounds.length-1].push(i) });
+  const last=st.picks.length-1;
+  const pickLine=p=>`${esc(p.k)} <span class="lbl">· ${esc(tComp(p.s))}</span>`;
+  const head=!tOpen()?`<div class="lbl" style="margin-top:8px">All done — ${st.slot} pick${st.slot===1?"":"s"} made. The new teams score from the next hourly update.</div>`
+    :`<div style="display:flex;align-items:center;gap:12px;margin-top:10px">${avatar(st.clock,"m")}
+        <div class="grow"><div class="lbl">On the clock · pick ${st.slot+1} of ${st.N}</div>
+          <div class="nm" style="font-size:19px">${esc(st.clock)}${st.clock===me?` <span class="chip live">that's you</span>`:""}</div>
+          <div class="lbl">Needs: ${need.map(s=>esc(tComp(s))).join(" · ")}</div></div></div>`;
+  let entry="";
+  if(st.clock){
+    if(!fsReady())entry=`<div class="card"><b>Picks need the banter wall switched on.</b><div class="lbl" style="margin-top:6px">Until then, send picks to the commissioner.</div></div>`;
+    else if(!TLIVEOK)entry=`<div class="card lbl">Checking the board… <span style="text-decoration:underline;cursor:pointer" onclick="refreshTrade()">retry</span></div>`;
+    else if(!me)entry=`<div class="card"><div class="h">Who are you?</div>
+      <div class="lbl" style="margin-bottom:10px">Once per phone — picks are recorded with the name of whoever entered them.</div>
+      <div class="tiles">${S.drafters.map(d=>`<div class="tile tap" style="text-align:center" onclick="localStorage.setItem('utcName','${esc(d)}');renameSub();drawTrade()">
+        ${avatar(d,"m")}<span style="display:block;margin-top:6px;font-size:13px">${esc(d)}</span></div>`).join("")}</div></div>`;
+    else{
+      TPOOL=tradePool(st,TSEL.s);
+      const listed=TPOOL.some(r=>r.k===TSEL.k),ranked=TPOOL.some(r=>r.r!=null);
+      entry=`<div class="card"><div class="h">${st.clock===me?"Your pick":`Enter ${esc(st.clock)}'s pick`}</div>
+        ${st.clock===me?"":`<div class="lbl" style="margin:-4px 0 10px">You're ${esc(me)} — only do this if ${esc(st.clock)} has told the group what they want.</div>`}
+        <div class="seg">${need.map(s=>`<button class="${s===TSEL.s?"on":""}" onclick="tradeSport('${s}')">${esc(tComp(s))}</button>`).join("")}</div>
+        <div class="lbl" style="margin-bottom:6px">Available in ${esc(tComp(TSEL.s))}${ranked?" — best placed first":""}</div>
+        <div id="tlist" style="max-height:46vh;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:0 10px;margin-bottom:10px">
+          ${TPOOL.length?TPOOL.map((r,i)=>`<div class="row tap trow${r.k===TSEL.k?" sel":""}" onclick="tradePick(${i})">
+            <div class="pos" style="width:34px;color:var(--mute)">${r.r!=null?ord(r.r):"·"}</div>
+            <div class="grow"><div class="nm">${esc(r.k)}</div>${r.by?`<div class="lbl">dropped by ${esc(r.by)}</div>`:""}</div>
+            <div class="tick" style="color:var(--amber);font-weight:800">${r.k===TSEL.k?"✓":""}</div></div>`).join("")
+          :`<div class="lbl" style="padding:12px 0">No list for this one yet — type the name below.</div>`}</div>
+        <input class="search" id="tfree" maxlength="${T.maxlen||60}" placeholder="Not listed? Type the exact name" value="${listed?"":esc(TSEL.k)}" oninput="tradeType(this.value)">
+        <button class="btn" id="tgo" onclick="tradeSubmit()"></button>
+        <div class="lbl" style="margin-top:8px">Nobody else can already hold your pick in ${esc(tComp(TSEL.s))}. Locking in tells the whole group and puts the next drafter on the clock.</div></div>`;
+    }
+  }
+  const prob=T.problem&&tOpen()?`<div class="card" style="border-color:var(--red)"><b style="color:var(--red)">Pick ${T.problem.slot+1} was knocked back</b>
+    <div class="lbl" style="margin-top:6px">${esc(T.problem.n)} · ${esc(T.problem.k)} (${esc(tComp(T.problem.s))}) — ${esc(T.problem.why)}. Undo it below and pick again.</div></div>`:"";
+  V().innerHTML=`<div class="back" onclick="go('#ladder')">← Ladder</div>
+  <div class="card"><div style="font-size:19px;font-weight:800">🔁 ${esc(T.title||"Trade window")}</div>
+    <div class="lbl" style="margin-top:4px">Drop a pick, then re-draft into the gap — lowest on the ladder picks first, one pick a turn.${(T.locked||[]).length?` Locked: ${T.locked.map(s=>esc(tComp(s))).join(", ")}.`:""}</div>
+    ${head}</div>
+  ${prob}${entry}
+  <div class="card"><div class="h">The order</div>
+    ${rounds.map((r,ri)=>`<div class="lbl" style="margin:${ri?12:0}px 0 2px">Round ${ri+1}</div>`+r.map(i=>{
+      const p=st.picks[i],n=T.order[i],now=i===st.slot&&st.clock;
+      return `<div class="row"${now?` style="background:var(--panel2);margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:10px"`:""}>
+        <div class="pos">${i+1}</div>${avatar(n,"s")}
+        <div class="grow"><div class="nm">${esc(n)}</div>
+          <div class="lbl">${p?pickLine(p)+(p.by&&p.by!==p.n?` · entered by ${esc(p.by)}`:""):now?"on the clock":"waiting"}</div></div>
+        ${p&&i===last&&tOpen()&&TLIVEOK&&me&&fsReady()?`<button class="chip" id="tundo" onclick="tradeUndo()">↩ undo</button>`
+          :p?`<span class="chip live">✓</span>`:now?`<span class="chip final">now</span>`:""}</div>`}).join("")).join("")}
+  </div>
+  <div class="card"><div class="h">Dropped</div>
+    <table><thead><tr><th>Drafter</th><th>Let go</th><th>Now with</th></tr></thead><tbody>
+    ${Object.entries(T.drops||{}).map(([d,dr])=>Object.entries(dr).map(([s,team])=>{
+      const who=Object.entries(st.held[s]||{}).find(([,h])=>tClash(team,h));
+      return `<tr><td><b>${esc(d)}</b></td><td>${esc(team)}<div class="lbl">${esc(tComp(s))}</div></td>
+        <td>${who?esc(who[0]):`<span class="lbl">${tOpen()?"available":"nobody"}</span>`}</td></tr>`}).join("")).join("")}
+    </tbody></table></div>`;
+  drawTradeBtn();
+}
+function drawTradeBtn(){
+  const b=$("tgo");if(!b)return;
+  const st=tradeState(),k=String(TSEL.k||"").trim();
+  b.disabled=!k;
+  b.textContent=!k?"Choose a pick above":TARM===TSEL.s+"|"+k?"Tap again to confirm — the group gets notified":`Lock in ${k} for ${st.clock}`;
+}
+function tradeSport(s){TSEL.s=s;TSEL.k="";TARM="";drawTrade()}
+function tradePick(i){
+  const r=TPOOL[i];if(!r)return;
+  TSEL.k=r.k;TARM="";
+  document.querySelectorAll("#tlist .trow").forEach((el,j)=>{el.classList.toggle("sel",j===i);el.querySelector(".tick").textContent=j===i?"✓":""});
+  if($("tfree"))$("tfree").value="";
+  drawTradeBtn();
+}
+function tradeType(v){
+  TSEL.k=v;TARM="";
+  document.querySelectorAll("#tlist .trow").forEach(el=>{el.classList.remove("sel");el.querySelector(".tick").textContent=""});
+  drawTradeBtn();
+}
+const tradeSay=(x,re)=>{         // onto the wall as the Trade Desk, which pushes it to every phone
+  const fields={n:{stringValue:"Trade Desk"},x:{stringValue:x.slice(0,400)},t:{timestampValue:new Date().toISOString()}};
+  if(re)fields.re={stringValue:re};
+  return fetch(fsURL("/messages"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({fields})}).catch(()=>{});
+};
+async function tradeSubmit(){
+  const st=tradeState(),who=st.clock,s=TSEL.s,k=String(TSEL.k||"").trim(),me=myName();
+  const why=tradeCheck(st,s,k);
+  if(why){toast(why);return}
+  const key=s+"|"+k;
+  if(TARM!==key){TARM=key;drawTradeBtn();setTimeout(()=>{if(TARM===key){TARM="";drawTradeBtn()}},7000);return}
+  TARM="";$("tgo").disabled=true;$("tgo").textContent="Locking in…";
+  try{
+    await fetchTradeLive();                        // someone may have filled this slot a second ago
+    const now=tradeState();
+    if(now.slot!==st.slot||tradeCheck(now,s,k)){toast("The board just moved — have another look");drawTrade();return}
+    const r=await fetch(fsURL("/meta")+"&documentId="+tDoc(st.slot),{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({fields:{n:{stringValue:who},s:{stringValue:s},k:{stringValue:k},by:{stringValue:me},
+        t:{timestampValue:new Date().toISOString()}}})});
+    if(r.status===409){toast("That slot was just filled — have another look");await fetchTradeLive().catch(()=>{});drawTrade();return}
+    if(!r.ok)throw r.status;
+    const was=((T.drops||{})[who]||{})[s],next=T.order[st.slot+1];
+    tradeSay(`🔁 ${who} picks up ${k} (${tComp(s)})${was&&!tClash(was,k)?`, replacing ${was}`:was?" — straight back where it came from":""}.`
+      +(me!==who?` Entered by ${me}.`:"")
+      +(next?` ${next} is on the clock — pick ${st.slot+2} of ${st.N}.`:" That's the last pick — the trade window is done."),next);
+    await fetchTradeLive().catch(()=>{});
+    toast("Locked in");drawTrade();window.scrollTo(0,0);
+  }catch(e){toast("Didn't go through — try again");drawTrade()}
+}
+async function tradeUndo(){
+  const st=tradeState(),i=st.picks.length-1,p=st.picks[i],b=$("tundo");
+  if(!p||!tOpen())return;
+  if(TARM!=="undo"+i){TARM="undo"+i;if(b){b.textContent="tap again to undo";b.style.color="var(--red)"}
+    setTimeout(()=>{if(TARM==="undo"+i){TARM="";drawTrade()}},6000);return}
+  TARM="";
+  try{
+    const doc=(TLIVE[i]||{}).doc;
+    if(!doc)throw 0;
+    const r=await fetch(fsURL(doc),{method:"DELETE"});
+    if(!r.ok)throw r.status;
+    tradeSay(`↩️ ${p.n}'s pick of ${p.k} (${tComp(p.s)}) was taken back by ${myName()}. ${p.n} is on the clock again — pick ${i+1} of ${st.N}.`,p.n);
+    await fetchTradeLive().catch(()=>{});
+    toast("Pick undone");drawTrade();
+  }catch(e){toast("Couldn't undo it — try again");drawTrade()}
+}
+
 /* ---------------- app wiring ---------------- */
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go("#"+b.dataset.go));
 addEventListener("hashchange",render);
@@ -972,6 +1207,8 @@ $("share").onclick=async()=>{
 // live scores: while fixtures or a drafter page is on screen, sweep ESPN every minute
 setInterval(()=>{ const base=(location.hash||"#ladder").slice(1).split("/")[0];
   if(!document.hidden&&(base==="fix"||base==="d"))refreshLive(); },6e4);
+// trade window: while the Trade page is on screen, look for new picks every 20 seconds
+setInterval(()=>{ if(!document.hidden&&(location.hash||"").startsWith("#trade"))refreshTrade(); },2e4);
 // iOS keyboard: it shrinks only the visual viewport and shoves the page up, leaving a
 // position:fixed bar stranded mid-screen while you type on the wall. While the keyboard
 // is up, pin the nav to the visible bottom edge (riding above the keyboard); the moment

@@ -1,25 +1,32 @@
-"""Rubs it in when a drafted team loses to a team nobody wanted: each run scans the fresh
-fixtures results for a drafter beaten by an undrafted side, has Claude write the sledge, and
-posts it to the banter wall aimed at the loser — the wall's own push pipeline (the instant
-Cloud Function, with the 5-minute workflow as safety net) then delivers it to every phone.
-A seen-file keeps every defeat to one sledge, no API key falls back to templates, and like
-the rest of the notify chain this must never break the workflow that calls it.
+"""The Commentator calls the head-to-heads: whenever two drafted teams play each other,
+one line goes on the banter wall about the result — credit to the winner's owner, a sledge
+for the loser's, armed with where the pair sit on the ladder and how their season's
+head-to-heads stand. The wall's own push pipeline (the instant Cloud Function, with the
+5-minute workflow as safety net) then delivers it to every phone. Claude writes the line
+when ANTHROPIC_API_KEY is set; templates otherwise. A seen-file keeps every game to one
+post, and like the rest of the notify chain this must never break the workflow that calls it.
+
+Losses to teams nobody drafted used to get the sledge. They no longer get a word — the
+joke had been told a couple of hundred times — but each one still goes on the demerit
+ledger exactly as before.
 
     python -m utc.trashtalk
 """
 import datetime, json, os, random, urllib.request
 from .notify import config, fs
 
-SEEN = "docs/trashtalk.json"
+SEEN = "docs/trashtalk.json"    # {"done": old undrafted-loss sledges, "h2h": games already called}
 LEDGER = "docs/demerits.json"   # the demerit ledger the app's shame page reads
+H2H = "docs/h2h.json"           # every head-to-head result of the season, for the running tallies
 NAME = "The Commentator"     # posts under this name on the wall; no drafter subscribes as it,
-                             # so every phone gets the push — the roasted drafter's included
+                             # so every phone gets the push — both owners' included
 PER_RUN = 3                  # a big weekend drains over the following hourly runs
+FRESH_HOURS = 36             # a result older than this is recorded but no longer worth a post
 
 
 def beats(fx):
-    """Finished games where a drafted team lost to an undrafted one. Head-to-head games are
-    the drafters' own fight — the wall handles those without help."""
+    """Finished games where a drafted team lost to an undrafted one — the demerit ledger's
+    offences. Head-to-head games are heads()' business."""
     out = []
     for s in fx.get("sports", {}).values():
         for g in s.get("games", []):
@@ -44,21 +51,105 @@ def beats(fx):
     return out
 
 
-def _claude(b):
+def heads(fx):
+    """Finished games between two drafted teams, draws included."""
+    out = []
+    for s in fx.get("sports", {}).values():
+        for g in s.get("games", []):
+            if g.get("st") != "post" or not (g.get("hd") and g.get("ad")) or g["hd"] == g["ad"]:
+                continue
+            try:
+                hs, aws = float(g["hs"]), float(g["as"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            home = {"drafter": g["hd"], "team": g["h"], "score": str(g["hs"])}
+            away = {"drafter": g["ad"], "team": g["a"], "score": str(g["as"])}
+            row = {"id": g.get("i") or f"{g['d']}|{g['h']}|{g['a']}", "date": g["d"],
+                   "competition": s.get("name", "").split(" (")[0], "home": home, "away": away}
+            if hs != aws:
+                row["winner"], row["loser"] = (home, away) if hs > aws else (away, home)
+            out.append(row)
+    return sorted(out, key=lambda r: r["date"])
+
+
+def keep(games, path=H2H):
+    """Every head-to-head result goes on a season ledger, keyed by game id, so the
+    commentary can quote the running count between any two drafters. Returns the ledger."""
+    try:
+        with open(path) as f:
+            led = json.load(f)
+    except (OSError, ValueError):
+        led = {"games": []}
+    known = {g["i"] for g in led["games"]}
+    new = [{"i": g["id"], "d": g["date"], "comp": g["competition"],
+            "h": g["home"]["drafter"], "ht": g["home"]["team"], "hs": g["home"]["score"],
+            "a": g["away"]["drafter"], "at": g["away"]["team"], "as": g["away"]["score"]}
+           for g in games if g["id"] not in known]
+    if new:
+        led["games"] = sorted(led["games"] + new, key=lambda g: g["d"])
+        with open(path, "w") as f:
+            json.dump(led, f, separators=(",", ":"))
+    return led
+
+
+def tally(led, a, b):
+    """(a's wins, b's wins, draws) across every head-to-head the two have had this season."""
+    wa = wb = dr = 0
+    for g in led.get("games", []):
+        if {g["h"], g["a"]} != {a, b}:
+            continue
+        try:
+            hs, aws = float(g["hs"]), float(g["as"])
+        except (TypeError, ValueError):
+            continue
+        if hs == aws:
+            dr += 1
+        elif (g["h"] if hs > aws else g["a"]) == a:
+            wa += 1
+        else:
+            wb += 1
+    return wa, wb, dr
+
+
+def context(g, led, S=None):
+    """What The Commentator knows beyond the score: the pair's season count (this game
+    included) and where each sits on the ladder."""
+    a, b = (g.get("winner") or g["home"])["drafter"], (g.get("loser") or g["away"])["drafter"]
+    wa, wb, dr = tally(led, a, b)
+    out = {"season_head_to_head": {a: wa, b: wb, "draws": dr}}
+    pos = {r["drafter"]: r["pos"] for r in (S or {}).get("ladder", [])}
+    if a in pos and b in pos:
+        out["ladder_position"] = {a: pos[a], b: pos[b], "of": len(pos)}
+    return out
+
+
+SYSTEM = ("You are The Commentator on the banter wall of an 11-mate Australian sports tipping "
+          "comp (the UTC: each drafter picked one team per competition, so when two drafted "
+          "teams meet it is one mate against another). Two drafters' teams have just played "
+          "each other. Call it in one line: if there was a winner, give their owner his due "
+          "and sledge the loser's owner about it; if it was a draw, have a go at both. You "
+          "may lean on the ladder positions or the season head-to-head count when they make "
+          "the line better. Reply with the line only: plain text, under 50 words, PG, Aussie "
+          "tone, first names only, no emojis, no hashtags, no quotes, no preamble. Use only "
+          "the facts given; never invent details.")
+
+
+def _facts(g, ctx):
+    side = lambda x: {"drafter": x["drafter"], "team": x["team"], "score": x["score"]}
+    facts = {"competition": g["competition"], **ctx}
+    if g.get("winner"):
+        facts.update(result="win", winner=side(g["winner"]), loser=side(g["loser"]))
+    else:
+        facts.update(result="draw", home=side(g["home"]), away=side(g["away"]))
+    return facts
+
+
+def _claude(g, ctx):
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         return None
-    body = {"model": "claude-opus-5", "max_tokens": 300,
-            "system": ("You write one-line trash talk for the banter wall of an 11-mate "
-                       "Australian sports tipping comp (the UTC: each drafter picked one team "
-                       "per competition). A drafter's team has just been beaten by a team that "
-                       "nobody bothered to draft. Reply with the sledge only: one line, plain "
-                       "text, under 50 words, PG, Aussie tone, first name only, no emojis, no "
-                       "hashtags, no quotes, no preamble. Use only the facts given; never "
-                       "invent details."),
-            "messages": [{"role": "user", "content": json.dumps(
-                {k: b[k] for k in ("drafter", "their_team", "beaten_by",
-                                   "score_for", "score_against", "competition")})}]}
+    body = {"model": "claude-opus-5", "max_tokens": 300, "system": SYSTEM,
+            "messages": [{"role": "user", "content": json.dumps(_facts(g, ctx))}]}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
                                  headers={"x-api-key": key, "anthropic-version": "2023-06-01",
                                           "content-type": "application/json"})
@@ -71,32 +162,63 @@ def _claude(b):
     return text or None
 
 
-def _template(b, rng):
-    d, team, opp = b["drafter"], b["their_team"], b["beaten_by"]
-    sf, sa, comp = b["score_for"], b["score_against"], b["competition"]
+def _template(g, ctx, rng):
+    comp, h2h = g["competition"], ctx.get("season_head_to_head", {})
+    if not g.get("winner"):
+        a, b = g["home"], g["away"]
+        return rng.choice([
+            f"{comp}: {a['team']} {a['score']}, {b['team']} {b['score']}. {a['drafter']} and {b['drafter']} split it, and neither gets to talk.",
+            f"{a['drafter']}'s {a['team']} and {b['drafter']}'s {b['team']} finish level at {a['score']}-{b['score']}. A head to head with no winner — the group is the loser.",
+            f"Honours even in the {comp}: {a['team']} {a['score']}-{b['score']} {b['team']}. {a['drafter']} and {b['drafter']} can both say they didn't lose, which is about all they can say."])
+    w, l = g["winner"], g["loser"]
+    count = ""
+    if h2h.get(w["drafter"], 0) + h2h.get(l["drafter"], 0) > 1:
+        count = f" That makes it {h2h[w['drafter']]}-{h2h[l['drafter']]} to {w['drafter']} over {l['drafter']} this season."
     return rng.choice([
-        f"{d}'s {team} just lost {sf}-{sa} to {opp} — a team nobody at the draft even wanted. Says it all really.",
-        f"Nobody drafted {opp}. {opp} still beat {d}'s {team} {sa}-{sf}. Sit with that one, {d}.",
-        f"{comp} update: {team} {sf}, {opp} {sa}. Beaten by the undrafted mob. Thoughts are with {d} at this time.",
-        f"{d} spent a draft pick on {team}. {opp} cost nothing and just beat them {sa}-{sf}. The market has spoken."])
+        f"Head to head in the {comp}: {w['drafter']}'s {w['team']} beat {l['drafter']}'s {l['team']} {w['score']}-{l['score']}. {l['drafter']} can explain himself on the wall.",
+        f"{l['drafter']} had {l['team']}. {w['drafter']} had {w['team']}. {w['score']}-{l['score']} says {w['drafter']} had the better draft night.",
+        f"{comp}: {w['team']} {w['score']}, {l['team']} {l['score']}. Bragging rights to {w['drafter']}; {l['drafter']} gets the bill.",
+        f"{w['drafter']} over {l['drafter']}, {w['score']}-{l['score']}, courtesy of {w['team']}. {l['team']} were there too, apparently."]) + count
 
 
-def sledge(b):
+def call(g, ctx):
     """Claude's line when the key is there and it delivers; a template otherwise. The wall's
     rules cap a post at 400 characters, so everything is trimmed to fit."""
     text = None
     try:
-        text = _claude(b)
+        text = _claude(g, ctx)
     except Exception:
         pass
-    return (text or _template(b, random.Random(b["id"])))[:400]
+    return (text or _template(g, ctx, random.Random(g["id"])))[:400]
 
 
-def post(c, b, text):
-    fs(c, "/messages", "POST", {"fields": {
-        "n": {"stringValue": NAME}, "x": {"stringValue": text},
-        "re": {"stringValue": b["drafter"]},
-        "t": {"timestampValue": datetime.datetime.now(datetime.timezone.utc).isoformat()}}})
+def post(c, g, text):
+    """Onto the wall, aimed at the loser's owner; a draw is aimed at nobody."""
+    fields = {"n": {"stringValue": NAME}, "x": {"stringValue": text},
+              "t": {"timestampValue": datetime.datetime.now(datetime.timezone.utc).isoformat()}}
+    if g.get("loser"):
+        fields["re"] = {"stringValue": g["loser"]["drafter"]}
+    fs(c, "/messages", "POST", {"fields": fields})
+
+
+def fresh_enough(g, now=None):
+    try:
+        when = datetime.datetime.fromisoformat(g["date"].replace("Z", "+00:00"))
+    except (KeyError, ValueError):
+        return False
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return now - when < datetime.timedelta(hours=FRESH_HOURS)
+
+
+def patrol_called(c):
+    """Game ids the sledge-patrol Cloud Function has already called (it keeps them on
+    meta/h2h), so a game is never called twice."""
+    try:
+        doc = fs(c, "/meta/h2h")
+        return {v.get("stringValue", "") for v in
+                doc.get("fields", {}).get("done", {}).get("arrayValue", {}).get("values", [])}
+    except Exception:
+        return set()
 
 
 def record(found, path=LEDGER):
@@ -121,9 +243,8 @@ def record(found, path=LEDGER):
 
 
 def remote_losses(c):
-    """Offences the sledge-patrol Cloud Function already booked into /demerits — it
-    catches and sledges defeats within minutes of full time, so this run's job for them
-    is only to mirror the entries onto the committed ledger, never to sledge again."""
+    """Offences the sledge-patrol Cloud Function already booked into /demerits within
+    minutes of full time — this run mirrors them onto the committed ledger."""
     if not c:
         return []
     try:
@@ -147,43 +268,55 @@ def main():
         with open("docs/fixtures.json") as f:
             fx = json.load(f)
     except (OSError, ValueError):
-        print("no fixtures.json — nothing to sledge")
+        print("no fixtures.json — nothing to call")
         return
-    found = beats(fx)
     c = config()
-    remote = remote_losses(c)
+    # the demerit ledger: unchanged, just no longer announced
+    found, remote = beats(fx), remote_losses(c)
     merged = {b["id"]: b for b in remote}
     merged.update({b["id"]: b for b in found})
     print(f"demerits: {record(list(merged.values()))} new offence(s) on the ledger"
           + (f" ({len(remote)} from the patrol)" if remote else ""))
+    # the head-to-heads
+    games = heads(fx)
+    led = keep(games)
+    try:
+        with open(SEEN) as f:
+            seen = json.load(f)
+    except (OSError, ValueError):
+        seen = {}
+    if "h2h" not in seen:            # first run: results already on the board stay uncalled
+        seen["h2h"] = [g["id"] for g in games]
+        json.dump(seen, open(SEEN, "w"))
+        print(f"first run — {len(games)} head-to-head result(s) recorded, none called")
+        return
     if not c:
         print("docs/config.json not filled in — no wall to post to (see README)")
         return
     try:
-        with open(SEEN) as f:
-            seen = json.load(f).get("done", [])
+        with open("docs/standings.json") as f:
+            S = json.load(f)
     except (OSError, ValueError):
-        seen = None
-    if seen is None:                     # first run: old defeats stay unsledged, like notify's marker
-        json.dump({"done": [b["id"] for b in found]}, open(SEEN, "w"))
-        print(f"first run — {len(found)} past defeat(s) recorded, none sledged")
-        return
-    patrolled = {b["id"] for b in remote}
-    fresh = [b for b in found if b["id"] not in seen and b["id"] not in patrolled]
+        S = None
+    called = set(seen["h2h"]) | patrol_called(c)
+    stale = [g["id"] for g in games if g["id"] not in called and not fresh_enough(g)]
+    seen["h2h"] += stale
     posted = 0
-    for b in fresh[:PER_RUN]:
-        text = sledge(b)
+    for g in [g for g in games if g["id"] not in called and g["id"] not in stale][:PER_RUN]:
+        text = call(g, context(g, led, S))
         try:
-            post(c, b, text)
+            post(c, g, text)
         except Exception as e:
-            print(f"post failed for {b['drafter']}: {type(e).__name__}")
+            print(f"post failed for {g['home']['team']} v {g['away']['team']}: {type(e).__name__}")
             continue
-        seen.append(b["id"])
+        seen["h2h"].append(g["id"])
         posted += 1
-        print(f"sledged {b['drafter']} ({b['their_team']} lost to undrafted {b['beaten_by']}): {text}")
-    json.dump({"done": seen[-400:]}, open(SEEN, "w"))
+        print(f"called {g['home']['drafter']} v {g['away']['drafter']} "
+              f"({g['home']['team']} {g['home']['score']}-{g['away']['score']} {g['away']['team']}): {text}")
+    seen["h2h"] = seen["h2h"][-600:]
+    json.dump(seen, open(SEEN, "w"))
     if not posted:
-        print(f"no new defeats by undrafted teams ({len(found)} already sledged or seen)")
+        print(f"no new head-to-head results ({len(games)} in the window, all called or too old)")
 
 
 if __name__ == "__main__":
