@@ -62,13 +62,27 @@ If the deploy complains about the trigger location, the database isn't in `austr
 |---|---|
 | NFL, EPL, Bundesliga, Champions League, NBA, NHL, MLB, NCAA, F1, NASCAR, AFL | NRL, cycling, MotoGP, V8 Supercars, ATP Race, women's tennis, golf, WSL, Champions Cup |
 
+College football follows the comp's rules rather than a league table: once the playoff field is set, the twelve playoff teams lead in order of how far they have gone and then seed, and everyone else follows on the AP poll, its "others receiving votes", then record. Before the field is set the playoff committee's ranking leads from its first week in November, and the AP poll before that.
+
 The ESPN adapter was written without live network access — the first Actions run is its first real test. If a feed misbehaves the page says so and shows nothing for that sport rather than rubbish; add the positions by hand in `overrides.json` and it takes precedence.
 
 ## The commissioner's file: `data/overrides.json`
 - `positions`: `{"nrl": {"Penrith Panthers": 1, ...}}` — current order for sports with no feed (or a broken one).
 - `confirmed`: `{"ncaa": {"Ohio State": 1, ...}}` — **final** order once a competition is over, applying the comp's own tie-breaks. Locks the points.
 - `bonus`: `{"nfl": ["LA Rams"], "golf": ["Scottie Scheffler", "Rory McIlroy"]}` — winners; one entry per competition, major or slam won.
-Trades: edit `data/picks.json` after each window.
+
+## Trade windows
+A window is one file, `data/trade.json`: who dropped what (`drops`), who picks in each slot (`order`), and which sports are closed to trading (`locked`). Commit it and the next hourly run opens the window:
+
+- Every dropped pick leaves its slot **vacant** — it scores nothing until it is refilled — and goes back in the pool for anyone with a gap in that sport, the drafter who dropped it included.
+- The app grows a **Trade** page (card at the top of the Ladder and Comps tabs): who is on the clock, the full order, what was dropped, and what is available in each sport, best placed first. The drafter on the clock picks a sport, taps a team (or types a name that isn't listed) and taps twice to lock it in. Anyone can enter a pick for whoever is on the clock — for picks sent by WhatsApp — and it is recorded who entered it.
+- Each pick is posted to the banter wall by the "Trade Desk", so it reaches every phone with notifications on and names who is up next. **Undo** on the newest pick takes it back.
+- Picks land in Firestore the moment they are made (one `meta/trade-<window>-<NN>` document per slot, so a slot can't be filled twice). The hourly run referees them (`utc/trade.py`: right drafter, a sport they dropped in, nobody else holds the pick) and writes the good ones into `data/picks.json`, so the ladder follows within the hour. A pick that breaks a rule stops the queue and shows on the Trade page in red until it is undone.
+- When the last slot is filled the run stamps `closed` on the file and the page turns into a record of who moved where. Set `"closed"` by hand to shut a window early.
+
+Sports with a live table list every team nobody holds. For the rest, put suggestions under `pool` in `data/trade.json`; any other name can still be typed in. Golf and women's tennis picks traded mid-season keep the points already banked from completed majors and slams — work that into the order you enter in `overrides.json`.
+
+Tests: `python -m unittest discover -s tests -t .` (no network needed).
 
 ## Files
-`utc/sports.py` the 20 competitions · `utc/scoring.py` the points rules · `utc/engine.py` builds `docs/standings.json` · `utc/report.py` weekly text + PNG · `utc/send.py` email · `utc/notify.py` push notifications · `utc/vapid.py` one-off push keygen · `firestore.rules` banter-wall security · `feeds/` adapters · `docs/index.html` the phone app (installable PWA: Share → Add to Home Screen) · `docs/config.json` banter/notification config.
+`utc/sports.py` the 20 competitions · `utc/scoring.py` the points rules · `utc/engine.py` builds `docs/standings.json` · `utc/trade.py` referees trade windows · `utc/report.py` weekly text + PNG · `utc/send.py` email · `utc/notify.py` push notifications · `utc/vapid.py` one-off push keygen · `firestore.rules` banter-wall security · `feeds/` adapters · `docs/index.html` the phone app (installable PWA: Share → Add to Home Screen) · `docs/config.json` banter/notification config.

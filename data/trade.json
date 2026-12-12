@@ -1,0 +1,110 @@
+{
+ "_help": "One trade window. drops: who let go of what (sport key -> the pick exactly as it reads in data/picks.json). order: who picks in each slot, in turn. picks: filled in by the hourly run from the picks made on the app's Trade page \u2014 don't edit while the window is open; to take a pick back use Undo in the app. locked: sports that can't be traded this window. pool: suggestions for sports with no live table (the app also accepts any typed name). closed: set by the run once every slot is filled; set it by hand to shut a window early.",
+ "window": "2026-12",
+ "title": "Trade window 1 \u2014 December 2026",
+ "locked": [
+  "ncaa"
+ ],
+ "drops": {
+  "Will": {
+   "epl": "Aston Villa",
+   "bund": "VfB Stuttgart",
+   "nhl": "Buffalo Sabres"
+  },
+  "Sam": {
+   "bund": "Schalke 04",
+   "nfl": "Philadelphia Eagles"
+  },
+  "Dan": {
+   "ucl": "Atletico Madrid"
+  },
+  "Ben Cav": {
+   "ucl": "Inter Milan",
+   "nba": "Toronto Raptors"
+  },
+  "Max": {
+   "v8": "Broc Feeney"
+  },
+  "Yestin": {
+   "nfl": "Baltimore Ravens",
+   "nhl": "Tampa Bay Lightning"
+  },
+  "Wayne": {
+   "nba": "Denver Nuggets",
+   "motogp": "Marc Marquez",
+   "nascar": "Chase Elliott",
+   "tennisW": "Victoria Mboko"
+  },
+  "Mike": {
+   "bund": "Hoffenheim",
+   "nfl": "New England Patriots"
+  }
+ },
+ "order": [
+  "Will",
+  "Sam",
+  "Dan",
+  "Ben Cav",
+  "Max",
+  "Yestin",
+  "Wayne",
+  "Mike",
+  "Will",
+  "Sam",
+  "Ben Cav",
+  "Yestin",
+  "Wayne",
+  "Mike",
+  "Will",
+  "Wayne",
+  "Wayne"
+ ],
+ "picks": [],
+ "pool": {
+  "motogp": [
+   "Alex Marquez",
+   "Joan Mir",
+   "Toprak Razgatlioglu",
+   "Johann Zarco",
+   "Nicolo Bulega",
+   "Luca Marini",
+   "Diogo Moreira",
+   "David Alonso",
+   "Daniel Holgado",
+   "Senna Agius",
+   "Izan Guevara"
+  ],
+  "v8": [
+   "Andre Heimgartner",
+   "David Reynolds",
+   "Cooper Murray",
+   "Jobe Stewart",
+   "Rylan Gray",
+   "Zach Bates",
+   "Jackson Walls",
+   "Macauley Jones"
+  ],
+  "nascar": [
+   "William Byron",
+   "Austin Cindric",
+   "Daniel Suarez",
+   "Carson Hocevar",
+   "Ryan Preece",
+   "Chris Buescher",
+   "Brad Keselowski",
+   "Josh Berry",
+   "Erik Jones",
+   "Corey Heim"
+  ],
+  "tennisW": [
+   "Elina Svitolina",
+   "Marta Kostyuk",
+   "Maja Chwalinska",
+   "Iva Jovic",
+   "Elise Mertens",
+   "Alexandra Eala",
+   "Sorana Cirstea",
+   "Madison Keys"
+  ]
+ }
+}

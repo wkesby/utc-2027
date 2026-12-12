@@ -2,9 +2,11 @@
 site.api.espn.com refuses API traffic (403 from the CDN for any client) — site.web.api.espn.com
 serves the same JSON. Soccer and racing tables carry an explicit rank; US leagues are ordered
 by win% with playoff seed as the tie-break. College football is the exception: ESPN only
-serves *conference* standings for it, so this module orders it on the AP Top 25 (the poll the
-comp follows in season, refreshed weekly on Sunday/Monday US time), with everyone outside the
-25 falling in behind on win-loss record and then strength of schedule. MLB's 'points' stat is
+serves *conference* standings for it, so this module orders it the way the comp's rules do —
+the playoff field by how deep each team has gone and then by seed, everyone else on the AP
+poll, its "others receiving votes", then win-loss record and strength of schedule. Before the
+field is set, the playoff committee's ranking leads once it starts in November (it, not the
+AP poll, decides who gets in) and the AP Top 25 leads before that. MLB's 'points' stat is
 games-back, not table points —
 championship points are only trusted for racing (championshipPts).
 """
@@ -89,38 +91,172 @@ def _record(entry):
     return int(w or 0), int(l or 0)
 
 
-def ap_ranks(path, season=""):
-    """{team id and name: AP rank} for the current AP Top 25 — the poll this comp follows
-    in season. AP refreshes weekly (Sunday/Monday US time), so the table only moves once a
-    week, which is the point: it is a merit order, not a win-percentage scramble. Keyed by
-    ESPN team id first (exact) with the display name as a fallback key. Returns {} before
-    the season's first poll or if the poll can't be read, so the caller can fall back."""
+def _team_keys(team):
+    """The keys a poll entry is filed under: ESPN team id first (exact), display name second."""
+    name = team.get("displayName") or " ".join(
+        x for x in (team.get("location"), team.get("name")) if x).strip()
+    return [k for k in (str(team.get("id") or ""), name) if k]
+
+
+def polls(path, season=""):
+    """Every poll ESPN publishes for the competition, sorted into the ones the comp uses:
+
+        ap      {team: AP Top 25 rank}
+        others  {team: AP points} for "others receiving votes"
+        cfp     {team: playoff committee rank}        (from early November)
+        seeds   {team: playoff seed}                  (once the 12-team field is set)
+
+    Every map is keyed by ESPN team id with the display name as a fallback key. Anything
+    that can't be read is simply empty, so the caller falls back a step at a time."""
+    out = {"ap": {}, "others": {}, "cfp": {}, "seeds": {}}
     url = f"https://site.web.api.espn.com/apis/site/v2/sports/{path}/rankings"
     if season:
         url += f"?season={season}"
     try:
         data = _get(url)
     except Exception:
-        return {}
+        return out
+
+    def put(table, team, value):
+        for k in _team_keys(team):
+            table.setdefault(k, value)
+
+    seen = set()
     for poll in data.get("rankings") or []:
-        blob = f" {poll.get('type', '')} {poll.get('shortName', '')} {poll.get('name', '')} ".lower()
-        if not (" ap " in blob or "associated press" in blob):
-            continue          # skip the coaches' and playoff-committee polls
-        out = {}
+        kind = str(poll.get("type") or "").lower()
+        blob = f" {kind} {poll.get('shortName', '')} {poll.get('name', '')} ".lower()
+        if kind == "tournament" or "seeding" in blob:
+            what = "seeds"
+        elif kind == "cfp" or "playoff" in blob:
+            what = "cfp"
+        elif kind == "ap" or " ap " in blob or "associated press" in blob:
+            what = "ap"
+        else:
+            continue                                  # the coaches' poll and anything else
+        if what in seen:
+            continue                                  # first of each kind is the current one
+        seen.add(what)
         for r in poll.get("ranks") or []:
-            t = r.get("team") or {}
-            name = t.get("displayName") or " ".join(
-                x for x in (t.get("location"), t.get("name")) if x).strip()
-            cur = r.get("current")
-            if not cur:
+            team, cur = r.get("team") or {}, r.get("current")
+            if what in ("ap", "cfp") and cur:
+                put(out[what], team, int(cur))
+            # The committee poll carries a seed on the playoff teams it ranks; the seedings
+            # poll *is* the field, 1 to 12, and is the only place an automatic qualifier
+            # from outside the committee's 25 shows up (Boise State, 12 seed, 2026).
+            seed = r.get("seed") or (cur if what == "seeds" else None)
+            if what != "ap" and seed:
+                try:
+                    put(out["seeds"], team, int(seed))
+                except (TypeError, ValueError):
+                    pass
+        if what == "ap":
+            for r in poll.get("others") or []:
+                try:
+                    pts = float(r.get("points") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if pts > 0:
+                    put(out["others"], r.get("team") or {}, pts)
+    return out
+
+
+def ap_ranks(path, season=""):
+    """{team id and name: AP rank} for the current AP Top 25, or {} if it can't be read."""
+    return polls(path, season)["ap"]
+
+
+PLAYOFF_ROUNDS = (("national championship", 4), ("semifinal", 3), ("quarterfinal", 2), ("first round", 1))
+
+
+def _playoff_round(event):
+    """1-4 for a College Football Playoff game (first round, quarter, semi, final), else None.
+    ESPN labels them in the event's notes: 'College Football Playoff First Round Game',
+    '... Quarterfinal at the Rose Bowl', and so on. Ordinary bowls carry no playoff label."""
+    comp = (event.get("competitions") or [{}])[0]
+    text = " ".join(str(n.get("headline") or "") for n in
+                    (event.get("notes") or []) + (comp.get("notes") or [])).lower()
+    if "playoff" not in text and "national championship" not in text:
+        return None
+    for label, rnd in PLAYOFF_ROUNDS:
+        if label in text:
+            return rnd
+    return None
+
+
+def _postseason_events(path, season):
+    """Every postseason game of the season. ESPN files the whole bowl season as week 1 of
+    season type 3, so one call covers it; if that ever stops working, fall back to walking
+    the scoreboard a day at a time from mid-December (see scoreboard() on why not a range)."""
+    try:
+        url = (f"https://site.web.api.espn.com/apis/site/v2/sports/{path}/scoreboard"
+               f"?seasontype=3&week=1&groups=80&limit=300" + (f"&dates={season}" if season else ""))
+        events = _get(url).get("events") or []
+        if events:
+            return events
+    except Exception:
+        pass
+    year = int(season) if season else datetime.date.today().year
+    first, last = datetime.date(year, 12, 12), datetime.date(year + 1, 1, 31)
+    today = datetime.date.today()
+    if today < first:
+        return []
+    days = [first + datetime.timedelta(days=n) for n in range((min(today, last) - first).days + 1)]
+
+    def one(day):
+        try:
+            return scoreboard(path, day)
+        except Exception:
+            return []
+
+    with ThreadPoolExecutor(max_workers=SCOREBOARD_WORKERS) as pool:
+        fetched = list(pool.map(one, days))
+    seen, out = set(), []
+    for evs in fetched:
+        for e in evs:
+            if e.get("id") not in seen:
+                seen.add(e.get("id"))
+                out.append(e)
+    return out
+
+
+def playoff_reached(path, season, seeds):
+    """{team: the playoff round a team has reached} — 1 first round, 2 quarter-final,
+    3 semi-final, 4 final, 5 champion. Everyone starts where the bracket puts them (in a
+    12-team field the top four seeds have a bye into the quarter-finals) and each finished
+    playoff game moves its winner on a round and leaves its loser where they fell. If the
+    results can't be read, teams simply stay at their starting round, which orders the
+    field by seed. Byes are worked out from the size of the field — ESPN's own
+    firstRoundBye flag reads false for every team, top four included."""
+    size = len(set(seeds.values()))
+    byes = (1 << max(size - 1, 0).bit_length()) - size if size else 0
+    reached = {k: (2 if seed <= byes else 1) for k, seed in seeds.items()}
+    try:
+        events = _postseason_events(path, season)
+    except Exception:
+        events = []
+    for e in events:
+        rnd = _playoff_round(e)
+        comp = (e.get("competitions") or [{}])[0]
+        done = (comp.get("status") or e.get("status") or {}).get("type", {}).get("completed")
+        sides = comp.get("competitors") or []
+        if not rnd or not done or len(sides) != 2:
+            continue
+        won = [c for c in sides if c.get("winner")]
+        if len(won) != 1:                      # no winner flag: fall back to the score
+            try:
+                a, b = (float(c.get("score") or 0) for c in sides)
+            except (TypeError, ValueError):
                 continue
-            if t.get("id"):
-                out[str(t["id"])] = int(cur)
-            if name:
-                out.setdefault(name, int(cur))
-        if out:
-            return out
-    return {}
+            if a == b:
+                continue
+            won = [sides[0] if a > b else sides[1]]
+        for c in sides:
+            keys = _team_keys(c.get("team") or {})
+            if not any(k in seeds for k in keys):
+                continue                       # not one of the twelve — some other bracket
+            for k in keys:
+                reached[k] = max(reached.get(k, 0), rnd + 1 if c is won[0] else rnd)
+    return reached
 
 
 def sos(path, season=""):
@@ -165,33 +301,50 @@ def _hockey_key(hk):
 
 
 def _college_table(path, season, rows, locs):
-    """College football, ordered the way the comp actually judges it: the AP Top 25 take
-    their poll position, and everyone else falls in behind on win-loss record, then
-    strength of schedule. ESPN's standings endpoint can't do this — it serves *conference*
-    standings, so every 1-0 team ties on win percentage and the tie-break was the team's
-    seed within its own conference, which means nothing across the FBS (it had Texas A&M
-    79th in a week they won by 50). Returns {} if the poll can't be read, so the caller
-    falls back to the generic ordering."""
-    ranked = ap_ranks(path, season)
-    if not ranked:
+    """College football, ordered the way the comp's rules judge it.
+
+    Once the playoff field is set: the twelve playoff teams first, by how far each has gone
+    and then by seed (so before a ball is kicked it is simply seed order, and a team knocked
+    out in the same round as another sits behind the better seed). Everyone else follows on
+    the AP Top 25, then AP "others receiving votes", then win-loss record, then strength of
+    schedule — the rules' order for teams that miss the playoff.
+
+    Before the field is set: the playoff committee's Top 25 leads from the week it first
+    appears, because that ranking — not the AP poll — decides who makes the playoff; AP
+    fills in behind it. Before the committee's first ranking it is the AP poll alone.
+
+    ESPN's standings endpoint can't do any of this — it serves *conference* standings, so
+    every 1-0 team ties on win percentage and the tie-break was the team's seed within its
+    own conference, which means nothing across the FBS (it had Texas A&M 79th in a week they
+    won by 50). Returns {} if no poll can be read, so the caller falls back to the generic
+    ordering."""
+    p = polls(path, season)
+    if not (p["ap"] or p["cfp"] or p["seeds"]):
         return {}
     tough = sos(path, season)
-    top, rest = {}, []
+    seeds = p["seeds"]
+    reached = playoff_reached(path, season, seeds) if seeds else {}
+    keyed = []
     for name, _rank, winpct, _seed, _pts, wins, losses, tid, _hk in rows:
-        ap = ranked.get(tid) or ranked.get(name)
-        if ap:
-            top[name] = int(ap)
-            continue
-        rest.append((name, -(winpct or 0.0), -(wins or 0),
-                     -(tough.get(tid) or tough.get(name) or 0.0)))
-    floor = max(top.values()) if top else 0
-    rest.sort(key=lambda r: (r[1], r[2], r[3], r[0]))
-    out, last, rank = dict(top), None, floor
-    for i, r in enumerate(rest):
-        key = r[1:]                       # record first, then strength of schedule
-        if key != last:
-            rank, last = floor + i + 1, key
-        out[r[0]] = rank
+        get = lambda table: table.get(tid) or table.get(name)
+        seed, cfp, ap, votes = get(seeds), get(p["cfp"]), get(p["ap"]), get(p["others"])
+        if seed:                                   # in the playoff: depth, then seed
+            key = (0, -(get(reached) or 1), seed)
+        elif cfp and not seeds:                    # committee ranking, field not yet set
+            key = (1, cfp)
+        elif ap:
+            key = (2, ap)
+        elif votes:
+            key = (3, -votes)
+        else:
+            key = (4, -(winpct or 0.0), -(wins or 0), -(tough.get(tid) or tough.get(name) or 0.0))
+        keyed.append((key, name))
+    keyed.sort()
+    out, last, rank = {}, None, 0
+    for i, (key, name) in enumerate(keyed):
+        if key != last:                            # equal standing shares a rank
+            rank, last = i + 1, key
+        out[name] = rank
     return _with_locations(out, locs)
 
 
@@ -242,7 +395,7 @@ def standings(path):
         return {}
     with_locations = lambda table: _with_locations(table, locs)
 
-    if path == COLLEGE:                 # the AP poll, not ESPN's conference standings
+    if path == COLLEGE:                 # playoff and polls, not ESPN's conference standings
         table = _college_table(path, season, rows, locs)
         if table:
             return table

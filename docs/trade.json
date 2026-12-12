@@ -1,0 +1,398 @@
+{
+ "generated": "2026-12-12T04:20+00:00",
+ "window": "2026-12",
+ "title": "Trade window 1 \u2014 December 2026",
+ "open": true,
+ "closed": null,
+ "locked": [
+  "ncaa"
+ ],
+ "order": [
+  "Will",
+  "Sam",
+  "Dan",
+  "Ben Cav",
+  "Max",
+  "Yestin",
+  "Wayne",
+  "Mike",
+  "Will",
+  "Sam",
+  "Ben Cav",
+  "Yestin",
+  "Wayne",
+  "Mike",
+  "Will",
+  "Wayne",
+  "Wayne"
+ ],
+ "drops": {
+  "Will": {
+   "epl": "Aston Villa",
+   "bund": "VfB Stuttgart",
+   "nhl": "Buffalo Sabres"
+  },
+  "Sam": {
+   "bund": "Schalke 04",
+   "nfl": "Philadelphia Eagles"
+  },
+  "Dan": {
+   "ucl": "Atletico Madrid"
+  },
+  "Ben Cav": {
+   "ucl": "Inter Milan",
+   "nba": "Toronto Raptors"
+  },
+  "Max": {
+   "v8": "Broc Feeney"
+  },
+  "Yestin": {
+   "nfl": "Baltimore Ravens",
+   "nhl": "Tampa Bay Lightning"
+  },
+  "Wayne": {
+   "nba": "Denver Nuggets",
+   "motogp": "Marc Marquez",
+   "nascar": "Chase Elliott",
+   "tennisW": "Victoria Mboko"
+  },
+  "Mike": {
+   "bund": "Hoffenheim",
+   "nfl": "New England Patriots"
+  }
+ },
+ "picks": [],
+ "names": {
+  "epl": "EPL",
+  "bund": "Bundesliga",
+  "ncaa": "NCAA Football",
+  "nfl": "NFL",
+  "ucl": "UEFA Champions League",
+  "nhl": "NHL",
+  "nba": "NBA",
+  "rugby": "European Rugby Champions Cup",
+  "cycling": "Cycling",
+  "tennisM": "Men's Tennis",
+  "tennisW": "Women's Tennis",
+  "nascar": "NASCAR",
+  "v8": "V8 Supercars",
+  "f1": "Formula 1",
+  "motogp": "MotoGP",
+  "nrl": "NRL",
+  "afl": "AFL",
+  "mlb": "MLB",
+  "golf": "Golf",
+  "wsl": "World Surf League"
+ },
+ "pool": {
+  "epl": [
+   {
+    "k": "Aston Villa",
+    "r": null,
+    "by": "Will"
+   }
+  ],
+  "bund": [
+   {
+    "k": "VfB Stuttgart",
+    "r": null,
+    "by": "Will"
+   },
+   {
+    "k": "Schalke 04",
+    "r": null,
+    "by": "Sam"
+   },
+   {
+    "k": "Hoffenheim",
+    "r": null,
+    "by": "Mike"
+   }
+  ],
+  "nfl": [
+   {
+    "k": "Philadelphia Eagles",
+    "r": null,
+    "by": "Sam"
+   },
+   {
+    "k": "Baltimore Ravens",
+    "r": null,
+    "by": "Yestin"
+   },
+   {
+    "k": "New England Patriots",
+    "r": null,
+    "by": "Mike"
+   }
+  ],
+  "ucl": [
+   {
+    "k": "Atletico Madrid",
+    "r": null,
+    "by": "Dan"
+   },
+   {
+    "k": "Inter Milan",
+    "r": null,
+    "by": "Ben Cav"
+   }
+  ],
+  "nhl": [
+   {
+    "k": "Buffalo Sabres",
+    "r": null,
+    "by": "Will"
+   },
+   {
+    "k": "Tampa Bay Lightning",
+    "r": null,
+    "by": "Yestin"
+   }
+  ],
+  "nba": [
+   {
+    "k": "Toronto Raptors",
+    "r": null,
+    "by": "Ben Cav"
+   },
+   {
+    "k": "Denver Nuggets",
+    "r": null,
+    "by": "Wayne"
+   }
+  ],
+  "tennisW": [
+   {
+    "k": "Elina Svitolina",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Marta Kostyuk",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Maja Chwalinska",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Iva Jovic",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Elise Mertens",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Alexandra Eala",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Sorana Cirstea",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Madison Keys",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Victoria Mboko",
+    "r": null,
+    "by": "Wayne"
+   }
+  ],
+  "nascar": [
+   {
+    "k": "William Byron",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Austin Cindric",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Daniel Suarez",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Carson Hocevar",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Ryan Preece",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Chris Buescher",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Brad Keselowski",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Josh Berry",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Erik Jones",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Corey Heim",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Chase Elliott",
+    "r": null,
+    "by": "Wayne"
+   }
+  ],
+  "v8": [
+   {
+    "k": "Andre Heimgartner",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "David Reynolds",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Cooper Murray",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Jobe Stewart",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Rylan Gray",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Zach Bates",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Jackson Walls",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Macauley Jones",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Broc Feeney",
+    "r": null,
+    "by": "Max"
+   }
+  ],
+  "motogp": [
+   {
+    "k": "Alex Marquez",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Joan Mir",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Toprak Razgatlioglu",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Johann Zarco",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Nicolo Bulega",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Luca Marini",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Diogo Moreira",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "David Alonso",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Daniel Holgado",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Senna Agius",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Izan Guevara",
+    "r": null,
+    "by": null
+   },
+   {
+    "k": "Marc Marquez",
+    "r": null,
+    "by": "Wayne"
+   }
+  ]
+ },
+ "problem": null,
+ "alias": {
+  "Man Utd": "Manchester United",
+  "Man City": "Manchester City",
+  "Newcastle Utd": "Newcastle United",
+  "Gladbach": "Borussia M\u00f6nchengladbach",
+  "LA Rams": "Los Angeles Rams",
+  "LA Chargers": "Los Angeles Chargers",
+  "LA Lakers": "Los Angeles Lakers",
+  "LA Clippers": "LA Clippers",
+  "LA Dodgers": "Los Angeles Dodgers",
+  "NZ Warriors": "Warriors",
+  "North Qld Cowboys": "North Queensland Cowboys",
+  "Bordeaux B\u00e8gles": "Bordeaux-B\u00e8gles",
+  "Inter Milan": "Internazionale",
+  "PSG": "Paris Saint-Germain",
+  "GWS Giants": "Greater Western Sydney"
+ },
+ "maxlen": 60
+}

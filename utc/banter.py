@@ -43,7 +43,7 @@ def _facts(S, prev):
                      "leader": {"drafter": ranked[0]["drafter"], "pick": ranked[0]["pick"]} if ranked else None,
                      "last": {"drafter": ranked[-1]["drafter"], "pick": ranked[-1]["pick"]} if ranked else None})
         unranked += [{"drafter": r["drafter"], "pick": r["pick"], "comp": s["name"]}
-                     for r in s["rows"] if r["rank"] is None]
+                     for r in s["rows"] if r["rank"] is None and not r.get("vacant")]
     return {"ladder": lad, "live_comps": live, "picks_not_in_their_comp": unranked,
             "draft_value": _draft_value(S)}
 
