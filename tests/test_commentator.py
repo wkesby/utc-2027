@@ -69,6 +69,65 @@ class Detect(unittest.TestCase):
         self.assertEqual(facts["result"], "win")
         self.assertEqual(facts["loser"], {"drafter": "Dan", "team": "Oklahoma City Thunder", "score": "101"})
         self.assertEqual(tt._facts(h[2], {})["result"], "draw")
+        # every call gets an angle (the same one for the same game) and is told what it said lately
+        self.assertIn(facts["angle"], tt.ANGLES)
+        self.assertEqual(facts["angle"], tt._facts(h[1], {})["angle"])
+        self.assertEqual(tt._facts(h[1], {"recent_lines": ["old line"]})["recent_lines"], ["old line"])
+
+    def test_persona(self):
+        for word in ("fuck", "Sarcasm", "recent_lines", "angle", "dead and banned", "demerits", "no slurs"):
+            self.assertIn(word, tt.SYSTEM)
+        self.assertNotIn(" PG", tt.SYSTEM)
+        h = tt.heads(FX)
+        lines = set()
+        for i in range(200):
+            import random
+            lines.add(tt._template(h[1], {}, random.Random(i)))
+            lines.add(tt._template(h[2], {}, random.Random(i)))
+        self.assertEqual(len(lines), len(tt.WIN_LINES) + len(tt.DRAW_LINES))
+        for line in lines:
+            self.assertRegex(line.lower(), r"fuck|shit|bastard|wanker|dickhead|tosser|knob|piss off")
+            self.assertNotRegex(line.lower(), r"undrafted|nobody|eleven|demerit|\{")
+
+    def test_points_gap_is_ammunition(self):
+        S = {"ladder": [{"drafter": "Mike", "pos": 1, "total": 59}, {"drafter": "Dan", "pos": 3, "total": 49}]}
+        self.assertEqual(tt.context(tt.heads(FX)[1], {"games": []}, S)["ladder_points"], {"Mike": 59, "Dan": 49})
+
+    def test_recent_lines_come_off_the_wall(self):
+        doc = lambda n, x: {"document": {"fields": {"n": {"stringValue": n}, "x": {"stringValue": x}}}}
+        wall = [doc("The Commentator", "newest"), doc("Dan", "get stuffed"), doc("Trade Desk", "a pick"),
+                doc("The Commentator", "older"), {"readTime": "x"}]
+        with mock.patch.object(tt, "fs", return_value=wall):
+            self.assertEqual(tt.recent_lines({}), ["newest", "older"])
+        with mock.patch.object(tt, "fs", side_effect=OSError):
+            self.assertEqual(tt.recent_lines({}), [])
+
+
+class Comeback(unittest.TestCase):
+    def test_dossier_and_recent_lines(self):
+        from utc import comeback as cb
+        with tempfile.TemporaryDirectory() as d:
+            old = os.getcwd()
+            os.chdir(d)
+            try:
+                os.mkdir("docs")
+                with open("docs/standings.json", "w") as f:
+                    json.dump({"ladder": [{"drafter": "Dan", "pos": 3, "total": 49}, {"drafter": "Mike", "pos": 1, "total": 59}]}, f)
+                with open("docs/demerits.json", "w") as f:
+                    json.dump({"losses": [{"i": "2", "dr": "Dan"}]}, f)
+                self.assertEqual(cb.dossier("Dan"), {"ladder_position": "3 of 2", "points": 49})   # no demerits in the ammo
+            finally:
+                os.chdir(old)
+        t = lambda m: f"2026-12-12T0{m}:00:00Z"
+        msgs = [{"id": "c1", "n": cb.NAME, "x": "first call", "re": "Dan", "p": "", "t": t(1)},
+                {"id": "r1", "n": "Dan", "x": "get stuffed", "re": "", "p": "c1", "t": t(2)},
+                {"id": "c0", "n": cb.NAME, "x": "an older call", "re": "", "p": "", "t": t(0)}]
+        item = cb.pending(msgs, now=NOW)[0]
+        self.assertEqual((item["msg"]["id"], item["level"]), ("r1", 1))
+        self.assertEqual(item["recent"], ["first call", "an older call"])
+        for level, lines in cb.TEMPLATES.items():
+            for line in lines:
+                self.assertNotRegex(line.lower(), r"demerit|undrafted")
 
 
 class Run(unittest.TestCase):

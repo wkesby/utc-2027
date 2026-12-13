@@ -1,7 +1,8 @@
 """The Commentator calls the head-to-heads: whenever two drafted teams play each other,
 one line goes on the banter wall about the result — credit to the winner's owner, a sledge
 for the loser's, armed with where the pair sit on the ladder and how their season's
-head-to-heads stand. The wall's own push pipeline (the instant Cloud Function, with the
+head-to-heads stand, in full pub voice: harsh, sarcastic and sworn at, with a different
+angle each time and its own recent lines to hand so it doesn't repeat itself. The wall's own push pipeline (the instant Cloud Function, with the
 5-minute workflow as safety net) then delivers it to every phone. Claude writes the line
 when ANTHROPIC_API_KEY is set; templates otherwise. A seen-file keeps every game to one
 post, and like the rest of the notify chain this must never break the workflow that calls it.
@@ -120,23 +121,76 @@ def context(g, led, S=None):
     pos = {r["drafter"]: r["pos"] for r in (S or {}).get("ladder", [])}
     if a in pos and b in pos:
         out["ladder_position"] = {a: pos[a], b: pos[b], "of": len(pos)}
+    pts = {r["drafter"]: r.get("total") for r in (S or {}).get("ladder", [])}
+    if pts.get(a) is not None and pts.get(b) is not None:
+        out["ladder_points"] = {a: pts[a], b: pts[b]}
     return out
 
 
-SYSTEM = ("You are The Commentator on the banter wall of an 11-mate Australian sports tipping "
-          "comp (the UTC: each drafter picked one team per competition, so when two drafted "
-          "teams meet it is one mate against another). Two drafters' teams have just played "
-          "each other. Call it in one line: if there was a winner, give their owner his due "
-          "and sledge the loser's owner about it; if it was a draw, have a go at both. You "
-          "may lean on the ladder positions or the season head-to-head count when they make "
-          "the line better. Reply with the line only: plain text, under 50 words, PG, Aussie "
-          "tone, first names only, no emojis, no hashtags, no quotes, no preamble. Use only "
-          "the facts given; never invent details.")
+SYSTEM = ("You are The Commentator on the private banter wall of an 11-mate Australian sports tipping comp "
+          "(the UTC: each drafter picked one team per competition, so when two drafted teams meet it is one"
+          " mate against another). These blokes abuse each other for sport and have asked you to go a lot "
+          "harder. Two drafters' teams have just played each other. Call it in one line. If there was a "
+          "winner, tear strips off the loser's owner: brutal, sarcastic and personal about his tipping, his"
+          " team and where he sits, with at most a backhanded nod to the winner's owner. If it was a draw, "
+          "rip into both of them. Sarcasm is the default register and contempt is fine; a fair-minded match"
+          " report is a failure. Swear properly: every line needs profanity and most need more than one — "
+          "fuck, fucking, shit, shithouse, bastard, wanker, dickhead, tosser, knob, arse, piss off, bloody,"
+          " and the harder Australian stuff when the line earns it. Use it as grammar, the way mates do, "
+          "not bolted on the end. Never censor with asterisks, never swap in a softer word, never send a "
+          "clean line. Fresh material every time: recent_lines holds your own latest posts, and you must "
+          "not reuse any joke, image, insult, opening or sentence shape from them. Build this line around "
+          "the angle you are given. One joke is dead and banned outright: teams nobody drafted, undrafted "
+          "teams, anything like 'not one of eleven picked them', and demerits — never mention any of it. "
+          "Keep it to the sport and the tipping; leave family, partners, looks, health, race, religion, "
+          "sexuality and anything a mate could not laugh off out of it, and no slurs. Reply with the line "
+          "only: plain text, under 55 words, first names only, no emojis, no hashtags, no quotation marks, "
+          "no preamble. Use only the facts given; never invent results, players or stats.")
+
+# A different way in for every call, picked by the game, so the lines stop sounding alike.
+ANGLES = [
+    "the scoreline and the size of the margin",
+    "where the loser's owner sits on the ladder",
+    "the points gap between the two owners on the ladder",
+    "the season head-to-head count between the two",
+    "mock sympathy and fake condolences",
+    "deadpan understatement, as if nothing embarrassing happened",
+    "backhanded praise for the winner that still makes him sound lucky",
+    "a court verdict and sentencing",
+    "a workplace performance review",
+    "a weather or traffic report",
+    "a death notice for the loser's weekend",
+    "a used-car ad for the losing team",
+    "a customer complaint about the losing team",
+    "what the loser's owner should take up instead of tipping",
+    "the draft-night decision that led to this",
+    "pure contempt, no metaphor at all",
+]
+
+
+def angle(g):
+    return random.Random(str(g["id"])).choice(ANGLES)
+
+
+def recent_lines(c, n=12):
+    """The Commentator's own latest posts on the wall (the patrol's and this script's alike),
+    newest first, so the next line can be told what not to repeat."""
+    try:
+        q = fs(c, ":runQuery", "POST", {"structuredQuery": {"from": [{"collectionId": "messages"}],
+               "orderBy": [{"field": {"fieldPath": "t"}, "direction": "DESCENDING"}], "limit": 80}})
+        out = []
+        for d in [x["document"] for x in q if isinstance(x, dict) and "document" in x]:
+            f = d.get("fields", {})
+            if (f.get("n") or {}).get("stringValue") == NAME and (f.get("x") or {}).get("stringValue"):
+                out.append(f["x"]["stringValue"])
+        return out[:n]
+    except Exception:
+        return []
 
 
 def _facts(g, ctx):
     side = lambda x: {"drafter": x["drafter"], "team": x["team"], "score": x["score"]}
-    facts = {"competition": g["competition"], **ctx}
+    facts = {"competition": g["competition"], "angle": angle(g), **ctx}
     if g.get("winner"):
         facts.update(result="win", winner=side(g["winner"]), loser=side(g["loser"]))
     else:
@@ -162,23 +216,35 @@ def _claude(g, ctx):
     return text or None
 
 
+WIN_LINES = [
+    "{w}'s {wt} belted {l}'s {lt} {ws}-{ls} in the {comp}. Fucking hell, {l}, did you draft them for the colours?",
+    "{comp}: {wt} {ws}, {lt} {ls}. {l}, that's a shithouse way to spend a weekend and you chose it on purpose, you knob.",
+    "{l} backed {lt}. {w} backed {wt}. {ws}-{ls}. One of you can tip and it's not you, {l}, you poor bastard.",
+    "Congratulations to {w}, whose {wt} only had to turn up. {lt} lost {ls}-{ws} and {l} should be fucking embarrassed.",
+    "Performance review for {l}: {lt} lost {ls}-{ws} to {w}'s {wt}. Does not meet expectations. Piss off and try another hobby.",
+    "{wt} {ws}, {lt} {ls}. {w} did fuck all and still beat you, {l}. Sit down, you tosser.",
+    "Deepest sympathies to {l}, whose {lt} went down {ls}-{ws} to {w}'s {wt}. Not really. That was shit and so is your draft.",
+    "The court finds {l} guilty of owning {lt}. Sentence: {ls}-{ws} against {w}'s {wt}, and the rest of us laughing, dickhead.",
+]
+DRAW_LINES = [
+    "{comp}: {wt} {ws}-{ls} {lt}. {w} and {l} couldn't beat each other, which is the most fucking useless result available.",
+    "{w}'s {wt} and {l}'s {lt} finish {ws}-{ls}. Two wankers, no winner. Brilliant work, both of you.",
+    "Honours even, {ws}-{ls}, between {wt} and {lt}. {w} and {l}: equally shit, now with paperwork to prove it.",
+    "{wt} {ws}, {lt} {ls}. {w} and {l} share the points and the shame. Neither of you bastards gets to talk this week.",
+    "A draw. {w} and {l} watched {wt} and {lt} do fuck all for the full distance and called it sport.",
+]
+
+
 def _template(g, ctx, rng):
-    comp, h2h = g["competition"], ctx.get("season_head_to_head", {})
-    if not g.get("winner"):
-        a, b = g["home"], g["away"]
-        return rng.choice([
-            f"{comp}: {a['team']} {a['score']}, {b['team']} {b['score']}. {a['drafter']} and {b['drafter']} split it, and neither gets to talk.",
-            f"{a['drafter']}'s {a['team']} and {b['drafter']}'s {b['team']} finish level at {a['score']}-{b['score']}. A head to head with no winner — the group is the loser.",
-            f"Honours even in the {comp}: {a['team']} {a['score']}-{b['score']} {b['team']}. {a['drafter']} and {b['drafter']} can both say they didn't lose, which is about all they can say."])
-    w, l = g["winner"], g["loser"]
-    count = ""
-    if h2h.get(w["drafter"], 0) + h2h.get(l["drafter"], 0) > 1:
-        count = f" That makes it {h2h[w['drafter']]}-{h2h[l['drafter']]} to {w['drafter']} over {l['drafter']} this season."
-    return rng.choice([
-        f"Head to head in the {comp}: {w['drafter']}'s {w['team']} beat {l['drafter']}'s {l['team']} {w['score']}-{l['score']}. {l['drafter']} can explain himself on the wall.",
-        f"{l['drafter']} had {l['team']}. {w['drafter']} had {w['team']}. {w['score']}-{l['score']} says {w['drafter']} had the better draft night.",
-        f"{comp}: {w['team']} {w['score']}, {l['team']} {l['score']}. Bragging rights to {w['drafter']}; {l['drafter']} gets the bill.",
-        f"{w['drafter']} over {l['drafter']}, {w['score']}-{l['score']}, courtesy of {w['team']}. {l['team']} were there too, apparently."]) + count
+    """The canned line for when Claude is unavailable — same register, no key needed."""
+    w, l = g.get("winner") or g["home"], g.get("loser") or g["away"]
+    line = rng.choice(WIN_LINES if g.get("winner") else DRAW_LINES).format(
+        w=w["drafter"], wt=w["team"], ws=w["score"], l=l["drafter"], lt=l["team"], ls=l["score"],
+        comp=g["competition"])
+    h2h = ctx.get("season_head_to_head", {})
+    if g.get("winner") and h2h.get(w["drafter"], 0) + h2h.get(l["drafter"], 0) > 1:
+        line += f" That makes it {h2h[w['drafter']]}-{h2h[l['drafter']]} to {w['drafter']} over {l['drafter']} this season."
+    return line
 
 
 def call(g, ctx):
@@ -301,9 +367,12 @@ def main():
     called = set(seen["h2h"]) | patrol_called(c)
     stale = [g["id"] for g in games if g["id"] not in called and not fresh_enough(g)]
     seen["h2h"] += stale
-    posted = 0
+    posted, recent = 0, None
     for g in [g for g in games if g["id"] not in called and g["id"] not in stale][:PER_RUN]:
-        text = call(g, context(g, led, S))
+        if recent is None:
+            recent = recent_lines(c)
+        text = call(g, {**context(g, led, S), "recent_lines": recent})
+        recent = [text] + recent
         try:
             post(c, g, text)
         except Exception as e:

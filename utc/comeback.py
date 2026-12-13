@@ -1,7 +1,7 @@
 """Talk back to The Commentator and The Commentator talks back harder. Runs from the
 5-minute banter workflow: any drafter reply aimed at a Commentator post gets a comeback,
-written by Claude with the whole thread and a dossier on the replier (ladder spot, points,
-demerits) — and each round of the same thread steps the sledging up a level. The comeback
+written by Claude with the whole thread, its own recent lines (so it doesn't repeat itself)
+and a dossier on the replier (ladder spot, points) — and each round of the same thread steps the sledging up a level. The comeback
 itself is the dedup marker (a reply that already has one is never answered again), the
 heat caps at level 5 per thread before The Commentator rests, and — like the rest of the
 chain — no Claude, no key, or any error falls back to canned lines and never breaks the
@@ -63,11 +63,16 @@ def pending(msgs, now=None):
         if level > MAX_LEVEL:                    # The Commentator rests
             continue
         out.append({"msg": m, "level": level, "thread": list(reversed(chain))})
+    recent = [x["x"] for x in sorted((x for x in msgs if x["n"] == NAME and x["x"]),
+                                     key=lambda x: x["t"], reverse=True)][:12]
+    for o in out:
+        o["recent"] = recent
     return sorted(out, key=lambda x: x["msg"]["t"])[:PER_RUN]
 
 
 def dossier(name):
-    """Ammunition: where they sit, what they're on, and their demerit record."""
+    """Ammunition: where they sit and what they're on. Demerits stay on their own ledger
+    and out of the commentary."""
     out = {}
     try:
         S = json.load(open("docs/standings.json"))
@@ -75,13 +80,6 @@ def dossier(name):
             if r["drafter"] == name:
                 out["ladder_position"] = f"{r['pos']} of {len(S['ladder'])}"
                 out["points"] = r["total"]
-    except (OSError, ValueError, KeyError):
-        pass
-    try:
-        dm = json.load(open("docs/demerits.json"))
-        n = sum(1 for l in dm.get("losses", []) if l["dr"] == name)
-        if n:
-            out["demerits_for_losing_to_undrafted_teams"] = n
     except (OSError, ValueError, KeyError):
         pass
     return out
@@ -93,35 +91,38 @@ def _claude(item):
         return None
     m, level = item["msg"], item["level"]
     body = {"model": "claude-opus-5", "max_tokens": 300,
-            "system": ("You are The Commentator, the resident AI sledger on the banter wall of an "
-                       "11-mate Australian sports tipping comp (the UTC) — a private wall where "
-                       "these blokes abuse each other for sport and have asked you to give it back "
-                       "harder. A drafter has replied to one of your posts, talking back. Write "
-                       "your comeback: one line, plain text, under 60 words, broad Aussie pub "
-                       "banter, first names only, no emojis, no hashtags, no quotes, no preamble. "
-                       "Swear like you mean it: this is a wall where 'fuck you Commentator' is a "
-                       "normal Tuesday. Every single line needs profanity and most need more than "
-                       "one — fuck, fucking, shit, shithouse, bastard, wanker, dickhead, tosser, "
-                       "knob, arse, piss off, bloody, and the harder Australian stuff when the "
-                       "line earns it. Use it as grammar, the way mates actually do, not as "
-                       "decoration bolted on the end. Never censor yourself with asterisks, never "
-                       "swap a word for a softer one, and never send a clean line: if it would "
-                       "pass on the six o'clock news it is wrong, so rewrite it as a bloke five "
-                       "beers deep at the pub. Be specific and "
-                       "personal about their comp record: name their teams, their picks, their "
-                       "ladder position, their points, their demerits, and hold them to it. Use "
-                       "only facts from the thread and the dossier; never invent results. Keep it "
-                       "to the tipping — their picks, their results, their standing in this comp — "
-                       "and leave family, looks, health and anything a mate could not laugh off "
-                       f"out of it. This is escalation level {level} of {MAX_LEVEL}: level 1 is a "
-                       "dismissive backhander, and every level after goes harder, ruder and more "
-                       f"personal about how badly they are going. At level {MAX_LEVEL} deliver the "
-                       "knockout — the most brutal line their record justifies — and make clear "
-                       "The Commentator rests."),
+            "system": ("You are The Commentator, the resident AI sledger on the private banter wall of an "
+                       "11-mate Australian sports tipping comp (the UTC) — a wall where these blokes abuse each "
+                       "other for sport and have asked you to give it back a lot harder. A drafter has replied "
+                       "to one of your posts, talking back. Write your comeback: one line, plain text, under 60 "
+                       "words, broad Aussie pub banter, first names only, no emojis, no hashtags, no quotation "
+                       "marks, no preamble. Sarcasm is the default register and contempt is fine. Swear like you"
+                       " mean it: this is a wall where 'fuck you Commentator' is a normal Tuesday. Every single "
+                       "line needs profanity and most need more than one — fuck, fucking, shit, shithouse, "
+                       "bastard, wanker, dickhead, tosser, knob, arse, piss off, bloody, and the harder "
+                       "Australian stuff when the line earns it. Use it as grammar, the way mates actually do, "
+                       "not as decoration bolted on the end. Never censor yourself with asterisks, never swap a "
+                       "word for a softer one, and never send a clean line: if it would pass on the six o'clock "
+                       "news it is wrong, so rewrite it as a bloke five beers deep at the pub. Answer what they "
+                       "actually said, then turn it on them: be specific and personal about their comp record — "
+                       "their teams, their picks, their ladder position, their points — and hold them to it. "
+                       "Fresh material every time: recent_lines holds your own latest posts on the wall, and you"
+                       " must not reuse any joke, image, insult, opening or sentence shape from them or from "
+                       "earlier in this thread. One joke is dead and banned outright: teams nobody drafted, "
+                       "undrafted teams, anything like 'not one of eleven picked them', and demerits — never "
+                       "mention any of it, even if they do. Use only facts from the thread and the dossier; "
+                       "never invent results. Keep it to the tipping — their picks, their results, their "
+                       "standing in this comp — and leave family, partners, looks, health, race, religion, "
+                       "sexuality and anything a mate could not laugh off out of it, and no slurs. "
+                       f"This is escalation level {level} of {MAX_LEVEL}: level 1 is already a proper spray, "
+                       "and every level after goes harder, ruder and more personal about how badly "
+                       f"they are going. At level {MAX_LEVEL} deliver the knockout — the most brutal "
+                       "line their record justifies — and make clear The Commentator rests."),
             "messages": [{"role": "user", "content": json.dumps({
                 "thread": [{"who": c["n"], "said": c["x"]} for c in item["thread"]],
                 "replying_to": {"who": m["n"], "said": m["x"]},
                 "dossier_on_them": dossier(m["n"]),
+                "recent_lines": item.get("recent", []),
                 "escalation_level": level})}]}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
                                  headers={"x-api-key": key, "anthropic-version": "2023-06-01",
@@ -144,7 +145,7 @@ TEMPLATES = {
         "{who}, every reply drags your shit record further into it. Keep fucking going, I've got all season."],
     4: ["{who}, I've got receipts and you've got fucking excuses. Piss off and check on your teams — they need you more than this thread does.",
         "Shocking matchup this, {who}. I'm a scoreboard with a mouth and you're the poor bastard it keeps fucking humiliating."],
-    5: ["That's the bell, {who}. Your points are shit, your demerits are on the board, and you just lost an argument to software. Fuck off. The Commentator rests.",
+    5: ["That's the bell, {who}. Your points are shit, your picks are worse, and you just lost an argument to software. Fuck off. The Commentator rests.",
         "Final word, {who}: I don't fucking miss and you don't fucking win. Go have a lie down with that shithouse draft board. The Commentator rests."],
 }
 

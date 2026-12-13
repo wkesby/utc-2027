@@ -99,6 +99,18 @@ exports.pushOnMessage = onDocumentCreated({
   }
 });
 
+// The Commentator's own latest posts, newest first — handed to every prompt so it knows
+// what not to repeat. (Ordered on t alone and filtered here: no composite index needed.)
+async function recentLines(db, n = 12) {
+  try {
+    const snap = await db.collection("messages").orderBy("t", "desc").limit(80).get();
+    return snap.docs.filter((d) => d.get("n") === cb.NAME && d.get("x"))
+        .map((d) => d.get("x")).slice(0, n);
+  } catch (e) {
+    return [];
+  }
+}
+
 async function talkBack(db, id, m) {
   if (m.n === cb.NAME || !m.p) return;
   const parent = await db.doc("messages/" + m.p).get();
@@ -122,6 +134,7 @@ async function talkBack(db, id, m) {
   const text = await cb.generate({
     apiKey: ANTHROPIC_API_KEY.value(), thread: chain,
     msg: {id, n: m.n, x: m.x}, dossier: await dossierFor(m.n), level,
+    recent: await recentLines(db),
   });
   await db.collection("messages").add({
     n: cb.NAME, x: text, re: String(m.n).slice(0, 40), p: id,
@@ -130,7 +143,8 @@ async function talkBack(db, id, m) {
   console.log(`level ${level} comeback to ${m.n}`);
 }
 
-// Ammunition from the published site: where they sit, and their demerit record.
+// Ammunition from the published site: where they sit and what they're on. Demerits stay
+// on their own ledger and out of the commentary.
 async function dossierFor(name) {
   const out = {};
   try {
@@ -141,11 +155,6 @@ async function dossierFor(name) {
         out.points = r.total;
       }
     }
-  } catch (e) { /* sledge without it */ }
-  try {
-    const dm = await (await fetch(SITE + "demerits.json")).json();
-    const n = (dm.losses || []).filter((l) => l.dr === name).length;
-    if (n) out.demerits_for_losing_to_undrafted_teams = n;
   } catch (e) { /* sledge without it */ }
   return out;
 }
@@ -214,11 +223,13 @@ exports.sledgePatrol = onSchedule({
     return;
   }
   const [ledger, standings] = await Promise.all([site("h2h.json", {}), site("standings.json", {})]);
+  let recent = await recentLines(db);
   for (const g of fresh) {
     mine = mine.concat([g.id]).slice(-600);
     await marker.set({done: mine});            // marked first: a crash costs a line, never a double
     const text = await sledge.generate({apiKey: ANTHROPIC_API_KEY.value(), game: g,
-      context: sledge.contextFor(g, ledger, standings)});
+      context: {...sledge.contextFor(g, ledger, standings), recent_lines: recent}});
+    recent = [text].concat(recent);
     const msg = {n: cb.NAME, x: text.slice(0, 400), t: admin.firestore.Timestamp.now()};
     if (g.loser) msg.re = String(g.loser.drafter).slice(0, 40);
     await db.collection("messages").add(msg);

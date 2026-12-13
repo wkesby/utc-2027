@@ -47,6 +47,38 @@ test("tally counts the season and this game exactly once", () => {
   assert.deepStrictEqual(s.tally({}, game), {Mike: 1, Dan: 0, draws: 0});
   const ctx = s.contextFor(game, led, {ladder: [{drafter: "Mike", pos: 1}, {drafter: "Dan", pos: 6}]});
   assert.deepStrictEqual(ctx.ladder_position, {Mike: 1, Dan: 6, of: 2});
+  assert.strictEqual(ctx.ladder_points, undefined);
+  const pts = s.contextFor(game, led, {ladder: [{drafter: "Mike", pos: 1, total: 59}, {drafter: "Dan", pos: 3, total: 49}]});
+  assert.deepStrictEqual(pts.ladder_points, {Mike: 59, Dan: 49});
+});
+
+test("canned lines: every one swears, names both owners, and leaves the dead joke alone", () => {
+  const h = s.headsFrom(FX, {}, NOW);
+  const win = h.find((x) => x.id === "1"), draw = h.find((x) => x.id === "6");
+  const lines = new Set();
+  for (let i = 0; i < 200; i++) {
+    lines.add(s.templateLine("seed" + i, win, {}));
+    lines.add(s.templateLine("seed" + i, draw, {}));
+  }
+  assert.strictEqual(lines.size, 13);                                                 // 8 for a win, 5 for a draw
+  for (const line of lines) {
+    assert.ok(/fuck|shit|bastard|wanker|dickhead|tosser|knob|piss off/i.test(line), line);
+    assert.ok(!/undrafted|nobody|eleven|demerit|\{/.test(line), line);
+    assert.ok(line.length <= 400);
+  }
+});
+
+test("comebacks: same register, recent lines passed on, demerits kept out", () => {
+  const cb = require("../functions/comeback.js");
+  const body = cb.requestBody([{n: cb.NAME, x: "a"}, {n: "Dan", x: "b"}], {id: "m", n: "Dan", x: "b"},
+      {ladder_position: "3 of 11", points: 49}, 2, ["earlier line"]);
+  const sent = JSON.parse(body.messages[0].content);
+  assert.deepStrictEqual(sent.recent_lines, ["earlier line"]);
+  assert.deepStrictEqual(sent.dossier_on_them, {ladder_position: "3 of 11", points: 49});
+  for (const w of ["recent_lines", "dead and banned", "level 2 of 5", "no slurs"]) assert.ok(body.system.includes(w), w);
+  for (let lvl = 1; lvl <= 5; lvl++) {
+    for (const seed of ["a", "b", "c", "d"]) assert.ok(!/demerit|undrafted/.test(cb.templateLine(seed, lvl, "Dan")));
+  }
 });
 
 test("lines and the request", async () => {
@@ -60,7 +92,15 @@ test("lines and the request", async () => {
   const facts = JSON.parse(body.messages[0].content);
   assert.strictEqual(facts.result, "win");
   assert.deepStrictEqual(facts.loser, {drafter: "Dan", team: "Oklahoma City Thunder", score: "101"});
-  assert.ok(!/undrafted|nobody bothered/.test(body.system));
+  // the persona: sworn at, sarcastic, told what not to repeat, and the old joke banned by name
+  for (const w of ["fuck", "Sarcasm", "recent_lines", "angle", "dead and banned", "demerits", "no slurs"]) {
+    assert.ok(body.system.includes(w), w);
+  }
+  assert.ok(!/\bPG\b|nobody bothered to draft/.test(body.system));
+  assert.ok(s.ANGLES.includes(facts.angle));
+  assert.strictEqual(facts.angle, s.angleFor(win));                                   // same game, same angle
+  const told = JSON.parse(s.requestBody(win, {recent_lines: ["old line"]}).messages[0].content);
+  assert.deepStrictEqual(told.recent_lines, ["old line"]);
   assert.strictEqual(JSON.parse(s.requestBody(draw).messages[0].content).result, "draw");
   // no key: the template; a key and a reply: Claude's line, trimmed to the wall's cap
   assert.strictEqual(await s.generate({apiKey: "", game: win, context: {}}), s.templateLine(win.id, win, {}));
