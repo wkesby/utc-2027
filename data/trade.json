@@ -75,6 +75,126 @@
    "k": "Chicago Bears",
    "by": "Sam",
    "t": "2026-12-12T22:09:15.233Z"
+  },
+  {
+   "i": 5,
+   "n": "Yestin",
+   "s": "nfl",
+   "k": "Minnesota Vikings",
+   "by": "Yestin",
+   "t": "2026-12-12T22:58:55.826Z"
+  },
+  {
+   "i": 16,
+   "n": "Wayne",
+   "s": "nascar",
+   "k": "William Byron",
+   "by": "Wayne",
+   "t": "2026-12-12T23:00:47.558Z"
+  },
+  {
+   "i": 15,
+   "n": "Wayne",
+   "s": "tennisW",
+   "k": "Elina Svitolina",
+   "by": "Wayne",
+   "t": "2026-12-12T23:01:49.035Z"
+  },
+  {
+   "i": 2,
+   "n": "Dan",
+   "s": "ucl",
+   "k": "Borussia Dortmund",
+   "by": "Dan",
+   "t": "2026-12-12T23:14:21.476Z"
+  },
+  {
+   "i": 14,
+   "n": "Will",
+   "s": "epl",
+   "k": "Leeds United",
+   "by": "Will",
+   "t": "2026-12-12T23:20:28.440Z"
+  },
+  {
+   "i": 12,
+   "n": "Wayne",
+   "s": "motogp",
+   "k": "Alex Marquez",
+   "by": "Wayne",
+   "t": "2026-12-12T23:23:01.591Z"
+  },
+  {
+   "i": 11,
+   "n": "Yestin",
+   "s": "nhl",
+   "k": "Tampa Bay Lightning",
+   "by": "Yestin",
+   "t": "2026-12-12T23:27:55.818Z"
+  },
+  {
+   "i": 7,
+   "n": "Mike",
+   "s": "bund",
+   "k": "VfB Stuttgart",
+   "by": "Mike",
+   "t": "2026-12-12T23:50:16.403Z"
+  },
+  {
+   "i": 13,
+   "n": "Mike",
+   "s": "nfl",
+   "k": "Jacksonville Jaguars",
+   "by": "Mike",
+   "t": "2026-12-12T23:57:23.656Z"
+  },
+  {
+   "i": 4,
+   "n": "Max",
+   "s": "v8",
+   "k": "Andre Heimgartner",
+   "by": "Max",
+   "t": "2026-12-13T00:18:13.071Z"
+  },
+  {
+   "i": 3,
+   "n": "Ben Cav",
+   "s": "nba",
+   "k": "Los Angeles Lakers",
+   "by": "Ben Cav",
+   "t": "2026-12-13T01:16:58.564Z"
+  },
+  {
+   "i": 10,
+   "n": "Ben Cav",
+   "s": "ucl",
+   "k": "Internazionale",
+   "by": "Ben Cav",
+   "t": "2026-12-13T01:22:38.235Z"
+  },
+  {
+   "i": 6,
+   "n": "Wayne",
+   "s": "nba",
+   "k": "Miami Heat",
+   "by": "Wayne",
+   "t": "2026-12-13T01:26:24.749Z"
+  },
+  {
+   "i": 8,
+   "n": "Will",
+   "s": "bund",
+   "k": "FC Augsburg",
+   "by": "Will",
+   "t": "2026-12-13T07:51:19.170Z"
+  },
+  {
+   "i": 9,
+   "n": "Sam",
+   "s": "bund",
+   "k": "Mainz",
+   "by": "Sam",
+   "t": "2026-12-13T08:03:25.205Z"
   }
  ],
  "pool": {
@@ -123,5 +243,6 @@
    "Sorana Cirstea",
    "Madison Keys"
   ]
- }
+ },
+ "closed": "2026-12-13T08:08+00:00"
 }

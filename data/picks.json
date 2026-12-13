@@ -26,14 +26,14 @@
    "golf": "Cameron Young",
    "tennisM": "Felix Auger-Aliassime",
    "nascar": "Ty Gibbs",
-   "nba": null,
+   "nba": "Los Angeles Lakers",
    "motogp": "Fabio Di Giannantonio",
    "nfl": "Kansas City Chiefs",
    "f1": "Isack Hadjar",
    "tennisW": "Linda Noskova",
    "afl": "Adelaide",
    "cycling": "Team Bahrain Victorious",
-   "ucl": null,
+   "ucl": "Internazionale",
    "epl": "Bournemouth"
   },
   "DT": {
@@ -89,11 +89,11 @@
    "nba": "Philadelphia 76ers",
    "ucl": "Bayern Munich",
    "ncaa": "Georgia",
-   "nfl": null,
+   "nfl": "Minnesota Vikings",
    "nascar": "Christopher Bell",
    "v8": "Cam Waters",
    "mlb": "Houston Astros",
-   "nhl": null,
+   "nhl": "Tampa Bay Lightning",
    "golf": "Xander Schauffele",
    "afl": "Melbourne",
    "nrl": "South Sydney Rabbitohs",
@@ -122,7 +122,7 @@
    "nascar": "Bubba Wallace",
    "f1": "Pierre Gasly",
    "rugby": "Munster",
-   "bund": null
+   "bund": "Mainz"
   },
   "Mike": {
    "epl": "Arsenal",
@@ -139,17 +139,17 @@
    "mlb": "Tampa Bay Rays",
    "afl": "Carlton",
    "wsl": "George Pittar",
-   "bund": null,
+   "bund": "VfB Stuttgart",
    "v8": "Anton De Pasquale",
    "f1": "Liam Lawson",
    "golf": "Ludvig Aberg",
    "tennisM": "Rafael Jodar",
-   "nfl": null
+   "nfl": "Jacksonville Jaguars"
   },
   "Max": {
    "golf": "Scottie Scheffler",
    "ucl": "PSG",
-   "v8": null,
+   "v8": "Andre Heimgartner",
    "nba": "New York Knicks",
    "f1": "Lewis Hamilton",
    "mlb": "New York Yankees",
@@ -170,7 +170,7 @@
   },
   "Wayne": {
    "tennisM": "Carlos Alcaraz",
-   "motogp": null,
+   "motogp": "Alex Marquez",
    "afl": "Fremantle",
    "v8": "Brodie Kostecki",
    "f1": "George Russell",
@@ -180,15 +180,15 @@
    "bund": "Bayer Leverkusen",
    "wsl": "Gabriel Medina",
    "nrl": "Cronulla Sharks",
-   "nba": null,
+   "nba": "Miami Heat",
    "nhl": "Minnesota Wild",
    "mlb": "Seattle Mariners",
    "golf": "Bryson DeChambeau",
-   "nascar": null,
+   "nascar": "William Byron",
    "nfl": "San Francisco 49ers",
    "cycling": "Soudal Safety Jogger (ex Quick-Step)",
    "ncaa": "Texas A&M",
-   "tennisW": null
+   "tennisW": "Elina Svitolina"
   },
   "Will": {
    "wsl": "Yago Dora",
@@ -197,12 +197,12 @@
    "nascar": "Denny Hamlin",
    "nfl": "Seattle Seahawks",
    "cycling": "Team Visma-Lease a Bike",
-   "bund": null,
+   "bund": "FC Augsburg",
    "golf": "Sam Burns",
    "afl": "Sydney",
    "nba": "Detroit Pistons",
    "mlb": "Chicago Cubs",
-   "epl": null,
+   "epl": "Leeds United",
    "rugby": "Glasgow Warriors",
    "ncaa": "Miami",
    "tennisW": "Karolina Muchova",
@@ -227,7 +227,7 @@
    "wsl": "Miguel Pupo",
    "rugby": "Northampton Saints",
    "tennisM": "Flavio Cobolli",
-   "ucl": null,
+   "ucl": "Borussia Dortmund",
    "nrl": "Canterbury Bulldogs",
    "bund": "SC Freiburg",
    "v8": "Ryan Wood",
@@ -529,6 +529,74 @@
   "nfl": {
    "Sam": {
     "out": "Philadelphia Eagles",
+    "window": "2026-12"
+   },
+   "Yestin": {
+    "out": "Baltimore Ravens",
+    "window": "2026-12"
+   },
+   "Mike": {
+    "out": "New England Patriots",
+    "window": "2026-12"
+   }
+  },
+  "nascar": {
+   "Wayne": {
+    "out": "Chase Elliott",
+    "window": "2026-12"
+   }
+  },
+  "tennisW": {
+   "Wayne": {
+    "out": "Victoria Mboko",
+    "window": "2026-12"
+   }
+  },
+  "ucl": {
+   "Dan": {
+    "out": "Atletico Madrid",
+    "window": "2026-12"
+   }
+  },
+  "epl": {
+   "Will": {
+    "out": "Aston Villa",
+    "window": "2026-12"
+   }
+  },
+  "motogp": {
+   "Wayne": {
+    "out": "Marc Marquez",
+    "window": "2026-12"
+   }
+  },
+  "bund": {
+   "Mike": {
+    "out": "Hoffenheim",
+    "window": "2026-12"
+   },
+   "Will": {
+    "out": "VfB Stuttgart",
+    "window": "2026-12"
+   },
+   "Sam": {
+    "out": "Schalke 04",
+    "window": "2026-12"
+   }
+  },
+  "v8": {
+   "Max": {
+    "out": "Broc Feeney",
+    "window": "2026-12"
+   }
+  },
+  "nba": {
+   "Ben Cav": {
+    "out": "Toronto Raptors",
+    "window": "2026-12"
+   },
+   "Wayne": {
+    "out": "Denver Nuggets",
     "window": "2026-12"
    }
   }
