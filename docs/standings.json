@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T01:13+00:00",
+ "generated": "2026-12-14T15:34+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -326,21 +326,21 @@
      "drafted": 10
     },
     {
-     "drafter": "Sam",
-     "pick": "Chicago Bears",
+     "drafter": "Dan",
+     "pick": "Buffalo Bills",
      "rank": 2,
      "points": 10,
      "bonus": 0,
-     "drafted": 9,
-     "was": "Philadelphia Eagles"
+     "drafted": 3
     },
     {
-     "drafter": "Dan",
-     "pick": "Buffalo Bills",
+     "drafter": "Sam",
+     "pick": "Chicago Bears",
      "rank": 3,
      "points": 9,
      "bonus": 0,
-     "drafted": 3
+     "drafted": 9,
+     "was": "Philadelphia Eagles"
     },
     {
      "drafter": "DT",
@@ -395,7 +395,7 @@
     {
      "drafter": "Ben Callow",
      "pick": "LA Rams",
-     "rank": 17,
+     "rank": 15,
      "points": 2,
      "bonus": 0,
      "drafted": 1
@@ -591,7 +591,7 @@
     {
      "drafter": "Yestin",
      "pick": "Tampa Bay Lightning",
-     "rank": 12,
+     "rank": 11,
      "points": 2,
      "bonus": 0,
      "drafted": 7
@@ -599,7 +599,7 @@
     {
      "drafter": "Ben Callow",
      "pick": "Washington Capitals",
-     "rank": 18,
+     "rank": 20,
      "points": 1,
      "bonus": 0,
      "drafted": 9
@@ -698,7 +698,7 @@
     {
      "drafter": "Paps",
      "pick": "Cleveland Cavaliers",
-     "rank": 20,
+     "rank": 21,
      "points": 1,
      "bonus": 0,
      "drafted": 6
@@ -1984,11 +1984,11 @@
   {
    "pos": 2,
    "drafter": "Dan",
-   "inplay": 48,
+   "inplay": 49,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 48
+   "total": 49
   },
   {
    "pos": 3,
@@ -2029,11 +2029,11 @@
   {
    "pos": 7,
    "drafter": "Sam",
-   "inplay": 43,
+   "inplay": 42,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 43
+   "total": 42
   },
   {
    "pos": 8,
