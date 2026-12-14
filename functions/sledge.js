@@ -1,7 +1,8 @@
 // The sledge patrol's brain, kept pure so it can be unit-tested with plain node.
 // Mirrors utc/trashtalk.py. The Commentator calls head-to-heads only: a finished game
 // between two drafted teams gets one line on the wall — the same detection, the same
-// persona prompt and the same canned fallbacks as the workflow. Losses to undrafted
+// persona prompt (harsh, sarcastic, sworn at, a different angle each call, its own recent
+// lines to hand) and the same canned fallbacks as the workflow. Losses to undrafted
 // teams no longer get a word, but beatsFrom still finds them for the demerit ledger.
 // The patrol overlays fresh ESPN scoreboard state onto the published fixtures, so a
 // result is caught within minutes of full time instead of on GitHub's throttled cron.
@@ -12,26 +13,70 @@ const {parseReply} = require("./comeback");
 const FRESH_HOURS = 36;   // a result older than this is no longer worth a post
 
 const WIN_TEMPLATES = [
-  "Head to head in the {comp}: {w}'s {wt} beat {l}'s {lt} {ws}-{ls}. {l} can explain himself on the wall.",
-  "{l} had {lt}. {w} had {wt}. {ws}-{ls} says {w} had the better draft night.",
-  "{comp}: {wt} {ws}, {lt} {ls}. Bragging rights to {w}; {l} gets the bill.",
-  "{w} over {l}, {ws}-{ls}, courtesy of {wt}. {lt} were there too, apparently.",
+  "{w}'s {wt} belted {l}'s {lt} {ws}-{ls} in the {comp}. Fucking hell, {l}, did you draft them for the colours?",
+  "{comp}: {wt} {ws}, {lt} {ls}. {l}, that's a shithouse way to spend a weekend and you chose it on purpose, you knob.",
+  "{l} backed {lt}. {w} backed {wt}. {ws}-{ls}. One of you can tip and it's not you, {l}, you poor bastard.",
+  "Congratulations to {w}, whose {wt} only had to turn up. {lt} lost {ls}-{ws} and {l} should be fucking embarrassed.",
+  "Performance review for {l}: {lt} lost {ls}-{ws} to {w}'s {wt}. Does not meet expectations. Piss off and try another hobby.",
+  "{wt} {ws}, {lt} {ls}. {w} did fuck all and still beat you, {l}. Sit down, you tosser.",
+  "Deepest sympathies to {l}, whose {lt} went down {ls}-{ws} to {w}'s {wt}. Not really. That was shit and so is your draft.",
+  "The court finds {l} guilty of owning {lt}. Sentence: {ls}-{ws} against {w}'s {wt}, and the rest of us laughing, dickhead.",
 ];
 const DRAW_TEMPLATES = [
-  "{comp}: {wt} {ws}, {lt} {ls}. {w} and {l} split it, and neither gets to talk.",
-  "{w}'s {wt} and {l}'s {lt} finish level at {ws}-{ls}. A head to head with no winner — the group is the loser.",
-  "Honours even in the {comp}: {wt} {ws}-{ls} {lt}. {w} and {l} can both say they didn't lose, which is about all they can say.",
+  "{comp}: {wt} {ws}-{ls} {lt}. {w} and {l} couldn't beat each other, which is the most fucking useless result available.",
+  "{w}'s {wt} and {l}'s {lt} finish {ws}-{ls}. Two wankers, no winner. Brilliant work, both of you.",
+  "Honours even, {ws}-{ls}, between {wt} and {lt}. {w} and {l}: equally shit, now with paperwork to prove it.",
+  "{wt} {ws}, {lt} {ls}. {w} and {l} share the points and the shame. Neither of you bastards gets to talk this week.",
+  "A draw. {w} and {l} watched {wt} and {lt} do fuck all for the full distance and called it sport.",
 ];
 
-const SYSTEM = "You are The Commentator on the banter wall of an 11-mate Australian sports tipping " +
-  "comp (the UTC: each drafter picked one team per competition, so when two drafted " +
-  "teams meet it is one mate against another). Two drafters' teams have just played " +
-  "each other. Call it in one line: if there was a winner, give their owner his due " +
-  "and sledge the loser's owner about it; if it was a draw, have a go at both. You " +
-  "may lean on the ladder positions or the season head-to-head count when they make " +
-  "the line better. Reply with the line only: plain text, under 50 words, PG, Aussie " +
-  "tone, first names only, no emojis, no hashtags, no quotes, no preamble. Use only " +
-  "the facts given; never invent details.";
+const SYSTEM = "You are The Commentator on the private banter wall of an 11-mate Australian sports tipping " +
+  "comp (the UTC: each drafter picked one team per competition, so when two drafted teams meet " +
+  "it is one mate against another). These blokes abuse each other for sport and have asked you " +
+  "to go a lot harder. Two drafters' teams have just played each other. Call it in one line. If" +
+  " there was a winner, tear strips off the loser's owner: brutal, sarcastic and personal about" +
+  " his tipping, his team and where he sits, with at most a backhanded nod to the winner's " +
+  "owner. If it was a draw, rip into both of them. Sarcasm is the default register and contempt" +
+  " is fine; a fair-minded match report is a failure. Swear properly: every line needs " +
+  "profanity and most need more than one — fuck, fucking, shit, shithouse, bastard, wanker, " +
+  "dickhead, tosser, knob, arse, piss off, bloody, and the harder Australian stuff when the " +
+  "line earns it. Use it as grammar, the way mates do, not bolted on the end. Never censor with" +
+  " asterisks, never swap in a softer word, never send a clean line. Fresh material every time:" +
+  " recent_lines holds your own latest posts, and you must not reuse any joke, image, insult, " +
+  "opening or sentence shape from them. Build this line around the angle you are given. One " +
+  "joke is dead and banned outright: teams nobody drafted, undrafted teams, anything like 'not " +
+  "one of eleven picked them', and demerits — never mention any of it. Keep it to the sport and" +
+  " the tipping; leave family, partners, looks, health, race, religion, sexuality and anything " +
+  "a mate could not laugh off out of it, and no slurs. Reply with the line only: plain text, " +
+  "under 55 words, first names only, no emojis, no hashtags, no quotation marks, no preamble. " +
+  "Use only the facts given; never invent results, players or stats.";
+
+// A different way in for every call, picked by the game, so the lines stop sounding alike.
+const ANGLES = [
+  "the scoreline and the size of the margin",
+  "where the loser's owner sits on the ladder",
+  "the points gap between the two owners on the ladder",
+  "the season head-to-head count between the two",
+  "mock sympathy and fake condolences",
+  "deadpan understatement, as if nothing embarrassing happened",
+  "backhanded praise for the winner that still makes him sound lucky",
+  "a court verdict and sentencing",
+  "a workplace performance review",
+  "a weather or traffic report",
+  "a death notice for the loser's weekend",
+  "a used-car ad for the losing team",
+  "a customer complaint about the losing team",
+  "what the loser's owner should take up instead of tipping",
+  "the draft-night decision that led to this",
+  "pure contempt, no metaphor at all",
+];
+
+const hash = (seed) => {
+  let h = 0;
+  for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h;
+};
+const angleFor = (g) => ANGLES[hash(g.id) % ANGLES.length];
 
 // Sports worth an ESPN call this pass: any game not yet final that is in play or
 // kicked off inside the last 12 hours.
@@ -149,15 +194,15 @@ function tally(ledger, game) {
 function contextFor(game, ledger, standings) {
   const a = (game.winner || game.home).drafter, b = (game.loser || game.away).drafter;
   const out = {season_head_to_head: tally(ledger, game)};
-  const pos = {};
-  for (const r of ((standings || {}).ladder || [])) pos[r.drafter] = r.pos;
+  const pos = {}, pts = {};
+  for (const r of ((standings || {}).ladder || [])) { pos[r.drafter] = r.pos; pts[r.drafter] = r.total; }
   if (pos[a] && pos[b]) out.ladder_position = {[a]: pos[a], [b]: pos[b], of: Object.keys(pos).length};
+  if (pts[a] != null && pts[b] != null) out.ladder_points = {[a]: pts[a], [b]: pts[b]};
   return out;
 }
 
 function templateLine(seed, g, ctx) {
-  let h = 0;
-  for (const ch of String(seed)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const h = hash(seed);
   const w = g.winner || g.home, l = g.loser || g.away;
   const pool = g.winner ? WIN_TEMPLATES : DRAW_TEMPLATES;
   let line = pool[h % pool.length]
@@ -173,9 +218,10 @@ function templateLine(seed, g, ctx) {
 
 function facts(g, ctx) {
   const side = (x) => ({drafter: x.drafter, team: x.team, score: x.score});
+  const base = {competition: g.competition, angle: angleFor(g), ...ctx};
   return g.winner ?
-    {competition: g.competition, ...ctx, result: "win", winner: side(g.winner), loser: side(g.loser)} :
-    {competition: g.competition, ...ctx, result: "draw", home: side(g.home), away: side(g.away)};
+    {...base, result: "win", winner: side(g.winner), loser: side(g.loser)} :
+    {...base, result: "draw", home: side(g.home), away: side(g.away)};
 }
 
 function requestBody(g, ctx) {
@@ -185,6 +231,8 @@ function requestBody(g, ctx) {
   };
 }
 
+// context may carry recent_lines — The Commentator's latest posts, which the prompt tells
+// it not to repeat.
 async function generate({apiKey, game, context, fetchImpl = fetch}) {
   let text = null;
   if (apiKey) {
@@ -202,4 +250,4 @@ async function generate({apiKey, game, context, fetchImpl = fetch}) {
 }
 
 module.exports = {candidates, beatsFrom, headsFrom, tally, contextFor, liveScores, templateLine,
-  requestBody, generate, FRESH_HOURS};
+  requestBody, generate, angleFor, ANGLES, FRESH_HOURS};
