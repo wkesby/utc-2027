@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T08:32+00:00",
+ "generated": "2026-12-14T00:48+00:00",
  "window": "2026-12",
  "title": "Trade window 1 \u2014 December 2026",
  "open": false,
@@ -225,14 +225,14 @@
   "epl": [
    {
     "k": "Aston Villa",
-    "r": 12,
+    "r": 8,
     "by": "Will"
    }
   ],
   "bund": [
    {
     "k": "Hoffenheim",
-    "r": 15,
+    "r": 13,
     "by": "Mike"
    },
    {
@@ -249,12 +249,12 @@
    },
    {
     "k": "Baltimore Ravens",
-    "r": 23,
+    "r": 24,
     "by": "Yestin"
    },
    {
     "k": "Philadelphia Eagles",
-    "r": 25,
+    "r": 27,
     "by": "Sam"
    }
   ],
