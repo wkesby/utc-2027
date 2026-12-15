@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T15:34+00:00",
+ "generated": "2026-12-15T12:37+00:00",
  "window": "2026-12",
  "title": "Trade window 1 \u2014 December 2026",
  "open": false,
@@ -225,7 +225,7 @@
   "epl": [
    {
     "k": "Aston Villa",
-    "r": 8,
+    "r": 9,
     "by": "Will"
    }
   ],
@@ -268,19 +268,19 @@
   "nhl": [
    {
     "k": "Buffalo Sabres",
-    "r": 21,
+    "r": 19,
     "by": "Will"
    }
   ],
   "nba": [
    {
     "k": "Denver Nuggets",
-    "r": 14,
+    "r": 13,
     "by": "Wayne"
    },
    {
     "k": "Toronto Raptors",
-    "r": 18,
+    "r": 19,
     "by": "Ben Cav"
    }
   ],

@@ -1,0 +1,108 @@
+*UTC 2027 — Tuesday update, 15 Dec*
+
+1. Mike — 59 (+1)
+2. Dan — 49 (+7)
+3. Wayne — 48 (-4)
+4. Ben Cav — 46 (+1)
+5. Max — 44 (-2)
+6. Yestin — 42 (-5)
+7. Sam — 40 (+0)
+8. Will — 39 (+5)
+9. DT — 35 (-2)
+10. Ben Callow — 31 (-2)
+11. Paps — 29 (+0)
+
+Mover of the week: Dan (+7)
+Slider of the week: Yestin (-5)
+
+*From the commentary box:*
+Mike's still perched on top with Arsenal and the Spurs doing the heavy lifting, while Dan's leapt four spots to second — someone check if he's finally read the rules.
+Wayne grabbed the San Francisco 49ers with pick 10 and they're topping the NFL for nine points above par, which is the only reason we're forgiving that Texas A&M anchor.
+Spare a thought for Ben Callow, who used the very first pick of the draft on the LA Rams and got two points back — early picks paid off for everyone else, mate.
+
+*Next 7 days*
+
+Mike:
+EPL — Arsenal vs Man Utd (DT) on Mon 21 Dec
+Bundesliga — VfB Stuttgart at SC Freiburg (Dan) on Mon 21 Dec
+NFL — Jacksonville Jaguars at Houston Texans (undrafted) on Mon 21 Dec
+NHL — Edmonton Oilers vs Dallas Stars (DT) on Fri 18 Dec
+NBA — San Antonio Spurs at Cleveland Cavaliers (Paps) on Wed 16 Dec
+
+Dan:
+EPL — Brentford vs Newcastle Utd (Paps) on Sat 19 Dec
+Bundesliga — SC Freiburg vs VfB Stuttgart (Mike) on Mon 21 Dec
+NCAA Football — Texas vs Boise State Broncos (undrafted) on Sun 20 Dec
+NFL — Buffalo Bills vs Chicago Bears (Sam) on Sun 20 Dec
+NHL — Florida Panthers at Boston Bruins (undrafted) on Wed 16 Dec
+NBA — Oklahoma City Thunder vs Sacramento Kings (undrafted) on Thu 17 Dec
+
+Wayne:
+EPL — Liverpool vs Tottenham (Sam) on Sun 20 Dec
+Bundesliga — Bayer Leverkusen vs Eintracht Frankfurt (DT) on Sun 20 Dec
+NFL — San Francisco 49ers at LA Chargers (Paps) on Fri 18 Dec
+NHL — Minnesota Wild vs Toronto Maple Leafs (undrafted) on Wed 16 Dec
+NBA — Miami Heat at Memphis Grizzlies (undrafted) on Thu 17 Dec
+
+Ben Cav:
+EPL — Bournemouth vs Coventry City (undrafted) on Sun 20 Dec
+Bundesliga — Bayern Munich vs Werder Bremen (Ben Callow) on Sat 19 Dec
+NCAA Football — Indiana at BYU Cougars (undrafted) on Sat 19 Dec
+NFL — Kansas City Chiefs vs New England Patriots (undrafted) on Tue 22 Dec
+NHL — Carolina Hurricanes at Columbus Blue Jackets (undrafted) on Wed 16 Dec
+NBA — Los Angeles Lakers at Minnesota Timberwolves (Ben Callow) on Thu 17 Dec
+
+Max:
+EPL — Brighton vs Ipswich Town (undrafted) on Mon 21 Dec
+Bundesliga — SV Elversberg vs Hamburg SV (undrafted) on Sun 20 Dec
+NCAA Football — Alabama vs Cincinnati Bearcats (undrafted) on Sat 19 Dec
+NFL — Detroit Lions at Minnesota Vikings (Yestin) on Mon 21 Dec
+NHL — Vegas Golden Knights vs San Jose Sharks (undrafted) on Thu 17 Dec
+NBA — New York Knicks at New Orleans Pelicans (undrafted) on Thu 17 Dec
+
+Yestin:
+EPL — Chelsea vs Aston Villa (undrafted) on Tue 22 Dec
+Bundesliga — Borussia Dortmund at RB Leipzig (Paps) on Sun 20 Dec
+NFL — Minnesota Vikings vs Detroit Lions (Max) on Mon 21 Dec
+NHL — Tampa Bay Lightning at Pittsburgh Penguins (undrafted) on Wed 16 Dec
+NBA — Philadelphia 76ers vs Dallas Mavericks (undrafted) on Fri 18 Dec
+
+Sam:
+EPL — Tottenham at Liverpool (Wayne) on Sun 20 Dec
+Bundesliga — Mainz vs FC Cologne (undrafted) on Sun 20 Dec
+NFL — Chicago Bears at Buffalo Bills (Dan) on Sun 20 Dec
+NHL — Colorado Avalanche vs New York Islanders (undrafted) on Thu 17 Dec
+NBA — Houston Rockets vs Milwaukee Bucks (undrafted) on Thu 17 Dec
+
+Will:
+EPL — Leeds United vs Fulham (undrafted) on Sun 20 Dec
+Bundesliga — FC Augsburg vs SC Paderborn 07 (undrafted) on Sun 20 Dec
+NCAA Football — Miami vs Texas Tech Red Raiders (undrafted) on Sun 20 Dec
+NFL — Seattle Seahawks at Philadelphia Eagles (undrafted) on Sun 20 Dec
+NHL — New Jersey Devils vs New York Rangers (undrafted) on Wed 16 Dec
+NBA — Detroit Pistons vs Phoenix Suns (undrafted) on Thu 17 Dec
+
+DT:
+EPL — Man Utd at Arsenal (Mike) on Mon 21 Dec
+Bundesliga — Eintracht Frankfurt at Bayer Leverkusen (Wayne) on Sun 20 Dec
+NFL — Denver Broncos at Las Vegas Raiders (undrafted) on Mon 21 Dec
+NHL — Dallas Stars vs Washington Capitals (Ben Callow) on Wed 16 Dec
+NBA — Boston Celtics vs Washington Wizards (undrafted) on Thu 17 Dec
+
+Ben Callow:
+EPL — Man City vs Hull City (undrafted) on Sun 20 Dec
+Bundesliga — Werder Bremen at Bayern Munich (Ben Cav) on Sat 19 Dec
+NFL — LA Rams vs Dallas Cowboys (undrafted) on Mon 21 Dec
+NHL — Washington Capitals at Dallas Stars (DT) on Wed 16 Dec
+NBA — Minnesota Timberwolves vs Los Angeles Lakers (Ben Cav) on Thu 17 Dec
+
+Paps:
+EPL — Newcastle Utd at Brentford (Dan) on Sat 19 Dec
+Bundesliga — RB Leipzig vs Borussia Dortmund (Yestin) on Sun 20 Dec
+NFL — LA Chargers vs San Francisco 49ers (Wayne) on Fri 18 Dec
+NHL — Ottawa Senators vs Chicago Blackhawks (undrafted) on Sat 19 Dec
+NBA — Cleveland Cavaliers vs San Antonio Spurs (Mike) on Wed 16 Dec
+
+Scoring now: EPL, Bundesliga, NCAA Football, NFL, UEFA Champions League, NHL, NBA
+Ladder: https://wkesby.github.io/utc-2027/reports/2026-12-15.html
+Full table: https://wkesby.github.io/utc-2027/
