@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T02:14+00:00",
+ "generated": "2026-12-18T08:12+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -403,7 +403,7 @@
     {
      "drafter": "Paps",
      "pick": "LA Chargers",
-     "rank": 30,
+     "rank": 31,
      "points": 1,
      "bonus": 0,
      "drafted": 8
@@ -524,29 +524,29 @@
      "drafted": 2
     },
     {
-     "drafter": "Wayne",
-     "pick": "Minnesota Wild",
-     "rank": 2,
-     "points": 10,
-     "bonus": 0,
-     "drafted": 8
-    },
-    {
      "drafter": "Mike",
      "pick": "Edmonton Oilers",
-     "rank": 3,
-     "points": 9,
+     "rank": 2,
+     "points": 10,
      "bonus": 0,
      "drafted": 5
     },
     {
      "drafter": "Will",
      "pick": "New Jersey Devils",
-     "rank": 4,
-     "points": 8,
+     "rank": 3,
+     "points": 9,
      "bonus": 0,
      "drafted": 10,
      "was": "Buffalo Sabres"
+    },
+    {
+     "drafter": "Wayne",
+     "pick": "Minnesota Wild",
+     "rank": 4,
+     "points": 8,
+     "bonus": 0,
+     "drafted": 8
     },
     {
      "drafter": "Paps",
@@ -583,7 +583,7 @@
     {
      "drafter": "DT",
      "pick": "Dallas Stars",
-     "rank": 9,
+     "rank": 10,
      "points": 3,
      "bonus": 0,
      "drafted": 4
@@ -591,7 +591,7 @@
     {
      "drafter": "Yestin",
      "pick": "Tampa Bay Lightning",
-     "rank": 12,
+     "rank": 11,
      "points": 2,
      "bonus": 0,
      "drafted": 7
@@ -657,7 +657,7 @@
     {
      "drafter": "Yestin",
      "pick": "Philadelphia 76ers",
-     "rank": 7,
+     "rank": 6,
      "points": 6,
      "bonus": 0,
      "drafted": 5
@@ -674,7 +674,7 @@
     {
      "drafter": "Will",
      "pick": "Detroit Pistons",
-     "rank": 12,
+     "rank": 11,
      "points": 4,
      "bonus": 0,
      "drafted": 7
@@ -698,7 +698,7 @@
     {
      "drafter": "Paps",
      "pick": "Cleveland Cavaliers",
-     "rank": 21,
+     "rank": 20,
      "points": 1,
      "bonus": 0,
      "drafted": 6
@@ -1975,11 +1975,11 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 58,
+   "inplay": 59,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 58
+   "total": 59
   },
   {
    "pos": 2,
@@ -1993,11 +1993,11 @@
   {
    "pos": 3,
    "drafter": "Wayne",
-   "inplay": 49,
+   "inplay": 47,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 49
+   "total": 47
   },
   {
    "pos": 4,
@@ -2038,11 +2038,11 @@
   {
    "pos": 8,
    "drafter": "Will",
-   "inplay": 38,
+   "inplay": 39,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 38
+   "total": 39
   },
   {
    "pos": 9,
