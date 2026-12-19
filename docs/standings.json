@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T10:42+00:00",
+ "generated": "2026-12-19T15:52+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -63,10 +63,18 @@
      "drafted": 10
     },
     {
+     "drafter": "Paps",
+     "pick": "Newcastle Utd",
+     "rank": 6,
+     "points": 6,
+     "bonus": 0,
+     "drafted": 9
+    },
+    {
      "drafter": "Will",
      "pick": "Leeds United",
-     "rank": 7,
-     "points": 6,
+     "rank": 8,
+     "points": 5,
      "bonus": 0,
      "drafted": 7,
      "was": "Aston Villa"
@@ -74,18 +82,10 @@
     {
      "drafter": "Yestin",
      "pick": "Chelsea",
-     "rank": 8,
-     "points": 5,
-     "bonus": 0,
-     "drafted": 3
-    },
-    {
-     "drafter": "Paps",
-     "pick": "Newcastle Utd",
-     "rank": 10,
+     "rank": 9,
      "points": 4,
      "bonus": 0,
-     "drafted": 9
+     "drafted": 3
     },
     {
      "drafter": "Ben Cav",
@@ -2010,7 +2010,7 @@
   },
   {
    "pos": 5,
-   "drafter": "Yestin",
+   "drafter": "Max",
    "inplay": 43,
    "confirmed": 0,
    "bonus": 0,
@@ -2019,12 +2019,12 @@
   },
   {
    "pos": 6,
-   "drafter": "Max",
-   "inplay": 43,
+   "drafter": "Yestin",
+   "inplay": 42,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 43
+   "total": 42
   },
   {
    "pos": 7,
@@ -2038,11 +2038,11 @@
   {
    "pos": 8,
    "drafter": "Will",
-   "inplay": 38,
+   "inplay": 37,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 38
+   "total": 37
   },
   {
    "pos": 9,
@@ -2056,11 +2056,11 @@
   {
    "pos": 10,
    "drafter": "Paps",
-   "inplay": 29,
+   "inplay": 31,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 29
+   "total": 31
   },
   {
    "pos": 11,
