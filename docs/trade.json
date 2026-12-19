@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T23:39+00:00",
+ "generated": "2026-12-19T05:01+00:00",
  "window": "2026-12",
  "title": "Trade window 1 \u2014 December 2026",
  "open": false,
@@ -268,7 +268,7 @@
   "nhl": [
    {
     "k": "Buffalo Sabres",
-    "r": 18,
+    "r": 16,
     "by": "Will"
    }
   ],
@@ -280,7 +280,7 @@
    },
    {
     "k": "Toronto Raptors",
-    "r": 22,
+    "r": 20,
     "by": "Ben Cav"
    }
   ],

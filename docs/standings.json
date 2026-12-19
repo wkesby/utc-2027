@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T23:39+00:00",
+ "generated": "2026-12-19T05:00+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -239,7 +239,7 @@
     {
      "drafter": "Dan",
      "pick": "Texas",
-     "rank": 5,
+     "rank": 6,
      "points": 9,
      "bonus": 0,
      "drafted": 4
@@ -247,7 +247,7 @@
     {
      "drafter": "Will",
      "pick": "Miami",
-     "rank": 7,
+     "rank": 8,
      "points": 8,
      "bonus": 0,
      "drafted": 8
@@ -524,29 +524,29 @@
      "drafted": 2
     },
     {
-     "drafter": "Mike",
-     "pick": "Edmonton Oilers",
+     "drafter": "Wayne",
+     "pick": "Minnesota Wild",
      "rank": 2,
      "points": 10,
+     "bonus": 0,
+     "drafted": 8
+    },
+    {
+     "drafter": "Mike",
+     "pick": "Edmonton Oilers",
+     "rank": 3,
+     "points": 9,
      "bonus": 0,
      "drafted": 5
     },
     {
      "drafter": "Will",
      "pick": "New Jersey Devils",
-     "rank": 3,
-     "points": 9,
-     "bonus": 0,
-     "drafted": 10,
-     "was": "Buffalo Sabres"
-    },
-    {
-     "drafter": "Wayne",
-     "pick": "Minnesota Wild",
      "rank": 4,
      "points": 8,
      "bonus": 0,
-     "drafted": 8
+     "drafted": 10,
+     "was": "Buffalo Sabres"
     },
     {
      "drafter": "Paps",
@@ -583,7 +583,7 @@
     {
      "drafter": "DT",
      "pick": "Dallas Stars",
-     "rank": 10,
+     "rank": 11,
      "points": 3,
      "bonus": 0,
      "drafted": 4
@@ -591,7 +591,7 @@
     {
      "drafter": "Yestin",
      "pick": "Tampa Bay Lightning",
-     "rank": 11,
+     "rank": 12,
      "points": 2,
      "bonus": 0,
      "drafted": 7
@@ -639,20 +639,20 @@
      "drafted": 10
     },
     {
-     "drafter": "Ben Callow",
-     "pick": "Minnesota Timberwolves",
+     "drafter": "DT",
+     "pick": "Boston Celtics",
      "rank": 4,
      "points": 8,
      "bonus": 0,
-     "drafted": 11
+     "drafted": 3
     },
     {
-     "drafter": "DT",
-     "pick": "Boston Celtics",
+     "drafter": "Ben Callow",
+     "pick": "Minnesota Timberwolves",
      "rank": 5,
      "points": 7,
      "bonus": 0,
-     "drafted": 3
+     "drafted": 11
     },
     {
      "drafter": "Yestin",
@@ -665,7 +665,7 @@
     {
      "drafter": "Wayne",
      "pick": "Miami Heat",
-     "rank": 8,
+     "rank": 7,
      "points": 5,
      "bonus": 0,
      "drafted": 8,
@@ -674,7 +674,7 @@
     {
      "drafter": "Will",
      "pick": "Detroit Pistons",
-     "rank": 11,
+     "rank": 10,
      "points": 4,
      "bonus": 0,
      "drafted": 7
@@ -682,7 +682,7 @@
     {
      "drafter": "Max",
      "pick": "New York Knicks",
-     "rank": 14,
+     "rank": 15,
      "points": 3,
      "bonus": 0,
      "drafted": 4
@@ -690,7 +690,7 @@
     {
      "drafter": "Dan",
      "pick": "Oklahoma City Thunder",
-     "rank": 15,
+     "rank": 16,
      "points": 2,
      "bonus": 0,
      "drafted": 1
@@ -698,7 +698,7 @@
     {
      "drafter": "Paps",
      "pick": "Cleveland Cavaliers",
-     "rank": 20,
+     "rank": 22,
      "points": 1,
      "bonus": 0,
      "drafted": 6
@@ -1975,11 +1975,11 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 59,
+   "inplay": 58,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 59
+   "total": 58
   },
   {
    "pos": 2,
@@ -2002,11 +2002,11 @@
   {
    "pos": 4,
    "drafter": "Wayne",
-   "inplay": 46,
+   "inplay": 48,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 46
+   "total": 48
   },
   {
    "pos": 5,
@@ -2038,33 +2038,33 @@
   {
    "pos": 8,
    "drafter": "Will",
-   "inplay": 39,
+   "inplay": 38,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 39
+   "total": 38
   },
   {
    "pos": 9,
    "drafter": "DT",
-   "inplay": 35,
+   "inplay": 36,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 35
+   "total": 36
   },
   {
    "pos": 10,
-   "drafter": "Ben Callow",
-   "inplay": 30,
+   "drafter": "Paps",
+   "inplay": 29,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 30
+   "total": 29
   },
   {
    "pos": 11,
-   "drafter": "Paps",
+   "drafter": "Ben Callow",
    "inplay": 29,
    "confirmed": 0,
    "bonus": 0,
