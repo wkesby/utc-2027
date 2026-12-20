@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T01:52+00:00",
+ "generated": "2026-12-20T07:59+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -247,7 +247,7 @@
     {
      "drafter": "Will",
      "pick": "Miami",
-     "rank": 9,
+     "rank": 6,
      "points": 8,
      "bonus": 0,
      "drafted": 8
@@ -532,21 +532,21 @@
      "drafted": 5
     },
     {
-     "drafter": "Will",
-     "pick": "New Jersey Devils",
+     "drafter": "Wayne",
+     "pick": "Minnesota Wild",
      "rank": 3,
      "points": 9,
      "bonus": 0,
-     "drafted": 10,
-     "was": "Buffalo Sabres"
+     "drafted": 8
     },
     {
-     "drafter": "Wayne",
-     "pick": "Minnesota Wild",
+     "drafter": "Will",
+     "pick": "New Jersey Devils",
      "rank": 4,
      "points": 8,
      "bonus": 0,
-     "drafted": 8
+     "drafted": 10,
+     "was": "Buffalo Sabres"
     },
     {
      "drafter": "Paps",
@@ -581,20 +581,20 @@
      "drafted": 6
     },
     {
-     "drafter": "DT",
-     "pick": "Dallas Stars",
-     "rank": 11,
-     "points": 3,
-     "bonus": 0,
-     "drafted": 4
-    },
-    {
      "drafter": "Yestin",
      "pick": "Tampa Bay Lightning",
-     "rank": 12,
-     "points": 2,
+     "rank": 10,
+     "points": 3,
      "bonus": 0,
      "drafted": 7
+    },
+    {
+     "drafter": "DT",
+     "pick": "Dallas Stars",
+     "rank": 13,
+     "points": 2,
+     "bonus": 0,
+     "drafted": 4
     },
     {
      "drafter": "Ben Callow",
@@ -682,7 +682,7 @@
     {
      "drafter": "Max",
      "pick": "New York Knicks",
-     "rank": 15,
+     "rank": 14,
      "points": 3,
      "bonus": 0,
      "drafted": 4
@@ -1984,11 +1984,11 @@
   {
    "pos": 2,
    "drafter": "Wayne",
-   "inplay": 49,
+   "inplay": 50,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 49
+   "total": 50
   },
   {
    "pos": 3,
@@ -2011,15 +2011,15 @@
   {
    "pos": 5,
    "drafter": "Will",
-   "inplay": 43,
+   "inplay": 42,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 43
+   "total": 42
   },
   {
    "pos": 6,
-   "drafter": "Max",
+   "drafter": "Yestin",
    "inplay": 42,
    "confirmed": 0,
    "bonus": 0,
@@ -2028,7 +2028,7 @@
   },
   {
    "pos": 7,
-   "drafter": "Sam",
+   "drafter": "Max",
    "inplay": 42,
    "confirmed": 0,
    "bonus": 0,
@@ -2037,21 +2037,21 @@
   },
   {
    "pos": 8,
-   "drafter": "Yestin",
-   "inplay": 41,
+   "drafter": "Sam",
+   "inplay": 42,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 41
+   "total": 42
   },
   {
    "pos": 9,
    "drafter": "DT",
-   "inplay": 34,
+   "inplay": 33,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 34
+   "total": 33
   },
   {
    "pos": 10,
