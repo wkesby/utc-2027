@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T19:16+00:00",
+ "generated": "2026-12-20T22:26+00:00",
  "window": "2026-12",
  "title": "Trade window 1 \u2014 December 2026",
  "open": false,
@@ -244,17 +244,17 @@
   "nfl": [
    {
     "k": "New England Patriots",
-    "r": 15,
+    "r": 16,
     "by": "Mike"
    },
    {
     "k": "Baltimore Ravens",
-    "r": 24,
+    "r": 23,
     "by": "Yestin"
    },
    {
     "k": "Philadelphia Eagles",
-    "r": 27,
+    "r": 29,
     "by": "Sam"
    }
   ],
@@ -268,7 +268,7 @@
   "nhl": [
    {
     "k": "Buffalo Sabres",
-    "r": 17,
+    "r": 16,
     "by": "Will"
    }
   ],
