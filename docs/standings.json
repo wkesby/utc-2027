@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T22:58+00:00",
+ "generated": "2026-12-20T01:52+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -239,7 +239,7 @@
     {
      "drafter": "Dan",
      "pick": "Texas",
-     "rank": 7,
+     "rank": 5,
      "points": 9,
      "bonus": 0,
      "drafted": 4
@@ -387,7 +387,7 @@
     {
      "drafter": "Will",
      "pick": "Seattle Seahawks",
-     "rank": 11,
+     "rank": 10,
      "points": 3,
      "bonus": 0,
      "drafted": 2
@@ -524,10 +524,18 @@
      "drafted": 2
     },
     {
-     "drafter": "Will",
-     "pick": "New Jersey Devils",
+     "drafter": "Mike",
+     "pick": "Edmonton Oilers",
      "rank": 2,
      "points": 10,
+     "bonus": 0,
+     "drafted": 5
+    },
+    {
+     "drafter": "Will",
+     "pick": "New Jersey Devils",
+     "rank": 3,
+     "points": 9,
      "bonus": 0,
      "drafted": 10,
      "was": "Buffalo Sabres"
@@ -535,18 +543,10 @@
     {
      "drafter": "Wayne",
      "pick": "Minnesota Wild",
-     "rank": 3,
-     "points": 9,
-     "bonus": 0,
-     "drafted": 8
-    },
-    {
-     "drafter": "Mike",
-     "pick": "Edmonton Oilers",
      "rank": 4,
      "points": 8,
      "bonus": 0,
-     "drafted": 5
+     "drafted": 8
     },
     {
      "drafter": "Paps",
@@ -674,7 +674,7 @@
     {
      "drafter": "Will",
      "pick": "Detroit Pistons",
-     "rank": 10,
+     "rank": 11,
      "points": 4,
      "bonus": 0,
      "drafted": 7
@@ -1975,20 +1975,20 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 57,
+   "inplay": 59,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 57
+   "total": 59
   },
   {
    "pos": 2,
    "drafter": "Wayne",
-   "inplay": 50,
+   "inplay": 49,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 50
+   "total": 49
   },
   {
    "pos": 3,
@@ -2011,11 +2011,11 @@
   {
    "pos": 5,
    "drafter": "Will",
-   "inplay": 44,
+   "inplay": 43,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 44
+   "total": 43
   },
   {
    "pos": 6,
