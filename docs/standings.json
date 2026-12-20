@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T14:27+00:00",
+ "generated": "2026-12-20T19:16+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -39,20 +39,20 @@
      "drafted": 2
     },
     {
-     "drafter": "Wayne",
-     "pick": "Liverpool",
+     "drafter": "Max",
+     "pick": "Brighton",
      "rank": 3,
      "points": 9,
      "bonus": 0,
-     "drafted": 4
+     "drafted": 8
     },
     {
-     "drafter": "Max",
-     "pick": "Brighton",
+     "drafter": "Wayne",
+     "pick": "Liverpool",
      "rank": 4,
      "points": 8,
      "bonus": 0,
-     "drafted": 8
+     "drafted": 4
     },
     {
      "drafter": "Will",
@@ -106,7 +106,7 @@
     {
      "drafter": "DT",
      "pick": "Man Utd",
-     "rank": 19,
+     "rank": 20,
      "points": 1,
      "bonus": 0,
      "drafted": 5
@@ -129,28 +129,28 @@
      "drafted": 5
     },
     {
-     "drafter": "Yestin",
-     "pick": "Borussia Dortmund",
+     "drafter": "Dan",
+     "pick": "SC Freiburg",
      "rank": 2,
      "points": 10,
+     "bonus": 0,
+     "drafted": 8
+    },
+    {
+     "drafter": "Yestin",
+     "pick": "Borussia Dortmund",
+     "rank": 3,
+     "points": 9,
      "bonus": 0,
      "drafted": 2
     },
     {
      "drafter": "Ben Cav",
      "pick": "Bayern Munich",
-     "rank": 3,
-     "points": 9,
-     "bonus": 0,
-     "drafted": 1
-    },
-    {
-     "drafter": "Dan",
-     "pick": "SC Freiburg",
      "rank": 4,
      "points": 8,
      "bonus": 0,
-     "drafted": 8
+     "drafted": 1
     },
     {
      "drafter": "Paps",
@@ -188,28 +188,28 @@
     {
      "drafter": "Ben Callow",
      "pick": "Werder Bremen",
-     "rank": 9,
+     "rank": 10,
      "points": 3,
      "bonus": 0,
      "drafted": 10
     },
     {
-     "drafter": "Mike",
-     "pick": "VfB Stuttgart",
-     "rank": 11,
-     "points": 2,
-     "bonus": 0,
-     "drafted": 7,
-     "was": "Hoffenheim"
-    },
-    {
      "drafter": "Sam",
      "pick": "Mainz",
      "rank": 12,
-     "points": 1,
+     "points": 2,
      "bonus": 0,
      "drafted": 11,
      "was": "Schalke 04"
+    },
+    {
+     "drafter": "Mike",
+     "pick": "VfB Stuttgart",
+     "rank": 13,
+     "points": 1,
+     "bonus": 0,
+     "drafted": 7,
+     "was": "Hoffenheim"
     }
    ]
   },
@@ -1975,15 +1975,15 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 59,
+   "inplay": 58,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 59
+   "total": 58
   },
   {
    "pos": 2,
-   "drafter": "Wayne",
+   "drafter": "Dan",
    "inplay": 50,
    "confirmed": 0,
    "bonus": 0,
@@ -1992,24 +1992,42 @@
   },
   {
    "pos": 3,
-   "drafter": "Dan",
-   "inplay": 48,
+   "drafter": "Wayne",
+   "inplay": 49,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 48
+   "total": 49
   },
   {
    "pos": 4,
    "drafter": "Ben Cav",
-   "inplay": 47,
+   "inplay": 46,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 47
+   "total": 46
   },
   {
    "pos": 5,
+   "drafter": "Max",
+   "inplay": 43,
+   "confirmed": 0,
+   "bonus": 0,
+   "scored": 7,
+   "total": 43
+  },
+  {
+   "pos": 6,
+   "drafter": "Sam",
+   "inplay": 43,
+   "confirmed": 0,
+   "bonus": 0,
+   "scored": 7,
+   "total": 43
+  },
+  {
+   "pos": 7,
    "drafter": "Will",
    "inplay": 42,
    "confirmed": 0,
@@ -2018,31 +2036,13 @@
    "total": 42
   },
   {
-   "pos": 6,
-   "drafter": "Yestin",
-   "inplay": 42,
-   "confirmed": 0,
-   "bonus": 0,
-   "scored": 7,
-   "total": 42
-  },
-  {
-   "pos": 7,
-   "drafter": "Max",
-   "inplay": 42,
-   "confirmed": 0,
-   "bonus": 0,
-   "scored": 7,
-   "total": 42
-  },
-  {
    "pos": 8,
-   "drafter": "Sam",
-   "inplay": 42,
+   "drafter": "Yestin",
+   "inplay": 41,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 42
+   "total": 41
   },
   {
    "pos": 9,
