@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T22:25+00:00",
+ "generated": "2026-12-21T02:00+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -334,6 +334,14 @@
      "drafted": 3
     },
     {
+     "drafter": "DT",
+     "pick": "Denver Broncos",
+     "rank": 3,
+     "points": 9,
+     "bonus": 0,
+     "drafted": 4
+    },
+    {
      "drafter": "Sam",
      "pick": "Chicago Bears",
      "rank": 3,
@@ -341,14 +349,6 @@
      "bonus": 0,
      "drafted": 9,
      "was": "Philadelphia Eagles"
-    },
-    {
-     "drafter": "DT",
-     "pick": "Denver Broncos",
-     "rank": 4,
-     "points": 8,
-     "bonus": 0,
-     "drafted": 4
     },
     {
      "drafter": "Max",
@@ -395,7 +395,7 @@
     {
      "drafter": "Ben Callow",
      "pick": "LA Rams",
-     "rank": 17,
+     "rank": 15,
      "points": 2,
      "bonus": 0,
      "drafted": 1
@@ -581,20 +581,20 @@
      "drafted": 6
     },
     {
-     "drafter": "Yestin",
-     "pick": "Tampa Bay Lightning",
+     "drafter": "DT",
+     "pick": "Dallas Stars",
      "rank": 10,
      "points": 3,
      "bonus": 0,
-     "drafted": 7
+     "drafted": 4
     },
     {
-     "drafter": "DT",
-     "pick": "Dallas Stars",
-     "rank": 13,
+     "drafter": "Yestin",
+     "pick": "Tampa Bay Lightning",
+     "rank": 11,
      "points": 2,
      "bonus": 0,
-     "drafted": 4
+     "drafted": 7
     },
     {
      "drafter": "Ben Callow",
@@ -698,7 +698,7 @@
     {
      "drafter": "Paps",
      "pick": "Cleveland Cavaliers",
-     "rank": 22,
+     "rank": 21,
      "points": 1,
      "bonus": 0,
      "drafted": 6
@@ -2038,20 +2038,20 @@
   {
    "pos": 8,
    "drafter": "Yestin",
-   "inplay": 41,
+   "inplay": 40,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 41
+   "total": 40
   },
   {
    "pos": 9,
    "drafter": "DT",
-   "inplay": 33,
+   "inplay": 35,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 33
+   "total": 35
   },
   {
    "pos": 10,
