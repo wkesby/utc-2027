@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T18:53+00:00",
+ "generated": "2026-12-22T01:21+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -74,7 +74,7 @@
     {
      "drafter": "Paps",
      "pick": "Newcastle Utd",
-     "rank": 7,
+     "rank": 8,
      "points": 5,
      "bonus": 0,
      "drafted": 9
@@ -82,7 +82,7 @@
     {
      "drafter": "Yestin",
      "pick": "Chelsea",
-     "rank": 9,
+     "rank": 10,
      "points": 4,
      "bonus": 0,
      "drafted": 3
@@ -90,7 +90,7 @@
     {
      "drafter": "Ben Cav",
      "pick": "Bournemouth",
-     "rank": 10,
+     "rank": 11,
      "points": 3,
      "bonus": 0,
      "drafted": 11
@@ -599,7 +599,7 @@
     {
      "drafter": "Ben Callow",
      "pick": "Washington Capitals",
-     "rank": 23,
+     "rank": 21,
      "points": 1,
      "bonus": 0,
      "drafted": 9
