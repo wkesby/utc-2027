@@ -1,0 +1,93 @@
+*UTC 2027 — Tuesday update, 22 Dec*
+
+1. Mike — 60 (+1)
+2. Wayne — 51 (+3)
+3. Dan — 50 (+1)
+4. Ben Cav — 45 (-1)
+5. Max — 43 (-1)
+6. Will — 42 (+3)
+7. Sam — 42 (+2)
+8. Yestin — 38 (-4)
+9. DT — 36 (+1)
+10. Paps — 30 (+1)
+11. Ben Callow — 26 (-5)
+
+Mover of the week: Will (+3)
+Slider of the week: Ben Callow (-5)
+
+*From the commentary box:*
+Mike's still parked on top with 60 and the Spurs, Oilers and Arsenal all leading their comps — the rest of you are tipping for second.
+Wayne grabbed the 49ers with pick 10 and they're returning a full 11, nine above par, which is the sort of steal that makes the early drafters look silly even if the board mostly ran to form.
+Speaking of which, Ben Callow took the Rams at pick 1 and got two points back — nine below par, five points shed this week, and a nice quiet spot at the bottom to think about it.
+
+*Next 7 days*
+
+Mike:
+EPL — Arsenal at Crystal Palace (undrafted) on Mon 28 Dec
+NFL — Jacksonville Jaguars at Dallas Cowboys (undrafted) on Mon 28 Dec
+NHL — Edmonton Oilers at Columbus Blue Jackets (undrafted) on Mon 28 Dec
+NBA — San Antonio Spurs at Brooklyn Nets (undrafted) on Thu 24 Dec
+
+Wayne:
+EPL — Liverpool at Hull City (undrafted) on Sun 27 Dec
+NFL — San Francisco 49ers at Kansas City Chiefs (Ben Cav) on Mon 28 Dec
+NHL — Minnesota Wild vs Los Angeles Kings (undrafted) on Wed 23 Dec
+NBA — Miami Heat vs Chicago Bulls (undrafted) on Thu 24 Dec
+
+Dan:
+EPL — Brentford at Ipswich Town (undrafted) on Sun 27 Dec
+NFL — Buffalo Bills at Denver Broncos (DT) on Sat 26 Dec
+NHL — Florida Panthers vs Tampa Bay Lightning (Yestin) on Sun 27 Dec
+NBA — Oklahoma City Thunder vs Detroit Pistons (Will) on Wed 23 Dec
+
+Ben Cav:
+EPL — Bournemouth at Tottenham (Sam) on Sun 27 Dec
+NFL — Kansas City Chiefs vs New England Patriots (undrafted) on Tue 22 Dec
+NHL — Carolina Hurricanes at Vegas Golden Knights (Max) on Tue 22 Dec
+NBA — Los Angeles Lakers vs Indiana Pacers (undrafted) on Tue 22 Dec
+
+Max:
+EPL — Brighton at Fulham (undrafted) on Sun 27 Dec
+NFL — Detroit Lions vs New York Giants (undrafted) on Tue 29 Dec
+NHL — Vegas Golden Knights vs Carolina Hurricanes (Ben Cav) on Tue 22 Dec
+NBA — New York Knicks vs Utah Jazz (undrafted) on Thu 24 Dec
+
+Will:
+EPL — Leeds United at Aston Villa (undrafted) on Sat 26 Dec
+NFL — Seattle Seahawks vs LA Rams (Ben Callow) on Sat 26 Dec
+NHL — New Jersey Devils at New York Rangers (undrafted) on Wed 23 Dec
+NBA — Detroit Pistons at Oklahoma City Thunder (Dan) on Wed 23 Dec
+
+Sam:
+EPL — Tottenham vs Bournemouth (Ben Cav) on Sun 27 Dec
+NFL — Chicago Bears vs Green Bay Packers (undrafted) on Sat 26 Dec
+NHL — Colorado Avalanche at Anaheim Ducks (undrafted) on Mon 28 Dec
+NBA — Houston Rockets at Philadelphia 76ers (Yestin) on Thu 24 Dec
+
+Yestin:
+EPL — Chelsea at Coventry City (undrafted) on Mon 28 Dec
+NFL — Minnesota Vikings vs Washington Commanders (undrafted) on Sun 27 Dec
+NHL — Tampa Bay Lightning vs St. Louis Blues (undrafted) on Wed 23 Dec
+NBA — Philadelphia 76ers vs Houston Rockets (Sam) on Thu 24 Dec
+
+DT:
+EPL — Man Utd vs Nottingham Forest (undrafted) on Mon 28 Dec
+NFL — Denver Broncos vs Buffalo Bills (Dan) on Sat 26 Dec
+NHL — Dallas Stars vs Calgary Flames (undrafted) on Wed 23 Dec
+NBA — Boston Celtics vs Portland Trail Blazers (undrafted) on Thu 24 Dec
+
+Paps:
+EPL — Newcastle Utd vs Man City (Ben Callow) on Sun 27 Dec
+NFL — LA Chargers at Miami Dolphins (undrafted) on Mon 28 Dec
+NHL — Ottawa Senators at New York Islanders (undrafted) on Mon 28 Dec
+NBA — Cleveland Cavaliers at Washington Wizards (undrafted) on Thu 24 Dec
+
+Ben Callow:
+EPL — Man City at Newcastle Utd (Paps) on Sun 27 Dec
+NFL — LA Rams at Seattle Seahawks (Will) on Sat 26 Dec
+NHL — Washington Capitals vs Columbus Blue Jackets (undrafted) on Sun 27 Dec
+NBA — Minnesota Timberwolves at Milwaukee Bucks (undrafted) on Thu 24 Dec
+
+Scoring now: EPL, Bundesliga, NCAA Football, NFL, UEFA Champions League, NHL, NBA
+Ladder: https://wkesby.github.io/utc-2027/reports/2026-12-22.html
+Full table: https://wkesby.github.io/utc-2027/
