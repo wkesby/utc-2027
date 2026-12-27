@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T14:29+00:00",
+ "generated": "2026-12-27T19:41+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -72,20 +72,20 @@
      "drafted": 10
     },
     {
-     "drafter": "Paps",
-     "pick": "Newcastle Utd",
-     "rank": 9,
-     "points": 5,
-     "bonus": 0,
-     "drafted": 9
-    },
-    {
      "drafter": "Yestin",
      "pick": "Chelsea",
+     "rank": 8,
+     "points": 5,
+     "bonus": 0,
+     "drafted": 3
+    },
+    {
+     "drafter": "Paps",
+     "pick": "Newcastle Utd",
      "rank": 10,
      "points": 4,
      "bonus": 0,
-     "drafted": 3
+     "drafted": 9
     },
     {
      "drafter": "Sam",
@@ -106,7 +106,7 @@
     {
      "drafter": "DT",
      "pick": "Man Utd",
-     "rank": 20,
+     "rank": 17,
      "points": 1,
      "bonus": 0,
      "drafted": 5
@@ -1586,7 +1586,7 @@
    "name": "AFL",
    "window": "Mar \u2013 Sep 2027",
    "note": "finals depth > ladder",
-   "source": "feed error: HTTPError: HTTP Error 403: Forbidden",
+   "source": "awaiting feed",
    "start": "2027-03",
    "rows": [
     {
@@ -2038,11 +2038,11 @@
   {
    "pos": 8,
    "drafter": "Yestin",
-   "inplay": 39,
+   "inplay": 40,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 39
+   "total": 40
   },
   {
    "pos": 9,
@@ -2056,11 +2056,11 @@
   {
    "pos": 10,
    "drafter": "Paps",
-   "inplay": 30,
+   "inplay": 29,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 30
+   "total": 29
   },
   {
    "pos": 11,
