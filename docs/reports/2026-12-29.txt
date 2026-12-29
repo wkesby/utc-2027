@@ -1,0 +1,100 @@
+*UTC 2027 — Tuesday update, 29 Dec*
+
+1. Mike — 59 (-1)
+2. Dan — 53 (+3)
+3. Wayne — 49 (-2)
+4. Ben Cav — 45 (+0)
+5. Max — 44 (+1)
+6. Will — 42 (+0)
+7. Sam — 41 (-1)
+8. Yestin — 40 (+2)
+9. DT — 35 (-1)
+10. Paps — 29 (-1)
+11. Ben Callow — 26 (+0)
+
+Mover of the week: Dan (+3)
+Slider of the week: Wayne (-2)
+
+*From the commentary box:*
+Mike's still out in front on 59 with Arsenal and the Spurs humming, though his Stuttgart pick is propping up the Bundesliga like a dodgy fence post.
+Wayne slips to third but he's the draft-night genius here — the 49ers at pick 10 for a full 11 points is nine above par, which almost makes up for Texas A&M running last in the NCAA.
+Ben Callow took the LA Rams with the very first pick of the night and got two points back; the board's otherwise run to form for the early drafters, so 26 and last is all his own work.
+
+*Next 7 days*
+
+Mike:
+EPL — Arsenal at Fulham (undrafted) on Thu 31 Dec
+NCAA Football — Notre Dame vs Iowa Hawkeyes (undrafted) on Sat 2 Jan
+NFL — Jacksonville Jaguars vs Washington Commanders (undrafted) on Sun 3 Jan
+NHL — Edmonton Oilers at Boston Bruins (undrafted) on Thu 31 Dec
+NBA — San Antonio Spurs at Memphis Grizzlies (undrafted) on Wed 30 Dec
+
+Dan:
+EPL — Brentford at Coventry City (undrafted) on Thu 31 Dec
+NCAA Football — Texas at Wake Forest Demon Deacons (undrafted) on Sat 2 Jan
+NFL — Buffalo Bills at Miami Dolphins (undrafted) on Mon 4 Jan
+NHL — Florida Panthers vs Buffalo Sabres (undrafted) on Thu 31 Dec
+NBA — Oklahoma City Thunder vs Milwaukee Bucks (undrafted) on Wed 30 Dec
+
+Wayne:
+EPL — Liverpool at Aston Villa (undrafted) on Thu 31 Dec
+NFL — San Francisco 49ers vs Philadelphia Eagles (undrafted) on Mon 4 Jan
+NHL — Minnesota Wild at Pittsburgh Penguins (undrafted) on Sat 2 Jan
+NBA — Miami Heat at Dallas Mavericks (undrafted) on Wed 30 Dec
+
+Ben Cav:
+EPL — Bournemouth at Crystal Palace (undrafted) on Thu 31 Dec
+NFL — Kansas City Chiefs at LA Chargers (Paps) on Sun 3 Jan
+NHL — Carolina Hurricanes at Pittsburgh Penguins (undrafted) on Wed 30 Dec
+NBA — Los Angeles Lakers vs Houston Rockets (Sam) on Wed 30 Dec
+
+Max:
+EPL — Brighton at Tottenham (Sam) on Wed 30 Dec
+NFL — Detroit Lions at Chicago Bears (Sam) on Mon 4 Jan
+NHL — Vegas Golden Knights at Chicago Blackhawks (undrafted) on Wed 30 Dec
+NBA — New York Knicks at Utah Jazz (undrafted) on Thu 31 Dec
+
+Will:
+EPL — Leeds United at Hull City (undrafted) on Wed 30 Dec
+NCAA Football — Miami at Utah Utes (undrafted) on Thu 31 Dec
+NFL — Seattle Seahawks at Carolina Panthers (undrafted) on Mon 4 Jan
+NHL — New Jersey Devils at Utah Mammoth (undrafted) on Wed 30 Dec
+NBA — Detroit Pistons vs New Orleans Pelicans (undrafted) on Thu 31 Dec
+
+Sam:
+EPL — Tottenham vs Brighton (Max) on Wed 30 Dec
+NCAA Football — Oregon vs Houston Cougars (undrafted) on Wed 30 Dec
+NFL — Chicago Bears vs Detroit Lions (Max) on Mon 4 Jan
+NHL — Colorado Avalanche vs St. Louis Blues (undrafted) on Wed 30 Dec
+NBA — Houston Rockets at Los Angeles Lakers (Ben Cav) on Wed 30 Dec
+
+Yestin:
+EPL — Chelsea at Ipswich Town (undrafted) on Thu 31 Dec
+NCAA Football — Georgia vs BYU Cougars (undrafted) on Sat 2 Jan
+NFL — Minnesota Vikings at New York Jets (undrafted) on Mon 4 Jan
+NHL — Tampa Bay Lightning vs Nashville Predators (undrafted) on Wed 30 Dec
+NBA — Philadelphia 76ers at Sacramento Kings (undrafted) on Wed 30 Dec
+
+DT:
+EPL — Man Utd vs Sunderland (undrafted) on Thu 31 Dec
+NCAA Football — Oklahoma at Wisconsin Badgers (undrafted) on Sun 3 Jan
+NFL — Denver Broncos at New England Patriots (undrafted) on Mon 4 Jan
+NHL — Dallas Stars at Ottawa Senators (Paps) on Wed 30 Dec
+NBA — Boston Celtics at Chicago Bulls (undrafted) on Thu 31 Dec
+
+Paps:
+EPL — Newcastle Utd vs Nottingham Forest (undrafted) on Thu 31 Dec
+NCAA Football — LSU vs Iowa State Cyclones (undrafted) on Sun 3 Jan
+NFL — LA Chargers vs Kansas City Chiefs (Ben Cav) on Sun 3 Jan
+NHL — Ottawa Senators vs Dallas Stars (DT) on Wed 30 Dec
+NBA — Cleveland Cavaliers vs LA Clippers (undrafted) on Fri 1 Jan
+
+Ben Callow:
+EPL — Man City at Everton (undrafted) on Wed 30 Dec
+NFL — LA Rams at Tampa Bay Buccaneers (undrafted) on Mon 4 Jan
+NHL — Washington Capitals at New York Islanders (undrafted) on Thu 31 Dec
+NBA — Minnesota Timberwolves vs Denver Nuggets (undrafted) on Fri 1 Jan
+
+Scoring now: EPL, Bundesliga, NCAA Football, NFL, UEFA Champions League, NHL, NBA
+Ladder: https://wkesby.github.io/utc-2027/reports/2026-12-29.html
+Full table: https://wkesby.github.io/utc-2027/
