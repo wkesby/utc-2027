@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T22:41+00:00",
+ "generated": "2026-12-30T03:29+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -575,7 +575,7 @@
     {
      "drafter": "Sam",
      "pick": "Colorado Avalanche",
-     "rank": 8,
+     "rank": 9,
      "points": 4,
      "bonus": 0,
      "drafted": 3
@@ -591,7 +591,7 @@
     {
      "drafter": "Yestin",
      "pick": "Tampa Bay Lightning",
-     "rank": 13,
+     "rank": 12,
      "points": 2,
      "bonus": 0,
      "drafted": 7
@@ -674,7 +674,7 @@
     {
      "drafter": "Will",
      "pick": "Detroit Pistons",
-     "rank": 10,
+     "rank": 11,
      "points": 4,
      "bonus": 0,
      "drafted": 7
