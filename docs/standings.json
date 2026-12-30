@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T03:29+00:00",
+ "generated": "2026-12-30T11:48+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -557,28 +557,28 @@
      "drafted": 11
     },
     {
-     "drafter": "Dan",
-     "pick": "Florida Panthers",
-     "rank": 6,
-     "points": 6,
-     "bonus": 0,
-     "drafted": 1
-    },
-    {
      "drafter": "Max",
      "pick": "Vegas Golden Knights",
-     "rank": 7,
-     "points": 5,
+     "rank": 6,
+     "points": 6,
      "bonus": 0,
      "drafted": 6
     },
     {
      "drafter": "Sam",
      "pick": "Colorado Avalanche",
-     "rank": 9,
-     "points": 4,
+     "rank": 7,
+     "points": 5,
      "bonus": 0,
      "drafted": 3
+    },
+    {
+     "drafter": "Dan",
+     "pick": "Florida Panthers",
+     "rank": 8,
+     "points": 4,
+     "bonus": 0,
+     "drafted": 1
     },
     {
      "drafter": "DT",
@@ -591,7 +591,7 @@
     {
      "drafter": "Yestin",
      "pick": "Tampa Bay Lightning",
-     "rank": 12,
+     "rank": 13,
      "points": 2,
      "bonus": 0,
      "drafted": 7
@@ -622,21 +622,21 @@
      "drafted": 2
     },
     {
-     "drafter": "DT",
-     "pick": "Boston Celtics",
+     "drafter": "Ben Cav",
+     "pick": "Los Angeles Lakers",
      "rank": 2,
      "points": 10,
      "bonus": 0,
-     "drafted": 3
+     "drafted": 9,
+     "was": "Toronto Raptors"
     },
     {
-     "drafter": "Ben Cav",
-     "pick": "Los Angeles Lakers",
+     "drafter": "DT",
+     "pick": "Boston Celtics",
      "rank": 3,
      "points": 9,
      "bonus": 0,
-     "drafted": 9,
-     "was": "Toronto Raptors"
+     "drafted": 3
     },
     {
      "drafter": "Sam",
@@ -1984,11 +1984,11 @@
   {
    "pos": 2,
    "drafter": "Dan",
-   "inplay": 53,
+   "inplay": 51,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 53
+   "total": 51
   },
   {
    "pos": 3,
@@ -2002,20 +2002,20 @@
   {
    "pos": 4,
    "drafter": "Ben Cav",
+   "inplay": 46,
+   "confirmed": 0,
+   "bonus": 0,
+   "scored": 7,
+   "total": 46
+  },
+  {
+   "pos": 5,
+   "drafter": "Max",
    "inplay": 45,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
    "total": 45
-  },
-  {
-   "pos": 5,
-   "drafter": "Max",
-   "inplay": 44,
-   "confirmed": 0,
-   "bonus": 0,
-   "scored": 7,
-   "total": 44
   },
   {
    "pos": 6,
@@ -2029,11 +2029,11 @@
   {
    "pos": 7,
    "drafter": "Sam",
-   "inplay": 41,
+   "inplay": 42,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 41
+   "total": 42
   },
   {
    "pos": 8,
@@ -2047,11 +2047,11 @@
   {
    "pos": 9,
    "drafter": "DT",
-   "inplay": 35,
+   "inplay": 34,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 35
+   "total": 34
   },
   {
    "pos": 10,
