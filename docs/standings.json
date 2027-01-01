@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T12:43+00:00",
+ "generated": "2027-01-01T20:50+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -221,20 +221,20 @@
    "start": "2026-08",
    "rows": [
     {
-     "drafter": "Yestin",
-     "pick": "Georgia",
+     "drafter": "Mike",
+     "pick": "Notre Dame",
      "rank": 2,
      "points": 11,
      "bonus": 0,
-     "drafted": 5
+     "drafted": 2
     },
     {
-     "drafter": "Mike",
-     "pick": "Notre Dame",
+     "drafter": "Yestin",
+     "pick": "Georgia",
      "rank": 3,
      "points": 10,
      "bonus": 0,
-     "drafted": 2
+     "drafted": 5
     },
     {
      "drafter": "Dan",
@@ -1975,11 +1975,11 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 59,
+   "inplay": 60,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 59
+   "total": 60
   },
   {
    "pos": 2,
@@ -2038,11 +2038,11 @@
   {
    "pos": 8,
    "drafter": "Yestin",
-   "inplay": 39,
+   "inplay": 38,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 39
+   "total": 38
   },
   {
    "pos": 9,
