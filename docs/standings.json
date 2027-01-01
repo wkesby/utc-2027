@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T03:45+00:00",
+ "generated": "2027-01-01T12:43+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -591,7 +591,7 @@
     {
      "drafter": "Ben Callow",
      "pick": "Washington Capitals",
-     "rank": 14,
+     "rank": 15,
      "points": 2,
      "bonus": 0,
      "drafted": 9
@@ -599,7 +599,7 @@
     {
      "drafter": "Yestin",
      "pick": "Tampa Bay Lightning",
-     "rank": 16,
+     "rank": 17,
      "points": 1,
      "bonus": 0,
      "drafted": 7
@@ -690,7 +690,7 @@
     {
      "drafter": "Max",
      "pick": "New York Knicks",
-     "rank": 16,
+     "rank": 17,
      "points": 2,
      "bonus": 0,
      "drafted": 4
