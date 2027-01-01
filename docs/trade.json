@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T22:38+00:00",
+ "generated": "2027-01-01T03:45+00:00",
  "window": "2026-12",
  "title": "Trade window 1 \u2014 December 2026",
  "open": false,
@@ -268,14 +268,14 @@
   "nhl": [
    {
     "k": "Buffalo Sabres",
-    "r": 14,
+    "r": 15,
     "by": "Will"
    }
   ],
   "nba": [
    {
     "k": "Denver Nuggets",
-    "r": 12,
+    "r": 11,
     "by": "Wayne"
    },
    {
