@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-02T09:02+00:00",
+ "generated": "2027-01-02T16:12+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -31,20 +31,20 @@
      "drafted": 1
     },
     {
-     "drafter": "Ben Callow",
-     "pick": "Man City",
+     "drafter": "Max",
+     "pick": "Brighton",
      "rank": 2,
      "points": 10,
      "bonus": 0,
-     "drafted": 2
+     "drafted": 8
     },
     {
-     "drafter": "Max",
-     "pick": "Brighton",
+     "drafter": "Ben Callow",
+     "pick": "Man City",
      "rank": 3,
      "points": 9,
      "bonus": 0,
-     "drafted": 8
+     "drafted": 2
     },
     {
      "drafter": "Will",
@@ -106,7 +106,7 @@
     {
      "drafter": "DT",
      "pick": "Man Utd",
-     "rank": 15,
+     "rank": 16,
      "points": 1,
      "bonus": 0,
      "drafted": 5
@@ -2011,11 +2011,11 @@
   {
    "pos": 5,
    "drafter": "Max",
-   "inplay": 44,
+   "inplay": 45,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 44
+   "total": 45
   },
   {
    "pos": 6,
@@ -2065,11 +2065,11 @@
   {
    "pos": 11,
    "drafter": "Ben Callow",
-   "inplay": 27,
+   "inplay": 26,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 27
+   "total": 26
   }
  ]
 }
