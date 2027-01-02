@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T20:50+00:00",
+ "generated": "2027-01-02T01:57+00:00",
  "season": "2027",
  "drafters": [
   "Will",
@@ -47,21 +47,21 @@
      "drafted": 8
     },
     {
-     "drafter": "Wayne",
-     "pick": "Liverpool",
+     "drafter": "Will",
+     "pick": "Leeds United",
      "rank": 4,
      "points": 8,
      "bonus": 0,
-     "drafted": 4
+     "drafted": 7,
+     "was": "Aston Villa"
     },
     {
-     "drafter": "Will",
-     "pick": "Leeds United",
+     "drafter": "Wayne",
+     "pick": "Liverpool",
      "rank": 5,
      "points": 7,
      "bonus": 0,
-     "drafted": 7,
-     "was": "Aston Villa"
+     "drafted": 4
     },
     {
      "drafter": "Dan",
@@ -221,20 +221,20 @@
    "start": "2026-08",
    "rows": [
     {
-     "drafter": "Mike",
-     "pick": "Notre Dame",
-     "rank": 2,
-     "points": 11,
-     "bonus": 0,
-     "drafted": 2
-    },
-    {
      "drafter": "Yestin",
      "pick": "Georgia",
+     "rank": 1,
+     "points": 11,
+     "bonus": 0,
+     "drafted": 5
+    },
+    {
+     "drafter": "Mike",
+     "pick": "Notre Dame",
      "rank": 3,
      "points": 10,
      "bonus": 0,
-     "drafted": 5
+     "drafted": 2
     },
     {
      "drafter": "Dan",
@@ -548,26 +548,26 @@
      "drafted": 11
     },
     {
-     "drafter": "Will",
-     "pick": "New Jersey Devils",
+     "drafter": "Dan",
+     "pick": "Florida Panthers",
      "rank": 5,
      "points": 7,
+     "bonus": 0,
+     "drafted": 1
+    },
+    {
+     "drafter": "Will",
+     "pick": "New Jersey Devils",
+     "rank": 6,
+     "points": 6,
      "bonus": 0,
      "drafted": 10,
      "was": "Buffalo Sabres"
     },
     {
-     "drafter": "Dan",
-     "pick": "Florida Panthers",
-     "rank": 6,
-     "points": 6,
-     "bonus": 0,
-     "drafted": 1
-    },
-    {
      "drafter": "Max",
      "pick": "Vegas Golden Knights",
-     "rank": 7,
+     "rank": 8,
      "points": 5,
      "bonus": 0,
      "drafted": 6
@@ -575,7 +575,7 @@
     {
      "drafter": "Sam",
      "pick": "Colorado Avalanche",
-     "rank": 8,
+     "rank": 9,
      "points": 4,
      "bonus": 0,
      "drafted": 3
@@ -1975,33 +1975,33 @@
   {
    "pos": 1,
    "drafter": "Mike",
-   "inplay": 60,
+   "inplay": 59,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 60
+   "total": 59
   },
   {
    "pos": 2,
    "drafter": "Dan",
-   "inplay": 53,
+   "inplay": 54,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 53
+   "total": 54
   },
   {
    "pos": 3,
-   "drafter": "Wayne",
-   "inplay": 48,
+   "drafter": "Ben Cav",
+   "inplay": 47,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 48
+   "total": 47
   },
   {
    "pos": 4,
-   "drafter": "Ben Cav",
+   "drafter": "Wayne",
    "inplay": 47,
    "confirmed": 0,
    "bonus": 0,
@@ -2038,11 +2038,11 @@
   {
    "pos": 8,
    "drafter": "Yestin",
-   "inplay": 38,
+   "inplay": 39,
    "confirmed": 0,
    "bonus": 0,
    "scored": 7,
-   "total": 38
+   "total": 39
   },
   {
    "pos": 9,
